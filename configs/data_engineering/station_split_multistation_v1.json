@@ -1,0 +1,139 @@
+{
+  "split_id": "multistation_station_holdout_v1",
+  "status": "frozen_v1",
+  "objective": "Evaluate short and long sensor-gap imputation on stations unseen during fitting and model selection.",
+  "split_unit": "station_id",
+  "target_channel_order": [
+    "00010",
+    "00095",
+    "00300",
+    "00400",
+    "63680"
+  ],
+  "reference_interval_minutes": 15,
+  "primary_split": {
+    "core_station_ids": [
+      "USGS-01632900",
+      "USGS-02035000",
+      "USGS-02054750",
+      "USGS-05543010",
+      "USGS-02292900",
+      "USGS-11447650"
+    ],
+    "train": [
+      {
+        "station_id": "USGS-01632900",
+        "station_name": "Smith Creek Near New Market",
+        "state": "Virginia",
+        "station_class": "core",
+        "source_dataset_manifest": "data/processed/smith_creek_15min_v1.manifest.json",
+        "rationale": "Reference station retained in primary training group; all five target channels and existing quality-mask contract are available."
+      },
+      {
+        "station_id": "USGS-02035000",
+        "station_name": "James River at Cartersville",
+        "state": "Virginia",
+        "station_class": "core",
+        "source_dataset_manifest": "data/processed/stations/USGS-02035000/james_river_15min_candidate_v1.manifest.json",
+        "rationale": "Long five-channel 15-minute record; strong per-channel eligible support and full-period EDA."
+      },
+      {
+        "station_id": "USGS-02054750",
+        "station_name": "Roanoke River at Route 117 at Roanoke",
+        "state": "Virginia",
+        "station_class": "core",
+        "source_dataset_manifest": "data/processed/stations/USGS-02054750/roanoke_15min_candidate_v1.manifest.json",
+        "rationale": "Explicitly selected newer aligned five-channel cohort; 2019-2026 candidate and passing validation."
+      },
+      {
+        "station_id": "USGS-05543010",
+        "station_name": "USGS-05543010 (Illinois)",
+        "state": "Illinois",
+        "station_class": "core",
+        "source_dataset_manifest": "data/processed/stations/USGS-05543010/illinois_15min_candidate_v1.manifest.json",
+        "rationale": "Long five-channel 15-minute candidate; explicit non-overlapping unit-consistent series transition; imperfect joint timestamp overlap is preserved as natural missingness."
+      },
+      {
+        "station_id": "USGS-04027000",
+        "station_name": "Bad River near Odanah",
+        "state": "Wisconsin",
+        "station_class": "supplemental_partial_channel_train",
+        "source_dataset_manifest": "data/processed/stations/USGS-04027000/bad_river_15min_candidate_v1.manifest.json",
+        "rationale": "15-minute candidate with useful channel-level targets and seasonal/natural outages; included as supplemental train data, not counted toward the six-station core minimum."
+      }
+    ],
+    "validation": [
+      {
+        "station_id": "USGS-02292900",
+        "station_name": "USGS-02292900 (Florida)",
+        "state": "Florida",
+        "station_class": "core",
+        "source_dataset_manifest": "data/processed/stations/USGS-02292900/florida_15min_candidate_v1.manifest.json",
+        "rationale": "2019-2025 coherent five-channel era with 97.45% exact observed common timestamps; selected as geographically unseen validation station."
+      }
+    ],
+    "final_test": [
+      {
+        "station_id": "USGS-11447650",
+        "station_name": "USGS-11447650 (California)",
+        "state": "California",
+        "station_class": "core",
+        "source_dataset_manifest": "data/processed/stations/USGS-11447650/california_15min_candidate_v1.manifest.json",
+        "rationale": "2013-2026 aligned BGC five-channel candidate with 98.62% exact observed common timestamps; selected as geographically unseen final-test station."
+      }
+    ]
+  },
+  "challenge_stations": [
+    {
+      "station_id": "USGS-09380000",
+      "station_name": "Colorado River at Lees Ferry",
+      "state": "Arizona",
+      "dataset_manifest": "data/processed/stations/USGS-09380000/colorado_15min_challenge_candidate_v1.manifest.json",
+      "role": "external_partial_channel_challenge_not_used_for_training_or_selection",
+      "rationale": "Short 2024-2026 joint five-channel era with long DO/turbidity outages; evaluate only as a separate, explicitly qualified challenge after the primary model and decisions are frozen."
+    }
+  ],
+  "excluded_stations": [
+    {
+      "station_id": "USGS-04067500",
+      "reason": "5-minute median source cadence; no approved 15-minute aggregation rule; raw archive retained."
+    },
+    {
+      "station_id": "USGS-04087234",
+      "reason": "Predominantly 60-minute source cadence, incompatible with exact 15-minute primary grid."
+    },
+    {
+      "station_id": "USGS-07374000",
+      "reason": "30-minute source cadence and provisional-heavy pilot data; outside v1 15-minute task."
+    },
+    {
+      "station_id": "USGS-07381600",
+      "reason": "30-minute source cadence; outside v1 15-minute task."
+    },
+    {
+      "station_id": "USGS-09058000",
+      "reason": "Insufficient joint five-channel coverage for the primary task."
+    },
+    {
+      "station_id": "USGS-01674500",
+      "reason": "Reserve candidate; not needed for initial split and low seasonal common support."
+    }
+  ],
+  "minimum_requirements": {
+    "core_station_count": 6,
+    "core_train_station_count": 4,
+    "core_train_state_count": 2,
+    "unseen_validation_station_count": 1,
+    "unseen_final_test_station_count": 1
+  },
+  "leakage_controls": {
+    "station_id_appears_in_exactly_one_primary_role": true,
+    "core_ids_must_equal_union_of_primary_core_assignments": true,
+    "scaler_fit_scope": "train stations only",
+    "mask_duration_selection_scope": "train stations natural-gap EDA only; validation used only for support checks; final-test gap distributions do not set durations",
+    "final_test_scores_opened_after_freeze": true
+  },
+  "decision_status": "frozen_v1_train_gap_eda_and_mask_support_passed",
+  "notes": "Frozen station split: four core stations train, Florida is unseen validation, California is unseen final test; Bad River is supplementary partial-channel training data and is not counted toward the six core stations. Core and role-labeled tables validated, train-only per-channel/joint natural-gap EDA completed, and all included mask tasks have eligible train labels. The least-supported included task has 17 non-overlapping windows in both validation and final test. Colorado remains an external challenge and 5-minute Wisconsin is excluded from the 15-minute v1. Final-test values were not used to set duration ranges; its eligibility counts were checked only after candidate ranges existed and its scores remain sealed.",
+  "frozen_at_utc": "2026-11-10"
+}

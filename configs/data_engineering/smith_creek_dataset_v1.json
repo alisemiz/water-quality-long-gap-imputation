@@ -1,0 +1,33 @@
+{
+  "dataset_id": "smith_creek_15min_v1",
+  "station_id": "USGS-01632900",
+  "source": "USGS Water Data API v1",
+  "reference_interval_minutes": 15,
+  "grid_start_utc": "2017-09-08T00:00:00Z",
+  "grid_end_exclusive_utc": "2026-10-28T00:00:00Z",
+  "channels": {
+    "00010": {"name": "water_temperature", "unit": "degC", "time_series_id": "3d970f59edbb4be7826ba936e4a7cd90"},
+    "00095": {"name": "specific_conductance", "unit": "uS/cm", "time_series_id": "7ab849fc0ece41ec842f6f06ce89580e"},
+    "00300": {"name": "dissolved_oxygen", "unit": "mg/l", "time_series_id": "aaa0889dbb6f4c238dfb549a8e730f4b"},
+    "00400": {"name": "pH", "unit": "pH Units", "time_series_id": "6c9933c79bf74130a38332f035974420"},
+    "63680": {"name": "turbidity", "unit": "_FNU", "time_series_id": "2a74c9e2d75d4045be6ecf013c744e9a"}
+  },
+  "quality_policy": {
+    "target_eligible_approval_status": "Approved",
+    "target_eligible_qualifier": "none",
+    "retain_raw_value_and_flags": true,
+    "provisional_values_are_not_targets": true,
+    "estimated_or_other_qualified_values_are_not_targets": true
+  },
+  "chronological_splits_utc": [
+    {"name": "train", "start": "2017-09-08T00:00:00Z", "end_exclusive": "2023-01-01T00:00:00Z"},
+    {"name": "validation", "start": "2023-01-01T00:00:00Z", "end_exclusive": "2025-01-01T00:00:00Z"},
+    {"name": "test", "start": "2025-01-01T00:00:00Z", "end_exclusive": "2026-08-18T17:30:00Z"},
+    {"name": "excluded_provisional_or_unassigned", "start": "2026-08-18T17:30:00Z", "end_exclusive": "2026-10-28T00:00:00Z"}
+  ],
+  "synthetic_masks_generated": false,
+  "model_training_performed": false,
+  "status": "frozen_v1",
+  "frozen_at": "2026-10-28",
+  "freeze_note": "Initial engineering policy: Approved and unqualified values are eligible targets; calendar-year split boundaries are frozen for v1 mask generation."
+}

@@ -1,0 +1,18 @@
+{
+  "version": "partial_context_distribution_v7",
+  "seed": 20261227,
+  "window_days": 30,
+  "windows_per_station": 1,
+  "fractions": [0.4, 0.5, 0.6],
+  "targets": [
+    {"channel": 2, "patterns": {"target_only": [2], "paired": [0, 2]}},
+    {"channel": 4, "patterns": {"target_only": [4], "paired": [1, 4]}}
+  ],
+  "diffusion_draws": 4,
+  "mix_strengths": [0.25, 0.5, 1.0],
+  "minimum_donor_stations": 3,
+  "selection": "One complete 30-day V5 block per station, SHA256-ranked; outer station excluded from point selection and residual calibration",
+  "distribution": "Cross-fitted whole-gap residual trajectories from other stations, equally weighted; no independent final",
+  "interval_levels": [0.5, 0.8],
+  "hard_nonnegative_channels": [2, 4]
+}

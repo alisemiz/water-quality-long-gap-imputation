@@ -1,0 +1,55 @@
+{
+  "plan_id": "interpolation_anchor_residual_development_draft_v1",
+  "status": "draft_not_runnable_training_not_started",
+  "evidence": {
+    "score_report_sha256": "563adf66c466884ff0552d3896f8760f3307a69b8c675edbbb5a38523d708c96",
+    "score_zip_sha256": "6eb87bed18a5955f40e156c8570b4744cd452adb60894cd70aace5205a7e545d",
+    "independent_aggregate_audit_sha256": "700d53960b2dd81db07664f5f2e332f3a549ba511dbb8a4705052352b79d06a0",
+    "independent_interpolation_audit_sha256": "0ed24f85c9ab2a3622391be70b4208aa5ae2fcbe1b470fea22c32c22640c73aa",
+    "train_boundary_feasibility_sha256": "e498700d84ba924d012cc5305f818a3007605116a0dfd530236845dc08ad79bd"
+  },
+  "purpose": "Test a visible-only interpolation anchor plus learned residual while retaining native v parameterization; research candidate, not a final hybrid rule.",
+  "candidate_models": [
+    "interpolation_anchored_v_diffusion",
+    "interpolation_anchored_deterministic_tcn"
+  ],
+  "condition_planes": 25,
+  "anchor_source": "Only visible scaled value planes and input/artificial masks. No blackout target value in the anchor or inference condition.",
+  "anchor_when_both_boundaries_visible": "Nearest same-channel eligible visible left/right inside window, linear in grid time.",
+  "proposed_anchor_when_either_boundary_missing": "Zero in this fold robust-IQR scaled domain, equivalent to median from only that fold four FIT stations. Explicit candidate fallback; old interpolation reference remains unavailable with no fallback.",
+  "residual_training_target": "r0 = absolute_clean_target_scaled - visible_anchor_scaled = (target_raw-anchor_raw)/fit_IQR; consumed only by FIT loss.",
+  "inference_decode": "absolute_scaled_prediction = anchor_scaled + generated_residual; raw = anchor_raw + fit_IQR*residual. Add center only once through checked inverse.",
+  "unchanged_proposed_components": [
+    "25-plane forward condition",
+    "fresh per-fold weights",
+    "original five-fold FIT allowlists",
+    "fold robust-IQR fit parameters and raw metric IQR",
+    "original matched 2000-batch x 2 FIT schedules",
+    "TCN backbone capacity",
+    "50-step quadratic beta DDPM",
+    "100 draws/chunk 8 for diffusion",
+    "frozen 630-mask evaluation subset and metrics"
+  ],
+  "training_budget_proposal": {
+    "steps_per_candidate_per_fold": 2000,
+    "candidate_count": 2,
+    "fold_count": 5,
+    "total_retained_optimizer_steps": 20000,
+    "status": "proposal_only_not_an_execution_freeze"
+  },
+  "existing_absolute_pilot_checkpoints": "References only for same fold; no warm-start, even though those fold weights excluded their heldout station. Original all-five-station checkpoints remain prohibited.",
+  "evaluation_reuse_disclosure": "The 630 TRAIN-heldout mask scores have now been examined. Reusing them is exploratory development, not a fresh confirmation or final test.",
+  "calibration_or_hybrid_weights_fitted": false,
+  "automatic_model_selection": false,
+  "final_scaler_decision": false,
+  "florida_used_for_selection": false,
+  "california_access_permitted": false,
+  "new_training_started": false,
+  "new_colab_command_ready": false,
+  "implementation_gates_remaining": [
+    "Versioned Torch anchor/residual operator and anchor-policy/checkpoint identity.",
+    "Target poisoning and missing-boundary tests; exact physical residual decode and native v training/sampler checks.",
+    "Train-only synthetic runtime check of new operator, not repetition of completed old profiles.",
+    "Record reviewed runnable protocol and package before any new optimizer step."
+  ]
+}

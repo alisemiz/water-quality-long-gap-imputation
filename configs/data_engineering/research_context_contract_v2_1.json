@@ -1,0 +1,20 @@
+{
+  "id": "context_and_event_audit_v2_1",
+  "scope": "TRAIN retrospective feasibility only; no model input release",
+  "usgs": "finite Approved empty qualifier; exact UTC 15min grid; duplicates excluded; native units preserved",
+  "weather": "UTC; raw measurement/report/source/QC codes retained; missing and -9999 remain missing",
+  "weather_quality": "modern QC1 or legacy QC1/5 strict; legacy QC0/4/9 gross-only; source382 rain blank QC strict; all other codes excluded",
+  "measurement_codes": "blank or trace T for rain; other rain measurement codes excluded; trace not treated as exact zero or numeric rain",
+  "precipitation": "source382 hourly and 15min intervals retained separately; METAR last reported value in UTC hour, never sum intermediate running totals; require final minute>=45; last bad QC does not fall back to earlier good value",
+  "weather_selection": "for rain prefer exact15min with >=50% year coverage, rank by distance; otherwise nearest available nominal hourly source; temp/pressure nearest station with any strict accepted observations; report missing support",
+  "weather_asof": "observed timestamp <= query; max age90min; retrospective only, historical arrival time unknown; not a real-time availability claim",
+  "pressure": "station pressure only; sea-level pressure and altimeter never substituted; no transfer to water elevation; DO physics applicability remains zero",
+  "event_threshold": "per TRAIN station discharge if present else gage-height; q95 of eligible2022-2023 only; >=1000FIT cells; 2024 diagnostic episodes",
+  "event_duration": "at least6 consecutive hours > threshold on15min grid; missing cell breaks run; merge runs within72h transitively",
+  "event_independence": "episode grouping is operational, not proven storm independence; cross-station time-overlap+72h connected components recorded conservatively",
+  "rain_match": "accepted positive precipitation or trace between onset-72h and hydro peak; spatial catchment relevance unverified, hence co-occurrence only",
+  "event_window": "UTC day containing hydro peak minus15days; 30day window; centered12/15/18d full-five-channel hidden blocks and visible boundaries audited using existing TRAIN quality flags only",
+  "quiet_labels": "none; absent weather/catologue evidence is unknown, not quiet",
+  "physical_tolerances": "not selected; no clipping or new physical acceptance claim",
+  "colab_required": false
+}

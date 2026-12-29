@@ -1,0 +1,133 @@
+{
+  "dataset_id": "usgs_02292900_multistation_v1",
+  "status": "frozen_v1",
+  "station_id": "USGS-02292900",
+  "station_name": "USGS-02292900 (Florida)",
+  "station_role": "validation",
+  "reference_interval_minutes": 15,
+  "grid_start_utc": "2019-04-24T19:30:00Z",
+  "grid_end_exclusive_utc": "2025-12-10T17:15:00Z",
+  "channels": {
+    "00010": {
+      "name": "water_temperature",
+      "unit": "degC",
+      "time_series_ids": [
+        "304b974af34b4328ba0a0ad6ad647013"
+      ]
+    },
+    "00095": {
+      "name": "specific_conductance",
+      "unit": "uS/cm",
+      "time_series_ids": [
+        "f6accec9f18742b08e35c70032ff3089"
+      ]
+    },
+    "00300": {
+      "name": "dissolved_oxygen",
+      "unit": "mg/l",
+      "time_series_ids": [
+        "7d90647dab894565878880e32fcb5138"
+      ]
+    },
+    "00400": {
+      "name": "pH",
+      "unit": "pH Units",
+      "time_series_ids": [
+        "5c7ebbcc4b714eca90a85c18592be4af"
+      ]
+    },
+    "63680": {
+      "name": "turbidity",
+      "unit": "_FNU",
+      "time_series_ids": [
+        "013faec147b142d0808de7b6cde224a3"
+      ]
+    }
+  },
+  "quality_policy": {
+    "target_eligible_approval_status": "Approved",
+    "target_eligible_qualifier": "none",
+    "retain_raw_value_and_flags": true,
+    "provisional_values_are_not_targets": true,
+    "estimated_or_other_qualified_values_are_not_targets": true
+  },
+  "chronological_splits_utc": [
+    {
+      "name": "validation",
+      "start": "2019-04-24T19:30:00Z",
+      "end_exclusive": "2025-12-10T17:15:00Z"
+    }
+  ],
+  "source_audit": "data/interim/stations/USGS-02292900/analysis/archive_boundary_audit.json",
+  "raw_quality_eda": "data/interim/stations/USGS-02292900/analysis/combined_quality_eda_raw_archive.json",
+  "raw_value_eda": "data/interim/stations/USGS-02292900/analysis/value_eda_raw_archive.json",
+  "series_selection_metrics": {
+    "exact_15min_five_channel_timestamps": 224285,
+    "five_channel_timestamp_union": 230165,
+    "common_fraction_of_union": 0.9744531097256316,
+    "expected_grid_rows": 232503,
+    "per_channel": {
+      "00010": {
+        "approved": 191623,
+        "provisional": 39033,
+        "qualified": 0,
+        "off_grid": 501,
+        "record_count": 230656,
+        "distinct_timestamps": 230656,
+        "first": "2019-04-24T19:30:00+00:00",
+        "last": "2025-12-10T17:00:00+00:00",
+        "max_gap_hours": 71.5
+      },
+      "00095": {
+        "approved": 190776,
+        "provisional": 39030,
+        "qualified": 0,
+        "off_grid": 501,
+        "record_count": 229806,
+        "distinct_timestamps": 229806,
+        "first": "2019-04-24T19:30:00+00:00",
+        "last": "2025-12-10T17:00:00+00:00",
+        "max_gap_hours": 130.5
+      },
+      "00300": {
+        "approved": 191529,
+        "provisional": 39032,
+        "qualified": 0,
+        "off_grid": 480,
+        "record_count": 230561,
+        "distinct_timestamps": 230561,
+        "first": "2019-04-24T19:30:00+00:00",
+        "last": "2025-12-10T17:00:00+00:00",
+        "max_gap_hours": 71.5
+      },
+      "00400": {
+        "approved": 189743,
+        "provisional": 39029,
+        "qualified": 0,
+        "off_grid": 474,
+        "record_count": 228772,
+        "distinct_timestamps": 228772,
+        "first": "2019-04-24T19:30:00+00:00",
+        "last": "2025-12-10T17:00:00+00:00",
+        "max_gap_hours": 466.75
+      },
+      "63680": {
+        "approved": 189086,
+        "provisional": 38436,
+        "qualified": 0,
+        "off_grid": 501,
+        "record_count": 227522,
+        "distinct_timestamps": 227522,
+        "first": "2019-04-24T19:30:00+00:00",
+        "last": "2025-12-10T17:00:00+00:00",
+        "max_gap_hours": 285.25
+      }
+    }
+  },
+  "model_training_performed": false,
+  "synthetic_masks_generated": false,
+  "candidate_window_rationale": "The candidate selects a single coherent five-channel source-series set and exact 15-minute timestamps only; no rounding, aggregation, imputation, or quality-flag removal is applied. Earlier/alternate raw series remain archived and are listed as excluded by the processed-data manifest. The station role remains pending. For each channel the later, higher-volume series is selected after the 2019 overlapping series transition. This creates a recent, internally aligned five-channel era; older non-overlapping series are preserved in raw/interim for separate review.",
+  "station_class": "core",
+  "source_candidate_config": "configs\\data_engineering\\stations\\usgs_02292900_15min_candidate_v1.json",
+  "freeze_note": "Station-ID group split only. The entire selected candidate window is assigned to this station role; original candidate tables remain unchanged."
+}

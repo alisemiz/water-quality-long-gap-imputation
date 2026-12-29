@@ -1,0 +1,90 @@
+{
+  "dataset_id": "colorado_river_15min_partial_challenge_candidate_v1",
+  "status": "candidate_for_full_period_eda",
+  "station_id": "USGS-09380000",
+  "station_name": "Colorado River at Lees Ferry",
+  "station_role": "partial_channel_challenge_candidate_not_core_five_channel_station",
+  "reference_interval_minutes": 15,
+  "grid_start_utc": "2024-02-13T22:15:00Z",
+  "grid_end_exclusive_utc": "2026-11-04T00:00:00Z",
+  "channels": {
+    "00010": {
+      "name": "water_temperature",
+      "unit": "degC",
+      "time_series_ids": [
+        "b3c374548a8d4553868046dd9fda2582"
+      ]
+    },
+    "00095": {
+      "name": "specific_conductance",
+      "unit": "uS/cm",
+      "time_series_ids": [
+        "6a001d48ca364fce846d6e4f0664d387"
+      ]
+    },
+    "00300": {
+      "name": "dissolved_oxygen",
+      "unit": "mg/l",
+      "time_series_ids": [
+        "2995b14c17004b24894069ee6b29e487"
+      ]
+    },
+    "00400": {
+      "name": "pH",
+      "unit": "pH Units",
+      "time_series_ids": [
+        "622ea8526d06489e8de89d1f4827d8b6"
+      ]
+    },
+    "63680": {
+      "name": "turbidity",
+      "unit": "_FNU",
+      "time_series_ids": [
+        "31e57b58f62c48f3b8391f9bae530152"
+      ]
+    }
+  },
+  "series_selection": {
+    "selection_basis": "One audited source series exists per target channel. Keep these IDs explicit. The candidate grid begins at the first exact five-channel-era timestamp and spans the latest archived timestamp. Older archive periods remain available as two-channel or three-channel raw data and are not represented as a complete five-channel dataset.",
+    "selected_time_series_ids": {
+      "00010": "b3c374548a8d4553868046dd9fda2582",
+      "00095": "6a001d48ca364fce846d6e4f0664d387",
+      "00300": "2995b14c17004b24894069ee6b29e487",
+      "00400": "622ea8526d06489e8de89d1f4827d8b6",
+      "63680": "31e57b58f62c48f3b8391f9bae530152"
+    },
+    "excluded_older_time_series_ids": {
+      "00010": [],
+      "00095": [],
+      "00300": [],
+      "00400": [],
+      "63680": []
+    },
+    "candidate_period_utc": {
+      "start": "2024-02-13T22:15:00Z",
+      "end_exclusive": "2026-11-04T00:00:00Z"
+    },
+    "selected_series_concurrent_timestamps": 0,
+    "grid_alignment": "Exact timestamp matching only. No rounding or snapping. The 1,787 off-15-minute turbidity observations identified in the full raw archive remain available in immutable raw/interim source artifacts and are excluded from the 15-minute grid."
+  },
+  "quality_policy": {
+    "target_eligible_approval_status": "Approved",
+    "target_eligible_qualifier": "none",
+    "retain_raw_value_and_flags": true,
+    "provisional_values_are_not_targets": true,
+    "estimated_or_other_qualified_values_are_not_targets": true
+  },
+  "chronological_splits_utc": [
+    {
+      "name": "candidate_full_period_eda",
+      "start": "2024-02-13T22:15:00Z",
+      "end_exclusive": "2026-11-04T00:00:00Z"
+    }
+  ],
+  "source_audit": "data/interim/stations/USGS-09380000/analysis/archive_boundary_audit.json",
+  "raw_quality_eda": "data/interim/stations/USGS-09380000/analysis/combined_quality_eda_raw_archive.json",
+  "raw_value_eda": "data/interim/stations/USGS-09380000/analysis/value_eda_raw_archive.json",
+  "model_training_performed": false,
+  "synthetic_masks_generated": false,
+  "candidate_window_rationale": "The full 2006-2026 archive does not support a long-history, five-channel core role: DO begins in February 2024, pH in July 2022, older periods lack one or more target channels, and 1,787 turbidity measurements are off the exact 15-minute grid. The 2024-2026 segment has one audited series per channel and a 72.38% exact all-five timestamp fraction over its archive chunk, with zero nearest-grid collisions, but includes long natural turbidity/DO outages and provisional tails. Preserve it as a partial-channel/unseen challenge candidate only; do not count it as a core station or silently round off-grid values."
+}

@@ -1,0 +1,193 @@
+{
+  "split_id": "multistation_station_holdout_v1",
+  "created_at_utc": "2026-11-10T15:00:45+00:00",
+  "status": "built_station_split_v1",
+  "split_config": "configs\\data_engineering\\station_split_multistation_v1.json",
+  "core_station_ids": [
+    "USGS-01632900",
+    "USGS-02035000",
+    "USGS-02054750",
+    "USGS-05543010",
+    "USGS-02292900",
+    "USGS-11447650"
+  ],
+  "core_station_count": 6,
+  "station_count_by_role": {
+    "train": 5,
+    "validation": 1,
+    "final_test": 1
+  },
+  "stations": [
+    {
+      "station_id": "USGS-01632900",
+      "station_name": "Smith Creek Near New Market",
+      "state": "Virginia",
+      "role": "train",
+      "station_class": "core",
+      "dataset_manifest": "data\\processed\\multistation_v1\\train\\USGS-01632900.manifest.json",
+      "output_csv": "data\\processed\\multistation_v1\\train\\USGS-01632900.csv",
+      "source_candidate_sha256": "1eeb9a687fcd50f019a374ebc0ca0606e2ae38dda32ba70c1138856a2fa66d01",
+      "output_sha256": "ed67fcb0b9429956aa2a7aa2dcec262a9ba552e85ac724f1de3acac5d410835a",
+      "row_count": 320352,
+      "target_eligible_counts_by_parameter": {
+        "00010": 312181,
+        "00095": 310167,
+        "00300": 311776,
+        "00400": 312241,
+        "63680": 303089
+      }
+    },
+    {
+      "station_id": "USGS-02035000",
+      "station_name": "James River at Cartersville",
+      "state": "Virginia",
+      "role": "train",
+      "station_class": "core",
+      "dataset_manifest": "data\\processed\\multistation_v1\\train\\USGS-02035000.manifest.json",
+      "output_csv": "data\\processed\\multistation_v1\\train\\USGS-02035000.csv",
+      "source_candidate_sha256": "8ce07d6e37af69a00476a7822fe04a1255b2f9461d2cf26e5b543705dcdf12aa",
+      "output_sha256": "fcd7513f12bae70e871d5162a1b578e7f3d9e392b787856894fa27235b2de98e",
+      "row_count": 511472,
+      "target_eligible_counts_by_parameter": {
+        "00010": 490174,
+        "00095": 483314,
+        "00300": 479769,
+        "00400": 476065,
+        "63680": 457715
+      }
+    },
+    {
+      "station_id": "USGS-02054750",
+      "station_name": "Roanoke River at Route 117 at Roanoke",
+      "state": "Virginia",
+      "role": "train",
+      "station_class": "core",
+      "dataset_manifest": "data\\processed\\multistation_v1\\train\\USGS-02054750.manifest.json",
+      "output_csv": "data\\processed\\multistation_v1\\train\\USGS-02054750.csv",
+      "source_candidate_sha256": "b9f43fd560769adc61d387f3c8a36d83ee8b4658e81a8e2ff96d5b1cf5530db9",
+      "output_sha256": "7e9fdac0f6a15f8321147a1ee1af08b5ba8543d1f809471f0a2177c6caa5b3fa",
+      "row_count": 247667,
+      "target_eligible_counts_by_parameter": {
+        "00010": 243177,
+        "00095": 238492,
+        "00300": 244640,
+        "00400": 244117,
+        "63680": 236533
+      }
+    },
+    {
+      "station_id": "USGS-05543010",
+      "station_name": "USGS-05543010 (Illinois)",
+      "state": "Illinois",
+      "role": "train",
+      "station_class": "core",
+      "dataset_manifest": "data\\processed\\multistation_v1\\train\\USGS-05543010.manifest.json",
+      "output_csv": "data\\processed\\multistation_v1\\train\\USGS-05543010.csv",
+      "source_candidate_sha256": "a4e10bbe492d5597ad21b0cff3a140e0a479bc8f4db3c520ff3f63fd747727d5",
+      "output_sha256": "ae27742fd69be7263e59d3cede34c25988115240091bf074a6e9834ef3052e89",
+      "row_count": 468244,
+      "target_eligible_counts_by_parameter": {
+        "00010": 443368,
+        "00095": 341271,
+        "00300": 339559,
+        "00400": 310455,
+        "63680": 327552
+      }
+    },
+    {
+      "station_id": "USGS-04027000",
+      "station_name": "Bad River near Odanah",
+      "state": "Wisconsin",
+      "role": "train",
+      "station_class": "supplemental_partial_channel_train",
+      "dataset_manifest": "data\\processed\\multistation_v1\\train\\USGS-04027000.manifest.json",
+      "output_csv": "data\\processed\\multistation_v1\\train\\USGS-04027000.csv",
+      "source_candidate_sha256": "d6209c8dc3d719ce3689ce62bcd1938c81f5f37046093a4dee77baa11f791b22",
+      "output_sha256": "b4b33596ecd829719f365a3df01a2200dc2581ee8620aa9270856c70f8f8e7a7",
+      "row_count": 548236,
+      "target_eligible_counts_by_parameter": {
+        "00010": 487542,
+        "00095": 460964,
+        "00300": 455605,
+        "00400": 478291,
+        "63680": 426003
+      }
+    },
+    {
+      "station_id": "USGS-02292900",
+      "station_name": "USGS-02292900 (Florida)",
+      "state": "Florida",
+      "role": "validation",
+      "station_class": "core",
+      "dataset_manifest": "data\\processed\\multistation_v1\\validation\\USGS-02292900.manifest.json",
+      "output_csv": "data\\processed\\multistation_v1\\validation\\USGS-02292900.csv",
+      "source_candidate_sha256": "7ad2453b06b3de3072da97cf8a324d5e094522a4b70be69b673637cbbce2fed3",
+      "output_sha256": "af27cccc4bb695033f882e28c081ea9f06e0ecf5daa38d5903f3d8af1504d296",
+      "row_count": 232503,
+      "target_eligible_counts_by_parameter": {
+        "00010": 191150,
+        "00095": 190303,
+        "00300": 191077,
+        "00400": 189297,
+        "63680": 188613
+      }
+    },
+    {
+      "station_id": "USGS-11447650",
+      "station_name": "USGS-11447650 (California)",
+      "state": "California",
+      "role": "final_test",
+      "station_class": "core",
+      "dataset_manifest": "data\\processed\\multistation_v1\\final_test\\USGS-11447650.manifest.json",
+      "output_csv": "data\\processed\\multistation_v1\\final_test\\USGS-11447650.csv",
+      "source_candidate_sha256": "fe1ceb3a88d2e75b26cca94711f74867443a29919b62479a093d2aae8aecb87c",
+      "output_sha256": "7fb7e47f6486aeb1923ce5cac6b379c367a06bb6f3969b8a6fc7d999d5d55e84",
+      "row_count": 462066,
+      "target_eligible_counts_by_parameter": {
+        "00010": 436103,
+        "00095": 435802,
+        "00300": 427473,
+        "00400": 435758,
+        "63680": 434811
+      }
+    }
+  ],
+  "challenge_stations": [
+    {
+      "station_id": "USGS-09380000",
+      "station_name": "Colorado River at Lees Ferry",
+      "state": "Arizona",
+      "dataset_manifest": "data/processed/stations/USGS-09380000/colorado_15min_challenge_candidate_v1.manifest.json",
+      "role": "external_partial_channel_challenge_not_used_for_training_or_selection",
+      "rationale": "Short 2024-2026 joint five-channel era with long DO/turbidity outages; evaluate only as a separate, explicitly qualified challenge after the primary model and decisions are frozen."
+    }
+  ],
+  "excluded_stations": [
+    {
+      "station_id": "USGS-04067500",
+      "reason": "5-minute median source cadence; no approved 15-minute aggregation rule; raw archive retained."
+    },
+    {
+      "station_id": "USGS-04087234",
+      "reason": "Predominantly 60-minute source cadence, incompatible with exact 15-minute primary grid."
+    },
+    {
+      "station_id": "USGS-07374000",
+      "reason": "30-minute source cadence and provisional-heavy pilot data; outside v1 15-minute task."
+    },
+    {
+      "station_id": "USGS-07381600",
+      "reason": "30-minute source cadence; outside v1 15-minute task."
+    },
+    {
+      "station_id": "USGS-09058000",
+      "reason": "Insufficient joint five-channel coverage for the primary task."
+    },
+    {
+      "station_id": "USGS-01674500",
+      "reason": "Reserve candidate; not needed for initial split and low seasonal common support."
+    }
+  ],
+  "model_training_performed": false,
+  "notes": "Station role is the outer split unit. Source candidate tables are unchanged; role-labeled copies are separate and hash-linked to their source candidates."
+}

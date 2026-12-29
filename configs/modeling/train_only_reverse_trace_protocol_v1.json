@@ -1,0 +1,241 @@
+{
+  "protocol_id": "train_only_reverse_trace_v1",
+  "status": "preregistered_preflight_only_gpu_trace_pending",
+  "role": "train",
+  "optimizer_steps": 0,
+  "training_run_id": "conditional_diffusion_matched_train_screen_v1_20261123T162119Z",
+  "training_run_manifest_sha256": "2e8b0aaa5e6367e6c884daaca0b86b81fbd70d68709e58709bd7ac49ee6bca36",
+  "checkpoint_sha256": {
+    "diffusion": "5a2d7f6f8c56b00cbbc10003d022a39f6ccf009ef16007d6f640c4fc66b2e00e",
+    "control": "e545e0358fa2e3a1897e12b4a66084ab1c2fc9c66adfacec02bf2c31a7712f3c"
+  },
+  "frozen_file_sha256": {
+    "configs/modeling/generative_diffusion_protocol_v1.json": "86c5c59cbfd6a2114ff4dd4540423f6f2689693c70caaa50d8903961909b44fb",
+    "data/interim/modeling/multistation_train_scaler_candidates_v1.json": "ac91d3dcaee78f7d0d26c5a11660ec68732f1b94a7d12089904598a81d3bffad",
+    "data/processed/multistation_v1/manifest.json": "8be2724200df08e93ced33997cf508bd98ecf8500d203d3143a2aa7e5c63277d",
+    "data/processed/multistation_v1/split_validation.json": "a19e3cfb320f91867c51db42fd2999185989a922ca4fd2abd4e8c08155286848",
+    "data/processed/masks_multistation_v1/manifest.json": "09d051fb8880c3d1ffd214e33fb7a55bfc52bab4dbf10492e49c45bf56513fe8",
+    "configs/data_engineering/station_split_multistation_v1.json": "b03bf9d2516620a8b10ff26142229e44e60f507e22ab250b3790b99773ea16a2",
+    "configs/data_engineering/mask_scenarios_multistation_v1.json": "d91bcb86668741bf6c6e635783665eada20f117dfbdd6688a5cdaf71b778bd57",
+    "src/modeling/generate_conditional_diffusion_predictions.py": "5a0ff7c1355152964ffcc5ddb4892fca081e6a2b1c42fe75fd6d0ed4e1d9d1fe",
+    "src/modeling/train_conditional_diffusion_screen.py": "91b753b07a32028727bd102302c8eedc67235f289c92ca273771beca71dc9319",
+    "src/modeling/multistation_conditional_diffusion.py": "bd92efd0c8fa944664336f4c2a4908e6ae3d04ec3095f6affb875e68de556962",
+    "src/modeling/multistation_control_tcn.py": "5bd5b0a6fc1061aaa3f9ad495f6b3428402e23542cc3e58b8ca8ae5c959d9288",
+    "src/modeling/multistation_torch_data.py": "d6e04d2bfa08150a8f92f1ffb9c939a9b5f69e42a9ce1cc6aafa2114853686e0",
+    "src/modeling/multistation_scaling.py": "9ed0e1fe74a36a543e44f1752f845a8cddd07106b07f875a3f6ce74458c78ea9",
+    "src/modeling/multistation_dataset.py": "228aa511f9193a17a2bb91cefd2b4b81b6be953eb5281592d19e78f121343a8f"
+  },
+  "train_file_sha256": {
+    "data/processed/multistation_v1/train/USGS-01632900.csv": "ed67fcb0b9429956aa2a7aa2dcec262a9ba552e85ac724f1de3acac5d410835a",
+    "data/processed/masks_multistation_v1/train/USGS-01632900.jsonl": "7dc9134ad332ece229a23256eaf5454c1455329e6f17fd1a3d46eadbbf091712",
+    "data/processed/multistation_v1/train/USGS-02035000.csv": "fcd7513f12bae70e871d5162a1b578e7f3d9e392b787856894fa27235b2de98e",
+    "data/processed/masks_multistation_v1/train/USGS-02035000.jsonl": "c9a3e940c9329cf9989051798e1dc23ef030d50dc6cb7643533bf85d6a85f249",
+    "data/processed/multistation_v1/train/USGS-02054750.csv": "7e9fdac0f6a15f8321147a1ee1af08b5ba8543d1f809471f0a2177c6caa5b3fa",
+    "data/processed/masks_multistation_v1/train/USGS-02054750.jsonl": "23fd6a832819bf1e78db6eb1239f1d2d28536daa98b162273b7591bd156de718",
+    "data/processed/multistation_v1/train/USGS-05543010.csv": "ae27742fd69be7263e59d3cede34c25988115240091bf074a6e9834ef3052e89",
+    "data/processed/masks_multistation_v1/train/USGS-05543010.jsonl": "15aa67cf75213f5b4c29b0f4df88131f93df4b5ba17e292efcb5b327b61c229e",
+    "data/processed/multistation_v1/train/USGS-04027000.csv": "b4b33596ecd829719f365a3df01a2200dc2581ee8620aa9270856c70f8f8e7a7",
+    "data/processed/masks_multistation_v1/train/USGS-04027000.jsonl": "6949c926a68f0d92fe6ff83961e7493043092a267405786f28dc260f67bbe09b"
+  },
+  "training_code_files": {
+    "trainer": "src/modeling/train_conditional_diffusion_screen.py",
+    "diffusion_model": "src/modeling/multistation_conditional_diffusion.py",
+    "control_model": "src/modeling/multistation_control_tcn.py",
+    "torch_data": "src/modeling/multistation_torch_data.py",
+    "scaler": "src/modeling/multistation_scaling.py",
+    "dataset": "src/modeling/multistation_dataset.py"
+  },
+  "selection_rule": "Metadata-only subset of the previous fixed 150; one long single-channel temperature and DO per train station. Prefer 14/17 days alternating by sorted station/channel, then SHA256(20261206|example_id); available-duration fallback recorded in selection.",
+  "previous_selection_sha256": "6516aa1245042ce8449f1165129464629c093142c5939be0773a5fd00391055e",
+  "selected_examples": [
+    {
+      "dataset_index": 148,
+      "station_id": "USGS-01632900",
+      "window_family": "long",
+      "example_id": "train_USGS-01632900_long_single_00010_14d_00013",
+      "pattern_id": "single_00010",
+      "masked_steps_per_channel": 1344,
+      "parameter_codes": [
+        "00010"
+      ],
+      "window_start_utc": "2019-04-26T00:00:00Z",
+      "mask_start_utc": "2019-05-02T12:00:00Z",
+      "window_steps": 2880,
+      "mask_end_exclusive_utc": "2019-05-16T12:00:00Z",
+      "window_end_exclusive_utc": "2019-05-26T00:00:00Z"
+    },
+    {
+      "dataset_index": 74,
+      "station_id": "USGS-01632900",
+      "window_family": "long",
+      "example_id": "train_USGS-01632900_long_single_00300_14d_00006",
+      "pattern_id": "single_00300",
+      "masked_steps_per_channel": 1344,
+      "parameter_codes": [
+        "00300"
+      ],
+      "window_start_utc": "2018-06-29T00:00:00Z",
+      "mask_start_utc": "2018-07-07T22:45:00Z",
+      "window_steps": 2880,
+      "mask_end_exclusive_utc": "2018-07-21T22:45:00Z",
+      "window_end_exclusive_utc": "2018-07-29T00:00:00Z"
+    },
+    {
+      "dataset_index": 10308,
+      "station_id": "USGS-02035000",
+      "window_family": "long",
+      "example_id": "train_USGS-02035000_long_single_00010_17d_00035",
+      "pattern_id": "single_00010",
+      "masked_steps_per_channel": 1632,
+      "parameter_codes": [
+        "00010"
+      ],
+      "window_start_utc": "2018-08-14T04:00:00Z",
+      "mask_start_utc": "2018-08-20T04:30:00Z",
+      "window_steps": 2880,
+      "mask_end_exclusive_utc": "2018-09-06T04:30:00Z",
+      "window_end_exclusive_utc": "2018-09-13T04:00:00Z"
+    },
+    {
+      "dataset_index": 10337,
+      "station_id": "USGS-02035000",
+      "window_family": "long",
+      "example_id": "train_USGS-02035000_long_single_00300_14d_00046",
+      "pattern_id": "single_00300",
+      "masked_steps_per_channel": 1344,
+      "parameter_codes": [
+        "00300"
+      ],
+      "window_start_utc": "2018-12-18T04:00:00Z",
+      "mask_start_utc": "2018-12-26T17:15:00Z",
+      "window_steps": 2880,
+      "mask_end_exclusive_utc": "2019-01-09T17:15:00Z",
+      "window_end_exclusive_utc": "2019-01-17T04:00:00Z"
+    },
+    {
+      "dataset_index": 20953,
+      "station_id": "USGS-02054750",
+      "window_family": "long",
+      "example_id": "train_USGS-02054750_long_single_00010_14d_00033",
+      "pattern_id": "single_00010",
+      "masked_steps_per_channel": 1344,
+      "parameter_codes": [
+        "00010"
+      ],
+      "window_start_utc": "2025-07-18T17:15:00Z",
+      "mask_start_utc": "2025-07-25T20:45:00Z",
+      "window_steps": 2880,
+      "mask_end_exclusive_utc": "2025-08-08T20:45:00Z",
+      "window_end_exclusive_utc": "2025-08-17T17:15:00Z"
+    },
+    {
+      "dataset_index": 21029,
+      "station_id": "USGS-02054750",
+      "window_family": "long",
+      "example_id": "train_USGS-02054750_long_single_00300_17d_00049",
+      "pattern_id": "single_00300",
+      "masked_steps_per_channel": 1632,
+      "parameter_codes": [
+        "00300"
+      ],
+      "window_start_utc": "2026-09-04T17:15:00Z",
+      "mask_start_utc": "2026-09-11T17:15:00Z",
+      "window_steps": 2880,
+      "mask_end_exclusive_utc": "2026-09-28T17:15:00Z",
+      "window_end_exclusive_utc": "2026-10-04T17:15:00Z"
+    },
+    {
+      "dataset_index": 39160,
+      "station_id": "USGS-04027000",
+      "window_family": "long",
+      "example_id": "train_USGS-04027000_long_single_00010_17d_00012",
+      "pattern_id": "single_00010",
+      "masked_steps_per_channel": 1632,
+      "parameter_codes": [
+        "00010"
+      ],
+      "window_start_utc": "2013-02-28T05:00:00Z",
+      "mask_start_utc": "2013-03-06T18:45:00Z",
+      "window_steps": 2880,
+      "mask_end_exclusive_utc": "2013-03-23T18:45:00Z",
+      "window_end_exclusive_utc": "2013-03-30T05:00:00Z"
+    },
+    {
+      "dataset_index": 39255,
+      "station_id": "USGS-04027000",
+      "window_family": "long",
+      "example_id": "train_USGS-04027000_long_single_00300_17d_00023",
+      "pattern_id": "single_00300",
+      "masked_steps_per_channel": 1632,
+      "parameter_codes": [
+        "00300"
+      ],
+      "window_start_utc": "2014-09-18T05:00:00Z",
+      "mask_start_utc": "2014-09-25T03:15:00Z",
+      "window_steps": 2880,
+      "mask_end_exclusive_utc": "2014-10-12T03:15:00Z",
+      "window_end_exclusive_utc": "2014-10-18T05:00:00Z"
+    },
+    {
+      "dataset_index": 29727,
+      "station_id": "USGS-05543010",
+      "window_family": "long",
+      "example_id": "train_USGS-05543010_long_single_00010_14d_00075",
+      "pattern_id": "single_00010",
+      "masked_steps_per_channel": 1344,
+      "parameter_codes": [
+        "00010"
+      ],
+      "window_start_utc": "2023-09-14T06:00:00Z",
+      "mask_start_utc": "2023-09-21T21:15:00Z",
+      "window_steps": 2880,
+      "mask_end_exclusive_utc": "2023-10-05T21:15:00Z",
+      "window_end_exclusive_utc": "2023-10-14T06:00:00Z"
+    },
+    {
+      "dataset_index": 29568,
+      "station_id": "USGS-05543010",
+      "window_family": "long",
+      "example_id": "train_USGS-05543010_long_single_00300_17d_00005",
+      "pattern_id": "single_00300",
+      "masked_steps_per_channel": 1632,
+      "parameter_codes": [
+        "00300"
+      ],
+      "window_start_utc": "2020-11-12T06:00:00Z",
+      "mask_start_utc": "2020-11-18T08:30:00Z",
+      "window_steps": 2880,
+      "mask_end_exclusive_utc": "2020-12-05T08:30:00Z",
+      "window_end_exclusive_utc": "2020-12-12T06:00:00Z"
+    }
+  ],
+  "selection_sha256": "cdd57ea7f035aaaf6302992161d69628a8bfed1474d286ee228e0a0701dc8e84",
+  "sample_seed": 20261121,
+  "seed_namespace": "train_only_diffusion_in_sample_diagnostic_v1",
+  "samples_per_example": 100,
+  "sample_chunk_size": 8,
+  "diffusion_steps": 50,
+  "selected_reverse_steps_zero_based": [
+    49,
+    39,
+    29,
+    19,
+    9,
+    4,
+    1,
+    0
+  ],
+  "retained_trajectory_draw_indices": [
+    0,
+    1,
+    2
+  ],
+  "quantiles": [
+    0.05,
+    0.5,
+    0.95
+  ],
+  "sampler": "Call unchanged sample(); temporarily observe forward inputs/epsilon without consuming RNG or altering return values; require exact equality with an unobserved same-seed sample for every example.",
+  "target_gate": "Persist and hash every selected target-free prediction/trace before the first loss_targets_at call.",
+  "interpretation_limit": "Descriptive in-sample train trace. Intermediate x_t is noisy, x0_hat is a diagnostic estimate; neither is a calibrated interval. No known true epsilon exists on a generated reverse chain. No CI, retraining, scaler change, hybrid fitting, validation or final-test dataset."
+}

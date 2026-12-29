@@ -1,0 +1,26 @@
+{
+  "version": "physical_event_hybrid_v4",
+  "seed": 20261224,
+  "fit_windows": ["fit_2023_0", "fit_2024_0"],
+  "validation_windows": ["validation_2025_0"],
+  "checks": [
+    {"station": "USGS-05553700", "year": 2024, "days": 30},
+    {"station": "USGS-03512000", "year": 2022, "days": 25}
+  ],
+  "embargo_days": 7,
+  "mask_fractions": [0.4, 0.5, 0.6],
+  "mask_channels": [0, 1, 2, 3, 4],
+  "diffusion_draws": 4,
+  "hidden_width": 32,
+  "max_residual_iqr": 0.5,
+  "steps": 150,
+  "validation_every": 10,
+  "learning_rate": 0.003,
+  "loss_weights": {"point": 1.0, "extrema": 0.15, "time": 0.05, "duration": 0.1, "spread": 0.1, "physics": 0.05, "residual": 0.02},
+  "soft_time_temperature": 0.25,
+  "soft_threshold_temperature": 0.1,
+  "hard_nonnegative_channels": [1, 2, 4],
+  "ph_screen": [0, 14],
+  "selection": "SHA256-ranked complete daily starts excluding V2.2 and V3 windows plus seven-day embargo",
+  "purpose": "Exploratory residual and physical projection pilot on exposed stations; no independent final"
+}

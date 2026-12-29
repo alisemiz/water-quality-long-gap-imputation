@@ -1,0 +1,15 @@
+{
+  "version": "four_goal_station_acquisition_v14",
+  "seed": 20261223,
+  "inventory": "data/interim/modeling/reports/next_research_feasibility_v2/station_metadata_inventory.csv",
+  "minimum_metadata_days": 90,
+  "minimum_stations_goal": 12,
+  "preferred_stations_goal": 20,
+  "minimum_huc2_goal": 3,
+  "window_days": 30,
+  "embargo_days": 7,
+  "minimum_channel_coverage": 0.9,
+  "maximum_periods_per_station": 6,
+  "network_distance_km": 2000,
+  "scope": "New public USGS stations. Exclude previously archived or screened stations and their HUC4 units. Select using metadata and availability only. Keep the final cohort inaccessible to development."
+}

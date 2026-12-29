@@ -1,0 +1,65 @@
+{
+  "dataset_id": "james_river_15min_candidate_v1",
+  "status": "candidate_for_full_period_eda",
+  "station_id": "USGS-02035000",
+  "station_name": "James River at Cartersville",
+  "station_role": "pending_station_group_split",
+  "reference_interval_minutes": 15,
+  "grid_start_utc": "2012-04-03T04:00:00Z",
+  "grid_end_exclusive_utc": "2026-11-04T00:00:00Z",
+  "channels": {
+    "00010": {
+      "name": "water_temperature",
+      "unit": "degC",
+      "time_series_ids": ["ffa73ff461004cb49ea4222ec1797762"]
+    },
+    "00095": {
+      "name": "specific_conductance",
+      "unit": "uS/cm",
+      "time_series_ids": ["a946612757e746e5939e5338db7369f3"]
+    },
+    "00300": {
+      "name": "dissolved_oxygen",
+      "unit": "mg/l",
+      "time_series_ids": ["be8e96e4896a487aa76fc27dd603a3b9"]
+    },
+    "00400": {
+      "name": "pH",
+      "unit": "pH Units",
+      "time_series_ids": ["c8bfe5df584348ac95ff140555b020af"]
+    },
+    "63680": {
+      "name": "turbidity",
+      "unit": "_FNU",
+      "time_series_ids": [
+        "0c3a6ac9f2de409ca93d49065592306b",
+        "f0e453c7dd0546eaba83395ff13f728d"
+      ],
+      "series_transition": {
+        "old_series_metadata_end_utc": "2017-07-26T14:45:00.000001Z",
+        "new_series_metadata_start_utc": "2017-07-27T16:00:00.000001Z",
+        "concurrent_archive_timestamps": 0,
+        "source_units_match": true,
+        "treatment": "Keep both sequential source series IDs in one channel and preserve the transition gap."
+      }
+    }
+  },
+  "quality_policy": {
+    "target_eligible_approval_status": "Approved",
+    "target_eligible_qualifier": "none",
+    "retain_raw_value_and_flags": true,
+    "provisional_values_are_not_targets": true,
+    "estimated_or_other_qualified_values_are_not_targets": true
+  },
+  "chronological_splits_utc": [
+    {
+      "name": "candidate_full_period_eda",
+      "start": "2012-04-03T04:00:00Z",
+      "end_exclusive": "2026-11-04T00:00:00Z"
+    }
+  ],
+  "source_audit": "data/interim/stations/USGS-02035000/analysis/archive_boundary_audit.json",
+  "model_training_performed": false,
+  "synthetic_masks_generated": false,
+  "candidate_window_rationale": "The EDA window begins at the first exact five-channel observation. Earlier raw observations remain archived; the first two archive chunks also contain substantial off-grid records and no dissolved-oxygen observations, so they are excluded from this 15-minute five-channel grid. This dataset does not assign a station split role."
+}

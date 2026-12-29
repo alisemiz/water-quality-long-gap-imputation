@@ -1,0 +1,18 @@
+{
+  "version": "four_goal_discovery_v25c",
+  "seed": 20270126,
+  "states": ["Pennsylvania", "Oregon", "Washington", "Wisconsin", "Minnesota", "New York", "Colorado", "Missouri", "Tennessee", "North Carolina"],
+  "minimum_metadata_days": 90,
+  "minimum_stations_goal": 12,
+  "preferred_stations": 16,
+  "minimum_huc2_goal": 3,
+  "window_days": 30,
+  "embargo_days": 7,
+  "minimum_channel_coverage": 0.9,
+  "network_distance_km": 2000,
+  "latest_year": 2024,
+  "earliest_year": 2019,
+  "maximum_periods_per_station": 16,
+  "maximum_candidates": 40,
+  "maximum_metadata_pages": 12
+}

@@ -1,0 +1,4119 @@
+{
+  "mask_plan_id": "multistation_short_medium_long_masks_v1",
+  "split_id": "multistation_station_holdout_v1",
+  "created_at_utc": "2026-11-10T15:08:39+00:00",
+  "status": "generated_multistation_masks_v1",
+  "mask_config": "configs\\data_engineering\\mask_scenarios_multistation_v1.json",
+  "mask_config_sha256": "d91bcb86668741bf6c6e635783665eada20f117dfbdd6688a5cdaf71b778bd57",
+  "split_manifest": "data\\processed\\multistation_v1\\manifest.json",
+  "split_validation": "data\\processed\\multistation_v1\\split_validation.json",
+  "eligibility_policy": "masked_channels_target_eligible_inside_blackout",
+  "task_families": [
+    {
+      "id": "short",
+      "window_minutes": 4320,
+      "min_context_minutes_each_side": 360,
+      "training_candidate_stride_minutes": 1440,
+      "evaluation_position": "centered",
+      "block_minutes": [
+        15,
+        60,
+        360,
+        1440
+      ]
+    },
+    {
+      "id": "medium",
+      "window_minutes": 20160,
+      "min_context_minutes_each_side": 1440,
+      "training_candidate_stride_minutes": 2880,
+      "evaluation_position": "centered",
+      "block_minutes": [
+        2880,
+        4320,
+        10080
+      ]
+    },
+    {
+      "id": "long",
+      "window_minutes": 43200,
+      "min_context_minutes_each_side": 8640,
+      "training_candidate_stride_minutes": 10080,
+      "evaluation_position": "centered",
+      "block_minutes": [
+        20160,
+        24480
+      ]
+    }
+  ],
+  "excluded_stress_family": {
+    "family_id": "stress_only",
+    "candidate_blackout": "30 days",
+    "decision": "excluded_from_v1",
+    "reason": "The validation station has zero independent 60-day-window candidates for the all-five-channel 30-day blackout, and the final-test station has only three. Some single-channel/paired patterns also fall below the declared 10-cluster threshold. Retain 14- and 17-day long tasks; revisit 30-day stress only with more held-out support."
+  },
+  "station_outputs": [
+    {
+      "station_id": "USGS-01632900",
+      "station_role": "train",
+      "station_class": "core",
+      "path": "data\\processed\\masks_multistation_v1\\train\\USGS-01632900.jsonl",
+      "sha256": "7dc9134ad332ece229a23256eaf5454c1455329e6f17fd1a3d46eadbbf091712",
+      "example_count": 9930,
+      "source_csv_sha256": "ed67fcb0b9429956aa2a7aa2dcec262a9ba552e85ac724f1de3acac5d410835a",
+      "task_support": [
+        {
+          "family_id": "short",
+          "pattern_id": "single_00010",
+          "block_minutes": 15,
+          "candidate_window_count": 3266,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "single_00010",
+          "block_minutes": 60,
+          "candidate_window_count": 3265,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "single_00010",
+          "block_minutes": 360,
+          "candidate_window_count": 3264,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "single_00010",
+          "block_minutes": 1440,
+          "candidate_window_count": 3197,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "single_00010",
+          "block_minutes": 2880,
+          "candidate_window_count": 1604,
+          "selected_example_count": 182,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "single_00010",
+          "block_minutes": 4320,
+          "candidate_window_count": 1602,
+          "selected_example_count": 182,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "single_00010",
+          "block_minutes": 10080,
+          "candidate_window_count": 1436,
+          "selected_example_count": 175,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "long",
+          "pattern_id": "single_00010",
+          "block_minutes": 20160,
+          "candidate_window_count": 272,
+          "selected_example_count": 67,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "long",
+          "pattern_id": "single_00010",
+          "block_minutes": 24480,
+          "candidate_window_count": 235,
+          "selected_example_count": 63,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "single_00095",
+          "block_minutes": 15,
+          "candidate_window_count": 3254,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "single_00095",
+          "block_minutes": 60,
+          "candidate_window_count": 3252,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "single_00095",
+          "block_minutes": 360,
+          "candidate_window_count": 3249,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "single_00095",
+          "block_minutes": 1440,
+          "candidate_window_count": 3239,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "single_00095",
+          "block_minutes": 2880,
+          "candidate_window_count": 1629,
+          "selected_example_count": 189,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "single_00095",
+          "block_minutes": 4320,
+          "candidate_window_count": 1625,
+          "selected_example_count": 180,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "single_00095",
+          "block_minutes": 10080,
+          "candidate_window_count": 1388,
+          "selected_example_count": 181,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "long",
+          "pattern_id": "single_00095",
+          "block_minutes": 20160,
+          "candidate_window_count": 232,
+          "selected_example_count": 65,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "long",
+          "pattern_id": "single_00095",
+          "block_minutes": 24480,
+          "candidate_window_count": 187,
+          "selected_example_count": 54,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "single_00300",
+          "block_minutes": 15,
+          "candidate_window_count": 3266,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "single_00300",
+          "block_minutes": 60,
+          "candidate_window_count": 3265,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "single_00300",
+          "block_minutes": 360,
+          "candidate_window_count": 3263,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "single_00300",
+          "block_minutes": 1440,
+          "candidate_window_count": 3257,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "single_00300",
+          "block_minutes": 2880,
+          "candidate_window_count": 1632,
+          "selected_example_count": 182,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "single_00300",
+          "block_minutes": 4320,
+          "candidate_window_count": 1632,
+          "selected_example_count": 184,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "single_00300",
+          "block_minutes": 10080,
+          "candidate_window_count": 1496,
+          "selected_example_count": 179,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "long",
+          "pattern_id": "single_00300",
+          "block_minutes": 20160,
+          "candidate_window_count": 290,
+          "selected_example_count": 70,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "long",
+          "pattern_id": "single_00300",
+          "block_minutes": 24480,
+          "candidate_window_count": 260,
+          "selected_example_count": 65,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "single_00400",
+          "block_minutes": 15,
+          "candidate_window_count": 3266,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "single_00400",
+          "block_minutes": 60,
+          "candidate_window_count": 3265,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "single_00400",
+          "block_minutes": 360,
+          "candidate_window_count": 3263,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "single_00400",
+          "block_minutes": 1440,
+          "candidate_window_count": 3259,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "single_00400",
+          "block_minutes": 2880,
+          "candidate_window_count": 1632,
+          "selected_example_count": 186,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "single_00400",
+          "block_minutes": 4320,
+          "candidate_window_count": 1632,
+          "selected_example_count": 180,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "single_00400",
+          "block_minutes": 10080,
+          "candidate_window_count": 1508,
+          "selected_example_count": 182,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "long",
+          "pattern_id": "single_00400",
+          "block_minutes": 20160,
+          "candidate_window_count": 308,
+          "selected_example_count": 70,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "long",
+          "pattern_id": "single_00400",
+          "block_minutes": 24480,
+          "candidate_window_count": 277,
+          "selected_example_count": 66,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "single_63680",
+          "block_minutes": 15,
+          "candidate_window_count": 3231,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "single_63680",
+          "block_minutes": 60,
+          "candidate_window_count": 3228,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "single_63680",
+          "block_minutes": 360,
+          "candidate_window_count": 3220,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "single_63680",
+          "block_minutes": 1440,
+          "candidate_window_count": 3095,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "single_63680",
+          "block_minutes": 2880,
+          "candidate_window_count": 1602,
+          "selected_example_count": 176,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "single_63680",
+          "block_minutes": 4320,
+          "candidate_window_count": 1528,
+          "selected_example_count": 175,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "single_63680",
+          "block_minutes": 10080,
+          "candidate_window_count": 868,
+          "selected_example_count": 137,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "long",
+          "pattern_id": "single_63680",
+          "block_minutes": 20160,
+          "candidate_window_count": 95,
+          "selected_example_count": 38,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "long",
+          "pattern_id": "single_63680",
+          "block_minutes": 24480,
+          "candidate_window_count": 55,
+          "selected_example_count": 25,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "paired_conductance_turbidity",
+          "block_minutes": 15,
+          "candidate_window_count": 3219,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "paired_conductance_turbidity",
+          "block_minutes": 60,
+          "candidate_window_count": 3215,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "paired_conductance_turbidity",
+          "block_minutes": 360,
+          "candidate_window_count": 3205,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "paired_conductance_turbidity",
+          "block_minutes": 1440,
+          "candidate_window_count": 3072,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "paired_conductance_turbidity",
+          "block_minutes": 2880,
+          "candidate_window_count": 1599,
+          "selected_example_count": 180,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "paired_conductance_turbidity",
+          "block_minutes": 4320,
+          "candidate_window_count": 1520,
+          "selected_example_count": 180,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "paired_conductance_turbidity",
+          "block_minutes": 10080,
+          "candidate_window_count": 818,
+          "selected_example_count": 134,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "long",
+          "pattern_id": "paired_conductance_turbidity",
+          "block_minutes": 20160,
+          "candidate_window_count": 84,
+          "selected_example_count": 36,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "long",
+          "pattern_id": "paired_conductance_turbidity",
+          "block_minutes": 24480,
+          "candidate_window_count": 48,
+          "selected_example_count": 20,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "full_five_channel_blackout",
+          "block_minutes": 15,
+          "candidate_window_count": 3219,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "full_five_channel_blackout",
+          "block_minutes": 60,
+          "candidate_window_count": 3215,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "full_five_channel_blackout",
+          "block_minutes": 360,
+          "candidate_window_count": 3203,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "full_five_channel_blackout",
+          "block_minutes": 1440,
+          "candidate_window_count": 3002,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "full_five_channel_blackout",
+          "block_minutes": 2880,
+          "candidate_window_count": 1571,
+          "selected_example_count": 178,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "full_five_channel_blackout",
+          "block_minutes": 4320,
+          "candidate_window_count": 1484,
+          "selected_example_count": 178,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "full_five_channel_blackout",
+          "block_minutes": 10080,
+          "candidate_window_count": 741,
+          "selected_example_count": 124,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "long",
+          "pattern_id": "full_five_channel_blackout",
+          "block_minutes": 20160,
+          "candidate_window_count": 74,
+          "selected_example_count": 31,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "long",
+          "pattern_id": "full_five_channel_blackout",
+          "block_minutes": 24480,
+          "candidate_window_count": 41,
+          "selected_example_count": 16,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        }
+      ]
+    },
+    {
+      "station_id": "USGS-02035000",
+      "station_role": "train",
+      "station_class": "core",
+      "path": "data\\processed\\masks_multistation_v1\\train\\USGS-02035000.jsonl",
+      "sha256": "c9a3e940c9329cf9989051798e1dc23ef030d50dc6cb7643533bf85d6a85f249",
+      "example_count": 10665,
+      "source_csv_sha256": "fcd7513f12bae70e871d5162a1b578e7f3d9e392b787856894fa27235b2de98e",
+      "task_support": [
+        {
+          "family_id": "short",
+          "pattern_id": "single_00010",
+          "block_minutes": 15,
+          "candidate_window_count": 5195,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "single_00010",
+          "block_minutes": 60,
+          "candidate_window_count": 5195,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "single_00010",
+          "block_minutes": 360,
+          "candidate_window_count": 5191,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "single_00010",
+          "block_minutes": 1440,
+          "candidate_window_count": 5113,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "single_00010",
+          "block_minutes": 2880,
+          "candidate_window_count": 2606,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "single_00010",
+          "block_minutes": 4320,
+          "candidate_window_count": 2597,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "single_00010",
+          "block_minutes": 10080,
+          "candidate_window_count": 2234,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "long",
+          "pattern_id": "single_00010",
+          "block_minutes": 20160,
+          "candidate_window_count": 454,
+          "selected_example_count": 103,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "long",
+          "pattern_id": "single_00010",
+          "block_minutes": 24480,
+          "candidate_window_count": 310,
+          "selected_example_count": 90,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "single_00095",
+          "block_minutes": 15,
+          "candidate_window_count": 5168,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "single_00095",
+          "block_minutes": 60,
+          "candidate_window_count": 5168,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "single_00095",
+          "block_minutes": 360,
+          "candidate_window_count": 5162,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "single_00095",
+          "block_minutes": 1440,
+          "candidate_window_count": 5034,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "single_00095",
+          "block_minutes": 2880,
+          "candidate_window_count": 2593,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "single_00095",
+          "block_minutes": 4320,
+          "candidate_window_count": 2571,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "single_00095",
+          "block_minutes": 10080,
+          "candidate_window_count": 2005,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "long",
+          "pattern_id": "single_00095",
+          "block_minutes": 20160,
+          "candidate_window_count": 349,
+          "selected_example_count": 97,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "long",
+          "pattern_id": "single_00095",
+          "block_minutes": 24480,
+          "candidate_window_count": 217,
+          "selected_example_count": 74,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "single_00300",
+          "block_minutes": 15,
+          "candidate_window_count": 5092,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "single_00300",
+          "block_minutes": 60,
+          "candidate_window_count": 5092,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "single_00300",
+          "block_minutes": 360,
+          "candidate_window_count": 5089,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "single_00300",
+          "block_minutes": 1440,
+          "candidate_window_count": 5005,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "single_00300",
+          "block_minutes": 2880,
+          "candidate_window_count": 2560,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "single_00300",
+          "block_minutes": 4320,
+          "candidate_window_count": 2548,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "single_00300",
+          "block_minutes": 10080,
+          "candidate_window_count": 2151,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "long",
+          "pattern_id": "single_00300",
+          "block_minutes": 20160,
+          "candidate_window_count": 424,
+          "selected_example_count": 103,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "long",
+          "pattern_id": "single_00300",
+          "block_minutes": 24480,
+          "candidate_window_count": 288,
+          "selected_example_count": 86,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "single_00400",
+          "block_minutes": 15,
+          "candidate_window_count": 5062,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "single_00400",
+          "block_minutes": 60,
+          "candidate_window_count": 5062,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "single_00400",
+          "block_minutes": 360,
+          "candidate_window_count": 5057,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "single_00400",
+          "block_minutes": 1440,
+          "candidate_window_count": 4969,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "single_00400",
+          "block_minutes": 2880,
+          "candidate_window_count": 2547,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "single_00400",
+          "block_minutes": 4320,
+          "candidate_window_count": 2535,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "single_00400",
+          "block_minutes": 10080,
+          "candidate_window_count": 2164,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "long",
+          "pattern_id": "single_00400",
+          "block_minutes": 20160,
+          "candidate_window_count": 440,
+          "selected_example_count": 104,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "long",
+          "pattern_id": "single_00400",
+          "block_minutes": 24480,
+          "candidate_window_count": 296,
+          "selected_example_count": 88,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "single_63680",
+          "block_minutes": 15,
+          "candidate_window_count": 5076,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "single_63680",
+          "block_minutes": 60,
+          "candidate_window_count": 5073,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "single_63680",
+          "block_minutes": 360,
+          "candidate_window_count": 5055,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "single_63680",
+          "block_minutes": 1440,
+          "candidate_window_count": 4634,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "single_63680",
+          "block_minutes": 2880,
+          "candidate_window_count": 2549,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "single_63680",
+          "block_minutes": 4320,
+          "candidate_window_count": 2405,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "single_63680",
+          "block_minutes": 10080,
+          "candidate_window_count": 1116,
+          "selected_example_count": 192,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "long",
+          "pattern_id": "single_63680",
+          "block_minutes": 20160,
+          "candidate_window_count": 94,
+          "selected_example_count": 43,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "long",
+          "pattern_id": "single_63680",
+          "block_minutes": 24480,
+          "candidate_window_count": 39,
+          "selected_example_count": 22,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "paired_conductance_turbidity",
+          "block_minutes": 15,
+          "candidate_window_count": 5058,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "paired_conductance_turbidity",
+          "block_minutes": 60,
+          "candidate_window_count": 5055,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "paired_conductance_turbidity",
+          "block_minutes": 360,
+          "candidate_window_count": 5035,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "paired_conductance_turbidity",
+          "block_minutes": 1440,
+          "candidate_window_count": 4558,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "paired_conductance_turbidity",
+          "block_minutes": 2880,
+          "candidate_window_count": 2531,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "paired_conductance_turbidity",
+          "block_minutes": 4320,
+          "candidate_window_count": 2359,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "paired_conductance_turbidity",
+          "block_minutes": 10080,
+          "candidate_window_count": 1006,
+          "selected_example_count": 177,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "long",
+          "pattern_id": "paired_conductance_turbidity",
+          "block_minutes": 20160,
+          "candidate_window_count": 79,
+          "selected_example_count": 41,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "long",
+          "pattern_id": "paired_conductance_turbidity",
+          "block_minutes": 24480,
+          "candidate_window_count": 33,
+          "selected_example_count": 20,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "full_five_channel_blackout",
+          "block_minutes": 15,
+          "candidate_window_count": 4947,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "full_five_channel_blackout",
+          "block_minutes": 60,
+          "candidate_window_count": 4944,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "full_five_channel_blackout",
+          "block_minutes": 360,
+          "candidate_window_count": 4925,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "full_five_channel_blackout",
+          "block_minutes": 1440,
+          "candidate_window_count": 4448,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "full_five_channel_blackout",
+          "block_minutes": 2880,
+          "candidate_window_count": 2482,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "full_five_channel_blackout",
+          "block_minutes": 4320,
+          "candidate_window_count": 2305,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "full_five_channel_blackout",
+          "block_minutes": 10080,
+          "candidate_window_count": 956,
+          "selected_example_count": 173,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "long",
+          "pattern_id": "full_five_channel_blackout",
+          "block_minutes": 20160,
+          "candidate_window_count": 70,
+          "selected_example_count": 35,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "long",
+          "pattern_id": "full_five_channel_blackout",
+          "block_minutes": 24480,
+          "candidate_window_count": 29,
+          "selected_example_count": 17,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        }
+      ]
+    },
+    {
+      "station_id": "USGS-02054750",
+      "station_role": "train",
+      "station_class": "core",
+      "path": "data\\processed\\masks_multistation_v1\\train\\USGS-02054750.jsonl",
+      "sha256": "23fd6a832819bf1e78db6eb1239f1d2d28536daa98b162273b7591bd156de718",
+      "example_count": 8753,
+      "source_csv_sha256": "7e9fdac0f6a15f8321147a1ee1af08b5ba8543d1f809471f0a2177c6caa5b3fa",
+      "task_support": [
+        {
+          "family_id": "short",
+          "pattern_id": "single_00010",
+          "block_minutes": 15,
+          "candidate_window_count": 2570,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "single_00010",
+          "block_minutes": 60,
+          "candidate_window_count": 2570,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "single_00010",
+          "block_minutes": 360,
+          "candidate_window_count": 2565,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "single_00010",
+          "block_minutes": 1440,
+          "candidate_window_count": 2357,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "single_00010",
+          "block_minutes": 2880,
+          "candidate_window_count": 1193,
+          "selected_example_count": 133,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "single_00010",
+          "block_minutes": 4320,
+          "candidate_window_count": 1177,
+          "selected_example_count": 137,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "single_00010",
+          "block_minutes": 10080,
+          "candidate_window_count": 924,
+          "selected_example_count": 122,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "long",
+          "pattern_id": "single_00010",
+          "block_minutes": 20160,
+          "candidate_window_count": 147,
+          "selected_example_count": 43,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "long",
+          "pattern_id": "single_00010",
+          "block_minutes": 24480,
+          "candidate_window_count": 121,
+          "selected_example_count": 38,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "single_00095",
+          "block_minutes": 15,
+          "candidate_window_count": 2517,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "single_00095",
+          "block_minutes": 60,
+          "candidate_window_count": 2517,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "single_00095",
+          "block_minutes": 360,
+          "candidate_window_count": 2515,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "single_00095",
+          "block_minutes": 1440,
+          "candidate_window_count": 2439,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "single_00095",
+          "block_minutes": 2880,
+          "candidate_window_count": 1249,
+          "selected_example_count": 140,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "single_00095",
+          "block_minutes": 4320,
+          "candidate_window_count": 1239,
+          "selected_example_count": 142,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "single_00095",
+          "block_minutes": 10080,
+          "candidate_window_count": 978,
+          "selected_example_count": 131,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "long",
+          "pattern_id": "single_00095",
+          "block_minutes": 20160,
+          "candidate_window_count": 158,
+          "selected_example_count": 42,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "long",
+          "pattern_id": "single_00095",
+          "block_minutes": 24480,
+          "candidate_window_count": 138,
+          "selected_example_count": 40,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "single_00300",
+          "block_minutes": 15,
+          "candidate_window_count": 2570,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "single_00300",
+          "block_minutes": 60,
+          "candidate_window_count": 2570,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "single_00300",
+          "block_minutes": 360,
+          "candidate_window_count": 2569,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "single_00300",
+          "block_minutes": 1440,
+          "candidate_window_count": 2548,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "single_00300",
+          "block_minutes": 2880,
+          "candidate_window_count": 1283,
+          "selected_example_count": 142,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "single_00300",
+          "block_minutes": 4320,
+          "candidate_window_count": 1283,
+          "selected_example_count": 138,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "single_00300",
+          "block_minutes": 10080,
+          "candidate_window_count": 1144,
+          "selected_example_count": 140,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "long",
+          "pattern_id": "single_00300",
+          "block_minutes": 20160,
+          "candidate_window_count": 209,
+          "selected_example_count": 53,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "long",
+          "pattern_id": "single_00300",
+          "block_minutes": 24480,
+          "candidate_window_count": 190,
+          "selected_example_count": 50,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "single_00400",
+          "block_minutes": 15,
+          "candidate_window_count": 2570,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "single_00400",
+          "block_minutes": 60,
+          "candidate_window_count": 2570,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "single_00400",
+          "block_minutes": 360,
+          "candidate_window_count": 2569,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "single_00400",
+          "block_minutes": 1440,
+          "candidate_window_count": 2525,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "single_00400",
+          "block_minutes": 2880,
+          "candidate_window_count": 1283,
+          "selected_example_count": 144,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "single_00400",
+          "block_minutes": 4320,
+          "candidate_window_count": 1281,
+          "selected_example_count": 146,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "single_00400",
+          "block_minutes": 10080,
+          "candidate_window_count": 1118,
+          "selected_example_count": 136,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "long",
+          "pattern_id": "single_00400",
+          "block_minutes": 20160,
+          "candidate_window_count": 213,
+          "selected_example_count": 50,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "long",
+          "pattern_id": "single_00400",
+          "block_minutes": 24480,
+          "candidate_window_count": 194,
+          "selected_example_count": 47,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "single_63680",
+          "block_minutes": 15,
+          "candidate_window_count": 2547,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "single_63680",
+          "block_minutes": 60,
+          "candidate_window_count": 2547,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "single_63680",
+          "block_minutes": 360,
+          "candidate_window_count": 2546,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "single_63680",
+          "block_minutes": 1440,
+          "candidate_window_count": 2376,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "single_63680",
+          "block_minutes": 2880,
+          "candidate_window_count": 1253,
+          "selected_example_count": 141,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "single_63680",
+          "block_minutes": 4320,
+          "candidate_window_count": 1160,
+          "selected_example_count": 136,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "single_63680",
+          "block_minutes": 10080,
+          "candidate_window_count": 573,
+          "selected_example_count": 96,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "long",
+          "pattern_id": "single_63680",
+          "block_minutes": 20160,
+          "candidate_window_count": 44,
+          "selected_example_count": 23,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "long",
+          "pattern_id": "single_63680",
+          "block_minutes": 24480,
+          "candidate_window_count": 26,
+          "selected_example_count": 14,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "paired_conductance_turbidity",
+          "block_minutes": 15,
+          "candidate_window_count": 2494,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "paired_conductance_turbidity",
+          "block_minutes": 60,
+          "candidate_window_count": 2494,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "paired_conductance_turbidity",
+          "block_minutes": 360,
+          "candidate_window_count": 2491,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "paired_conductance_turbidity",
+          "block_minutes": 1440,
+          "candidate_window_count": 2270,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "paired_conductance_turbidity",
+          "block_minutes": 2880,
+          "candidate_window_count": 1211,
+          "selected_example_count": 132,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "paired_conductance_turbidity",
+          "block_minutes": 4320,
+          "candidate_window_count": 1106,
+          "selected_example_count": 132,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "paired_conductance_turbidity",
+          "block_minutes": 10080,
+          "candidate_window_count": 518,
+          "selected_example_count": 92,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "long",
+          "pattern_id": "paired_conductance_turbidity",
+          "block_minutes": 20160,
+          "candidate_window_count": 33,
+          "selected_example_count": 18,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "long",
+          "pattern_id": "paired_conductance_turbidity",
+          "block_minutes": 24480,
+          "candidate_window_count": 20,
+          "selected_example_count": 10,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "full_five_channel_blackout",
+          "block_minutes": 15,
+          "candidate_window_count": 2494,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "full_five_channel_blackout",
+          "block_minutes": 60,
+          "candidate_window_count": 2494,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "full_five_channel_blackout",
+          "block_minutes": 360,
+          "candidate_window_count": 2487,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "full_five_channel_blackout",
+          "block_minutes": 1440,
+          "candidate_window_count": 2095,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "full_five_channel_blackout",
+          "block_minutes": 2880,
+          "candidate_window_count": 1112,
+          "selected_example_count": 130,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "full_five_channel_blackout",
+          "block_minutes": 4320,
+          "candidate_window_count": 1021,
+          "selected_example_count": 123,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "full_five_channel_blackout",
+          "block_minutes": 10080,
+          "candidate_window_count": 428,
+          "selected_example_count": 83,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "long",
+          "pattern_id": "full_five_channel_blackout",
+          "block_minutes": 20160,
+          "candidate_window_count": 13,
+          "selected_example_count": 7,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "long",
+          "pattern_id": "full_five_channel_blackout",
+          "block_minutes": 24480,
+          "candidate_window_count": 5,
+          "selected_example_count": 2,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        }
+      ]
+    },
+    {
+      "station_id": "USGS-05543010",
+      "station_role": "train",
+      "station_class": "core",
+      "path": "data\\processed\\masks_multistation_v1\\train\\USGS-05543010.jsonl",
+      "sha256": "15aa67cf75213f5b4c29b0f4df88131f93df4b5ba17e292efcb5b327b61c229e",
+      "example_count": 9655,
+      "source_csv_sha256": "ae27742fd69be7263e59d3cede34c25988115240091bf074a6e9834ef3052e89",
+      "task_support": [
+        {
+          "family_id": "short",
+          "pattern_id": "single_00010",
+          "block_minutes": 15,
+          "candidate_window_count": 4682,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "single_00010",
+          "block_minutes": 60,
+          "candidate_window_count": 4682,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "single_00010",
+          "block_minutes": 360,
+          "candidate_window_count": 4675,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "single_00010",
+          "block_minutes": 1440,
+          "candidate_window_count": 4616,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "single_00010",
+          "block_minutes": 2880,
+          "candidate_window_count": 2349,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "single_00010",
+          "block_minutes": 4320,
+          "candidate_window_count": 2341,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "single_00010",
+          "block_minutes": 10080,
+          "candidate_window_count": 2065,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "long",
+          "pattern_id": "single_00010",
+          "block_minutes": 20160,
+          "candidate_window_count": 460,
+          "selected_example_count": 100,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "long",
+          "pattern_id": "single_00010",
+          "block_minutes": 24480,
+          "candidate_window_count": 385,
+          "selected_example_count": 90,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "single_00095",
+          "block_minutes": 15,
+          "candidate_window_count": 4112,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "single_00095",
+          "block_minutes": 60,
+          "candidate_window_count": 3996,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "single_00095",
+          "block_minutes": 360,
+          "candidate_window_count": 3414,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "single_00095",
+          "block_minutes": 1440,
+          "candidate_window_count": 3285,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "single_00095",
+          "block_minutes": 2880,
+          "candidate_window_count": 1732,
+          "selected_example_count": 194,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "single_00095",
+          "block_minutes": 4320,
+          "candidate_window_count": 1698,
+          "selected_example_count": 192,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "single_00095",
+          "block_minutes": 10080,
+          "candidate_window_count": 1192,
+          "selected_example_count": 168,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "long",
+          "pattern_id": "single_00095",
+          "block_minutes": 20160,
+          "candidate_window_count": 186,
+          "selected_example_count": 56,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "long",
+          "pattern_id": "single_00095",
+          "block_minutes": 24480,
+          "candidate_window_count": 126,
+          "selected_example_count": 46,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "single_00300",
+          "block_minutes": 15,
+          "candidate_window_count": 4093,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "single_00300",
+          "block_minutes": 60,
+          "candidate_window_count": 3974,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "single_00300",
+          "block_minutes": 360,
+          "candidate_window_count": 3358,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "single_00300",
+          "block_minutes": 1440,
+          "candidate_window_count": 3158,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "single_00300",
+          "block_minutes": 2880,
+          "candidate_window_count": 1674,
+          "selected_example_count": 192,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "single_00300",
+          "block_minutes": 4320,
+          "candidate_window_count": 1531,
+          "selected_example_count": 189,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "single_00300",
+          "block_minutes": 10080,
+          "candidate_window_count": 869,
+          "selected_example_count": 132,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "long",
+          "pattern_id": "single_00300",
+          "block_minutes": 20160,
+          "candidate_window_count": 125,
+          "selected_example_count": 38,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "long",
+          "pattern_id": "single_00300",
+          "block_minutes": 24480,
+          "candidate_window_count": 87,
+          "selected_example_count": 33,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "single_00400",
+          "block_minutes": 15,
+          "candidate_window_count": 3668,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "single_00400",
+          "block_minutes": 60,
+          "candidate_window_count": 3552,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "single_00400",
+          "block_minutes": 360,
+          "candidate_window_count": 3130,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "single_00400",
+          "block_minutes": 1440,
+          "candidate_window_count": 2988,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "single_00400",
+          "block_minutes": 2880,
+          "candidate_window_count": 1576,
+          "selected_example_count": 180,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "single_00400",
+          "block_minutes": 4320,
+          "candidate_window_count": 1511,
+          "selected_example_count": 179,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "single_00400",
+          "block_minutes": 10080,
+          "candidate_window_count": 1157,
+          "selected_example_count": 157,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "long",
+          "pattern_id": "single_00400",
+          "block_minutes": 20160,
+          "candidate_window_count": 211,
+          "selected_example_count": 55,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "long",
+          "pattern_id": "single_00400",
+          "block_minutes": 24480,
+          "candidate_window_count": 157,
+          "selected_example_count": 46,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "single_63680",
+          "block_minutes": 15,
+          "candidate_window_count": 3963,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "single_63680",
+          "block_minutes": 60,
+          "candidate_window_count": 3847,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "single_63680",
+          "block_minutes": 360,
+          "candidate_window_count": 3243,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "single_63680",
+          "block_minutes": 1440,
+          "candidate_window_count": 3017,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "single_63680",
+          "block_minutes": 2880,
+          "candidate_window_count": 1569,
+          "selected_example_count": 183,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "single_63680",
+          "block_minutes": 4320,
+          "candidate_window_count": 1397,
+          "selected_example_count": 172,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "single_63680",
+          "block_minutes": 10080,
+          "candidate_window_count": 762,
+          "selected_example_count": 113,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "long",
+          "pattern_id": "single_63680",
+          "block_minutes": 20160,
+          "candidate_window_count": 136,
+          "selected_example_count": 36,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "long",
+          "pattern_id": "single_63680",
+          "block_minutes": 24480,
+          "candidate_window_count": 97,
+          "selected_example_count": 30,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "paired_conductance_turbidity",
+          "block_minutes": 15,
+          "candidate_window_count": 3839,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "paired_conductance_turbidity",
+          "block_minutes": 60,
+          "candidate_window_count": 3723,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "paired_conductance_turbidity",
+          "block_minutes": 360,
+          "candidate_window_count": 3150,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "paired_conductance_turbidity",
+          "block_minutes": 1440,
+          "candidate_window_count": 2851,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "paired_conductance_turbidity",
+          "block_minutes": 2880,
+          "candidate_window_count": 1503,
+          "selected_example_count": 177,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "paired_conductance_turbidity",
+          "block_minutes": 4320,
+          "candidate_window_count": 1310,
+          "selected_example_count": 163,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "paired_conductance_turbidity",
+          "block_minutes": 10080,
+          "candidate_window_count": 594,
+          "selected_example_count": 93,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "long",
+          "pattern_id": "paired_conductance_turbidity",
+          "block_minutes": 20160,
+          "candidate_window_count": 85,
+          "selected_example_count": 26,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "long",
+          "pattern_id": "paired_conductance_turbidity",
+          "block_minutes": 24480,
+          "candidate_window_count": 55,
+          "selected_example_count": 21,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "full_five_channel_blackout",
+          "block_minutes": 15,
+          "candidate_window_count": 3388,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "full_five_channel_blackout",
+          "block_minutes": 60,
+          "candidate_window_count": 3272,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "full_five_channel_blackout",
+          "block_minutes": 360,
+          "candidate_window_count": 2879,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "full_five_channel_blackout",
+          "block_minutes": 1440,
+          "candidate_window_count": 2382,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "full_five_channel_blackout",
+          "block_minutes": 2880,
+          "candidate_window_count": 1263,
+          "selected_example_count": 157,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "full_five_channel_blackout",
+          "block_minutes": 4320,
+          "candidate_window_count": 1059,
+          "selected_example_count": 143,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "full_five_channel_blackout",
+          "block_minutes": 10080,
+          "candidate_window_count": 372,
+          "selected_example_count": 67,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "long",
+          "pattern_id": "full_five_channel_blackout",
+          "block_minutes": 20160,
+          "candidate_window_count": 46,
+          "selected_example_count": 16,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "long",
+          "pattern_id": "full_five_channel_blackout",
+          "block_minutes": 24480,
+          "candidate_window_count": 29,
+          "selected_example_count": 11,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        }
+      ]
+    },
+    {
+      "station_id": "USGS-04027000",
+      "station_role": "train",
+      "station_class": "supplemental_partial_channel_train",
+      "path": "data\\processed\\masks_multistation_v1\\train\\USGS-04027000.jsonl",
+      "sha256": "6949c926a68f0d92fe6ff83961e7493043092a267405786f28dc260f67bbe09b",
+      "example_count": 10649,
+      "source_csv_sha256": "b4b33596ecd829719f365a3df01a2200dc2581ee8620aa9270856c70f8f8e7a7",
+      "task_support": [
+        {
+          "family_id": "short",
+          "pattern_id": "single_00010",
+          "block_minutes": 15,
+          "candidate_window_count": 5171,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "single_00010",
+          "block_minutes": 60,
+          "candidate_window_count": 5169,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "single_00010",
+          "block_minutes": 360,
+          "candidate_window_count": 5153,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "single_00010",
+          "block_minutes": 1440,
+          "candidate_window_count": 5072,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "single_00010",
+          "block_minutes": 2880,
+          "candidate_window_count": 2604,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "single_00010",
+          "block_minutes": 4320,
+          "candidate_window_count": 2586,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "single_00010",
+          "block_minutes": 10080,
+          "candidate_window_count": 2222,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "long",
+          "pattern_id": "single_00010",
+          "block_minutes": 20160,
+          "candidate_window_count": 448,
+          "selected_example_count": 108,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "long",
+          "pattern_id": "single_00010",
+          "block_minutes": 24480,
+          "candidate_window_count": 350,
+          "selected_example_count": 93,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "single_00095",
+          "block_minutes": 15,
+          "candidate_window_count": 4975,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "single_00095",
+          "block_minutes": 60,
+          "candidate_window_count": 4972,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "single_00095",
+          "block_minutes": 360,
+          "candidate_window_count": 4955,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "single_00095",
+          "block_minutes": 1440,
+          "candidate_window_count": 4756,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "single_00095",
+          "block_minutes": 2880,
+          "candidate_window_count": 2515,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "single_00095",
+          "block_minutes": 4320,
+          "candidate_window_count": 2468,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "single_00095",
+          "block_minutes": 10080,
+          "candidate_window_count": 1873,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "long",
+          "pattern_id": "single_00095",
+          "block_minutes": 20160,
+          "candidate_window_count": 323,
+          "selected_example_count": 90,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "long",
+          "pattern_id": "single_00095",
+          "block_minutes": 24480,
+          "candidate_window_count": 225,
+          "selected_example_count": 73,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "single_00300",
+          "block_minutes": 15,
+          "candidate_window_count": 4930,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "single_00300",
+          "block_minutes": 60,
+          "candidate_window_count": 4929,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "single_00300",
+          "block_minutes": 360,
+          "candidate_window_count": 4877,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "single_00300",
+          "block_minutes": 1440,
+          "candidate_window_count": 4627,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "single_00300",
+          "block_minutes": 2880,
+          "candidate_window_count": 2437,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "single_00300",
+          "block_minutes": 4320,
+          "candidate_window_count": 2349,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "single_00300",
+          "block_minutes": 10080,
+          "candidate_window_count": 1791,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "long",
+          "pattern_id": "single_00300",
+          "block_minutes": 20160,
+          "candidate_window_count": 333,
+          "selected_example_count": 85,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "long",
+          "pattern_id": "single_00300",
+          "block_minutes": 24480,
+          "candidate_window_count": 234,
+          "selected_example_count": 72,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "single_00400",
+          "block_minutes": 15,
+          "candidate_window_count": 5093,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "single_00400",
+          "block_minutes": 60,
+          "candidate_window_count": 5091,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "single_00400",
+          "block_minutes": 360,
+          "candidate_window_count": 5066,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "single_00400",
+          "block_minutes": 1440,
+          "candidate_window_count": 4931,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "single_00400",
+          "block_minutes": 2880,
+          "candidate_window_count": 2550,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "single_00400",
+          "block_minutes": 4320,
+          "candidate_window_count": 2523,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "single_00400",
+          "block_minutes": 10080,
+          "candidate_window_count": 2117,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "long",
+          "pattern_id": "single_00400",
+          "block_minutes": 20160,
+          "candidate_window_count": 410,
+          "selected_example_count": 101,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "long",
+          "pattern_id": "single_00400",
+          "block_minutes": 24480,
+          "candidate_window_count": 302,
+          "selected_example_count": 93,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "single_63680",
+          "block_minutes": 15,
+          "candidate_window_count": 4739,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "single_63680",
+          "block_minutes": 60,
+          "candidate_window_count": 4733,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "single_63680",
+          "block_minutes": 360,
+          "candidate_window_count": 4632,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "single_63680",
+          "block_minutes": 1440,
+          "candidate_window_count": 4114,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "single_63680",
+          "block_minutes": 2880,
+          "candidate_window_count": 2290,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "single_63680",
+          "block_minutes": 4320,
+          "candidate_window_count": 2046,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "single_63680",
+          "block_minutes": 10080,
+          "candidate_window_count": 1155,
+          "selected_example_count": 178,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "long",
+          "pattern_id": "single_63680",
+          "block_minutes": 20160,
+          "candidate_window_count": 158,
+          "selected_example_count": 56,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "long",
+          "pattern_id": "single_63680",
+          "block_minutes": 24480,
+          "candidate_window_count": 97,
+          "selected_example_count": 40,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "paired_conductance_turbidity",
+          "block_minutes": 15,
+          "candidate_window_count": 4582,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "paired_conductance_turbidity",
+          "block_minutes": 60,
+          "candidate_window_count": 4575,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "paired_conductance_turbidity",
+          "block_minutes": 360,
+          "candidate_window_count": 4490,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "paired_conductance_turbidity",
+          "block_minutes": 1440,
+          "candidate_window_count": 3874,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "paired_conductance_turbidity",
+          "block_minutes": 2880,
+          "candidate_window_count": 2196,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "paired_conductance_turbidity",
+          "block_minutes": 4320,
+          "candidate_window_count": 1952,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "paired_conductance_turbidity",
+          "block_minutes": 10080,
+          "candidate_window_count": 1015,
+          "selected_example_count": 163,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "long",
+          "pattern_id": "paired_conductance_turbidity",
+          "block_minutes": 20160,
+          "candidate_window_count": 124,
+          "selected_example_count": 48,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "long",
+          "pattern_id": "paired_conductance_turbidity",
+          "block_minutes": 24480,
+          "candidate_window_count": 71,
+          "selected_example_count": 30,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "full_five_channel_blackout",
+          "block_minutes": 15,
+          "candidate_window_count": 4404,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "full_five_channel_blackout",
+          "block_minutes": 60,
+          "candidate_window_count": 4396,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "full_five_channel_blackout",
+          "block_minutes": 360,
+          "candidate_window_count": 4278,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "full_five_channel_blackout",
+          "block_minutes": 1440,
+          "candidate_window_count": 3498,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "full_five_channel_blackout",
+          "block_minutes": 2880,
+          "candidate_window_count": 1993,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "full_five_channel_blackout",
+          "block_minutes": 4320,
+          "candidate_window_count": 1753,
+          "selected_example_count": 200,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "full_five_channel_blackout",
+          "block_minutes": 10080,
+          "candidate_window_count": 875,
+          "selected_example_count": 149,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "long",
+          "pattern_id": "full_five_channel_blackout",
+          "block_minutes": 20160,
+          "candidate_window_count": 103,
+          "selected_example_count": 44,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        },
+        {
+          "family_id": "long",
+          "pattern_id": "full_five_channel_blackout",
+          "block_minutes": 24480,
+          "candidate_window_count": 58,
+          "selected_example_count": 26,
+          "evaluation_cluster_count": null,
+          "confidence_interval_supported": null
+        }
+      ]
+    },
+    {
+      "station_id": "USGS-02292900",
+      "station_role": "validation",
+      "station_class": "core",
+      "path": "data\\processed\\masks_multistation_v1\\validation\\USGS-02292900.jsonl",
+      "sha256": "9514af6c586b37e9ed208d548aebc7e7c9534f8bf6f6a5a2bcd06bdfc1c93e9b",
+      "example_count": 20268,
+      "source_csv_sha256": "af27cccc4bb695033f882e28c081ea9f06e0ecf5daa38d5903f3d8af1504d296",
+      "task_support": [
+        {
+          "family_id": "short",
+          "pattern_id": "single_00010",
+          "block_minutes": 15,
+          "candidate_window_count": 665,
+          "selected_example_count": 665,
+          "evaluation_cluster_count": 665,
+          "confidence_interval_supported": true
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "single_00010",
+          "block_minutes": 60,
+          "candidate_window_count": 662,
+          "selected_example_count": 662,
+          "evaluation_cluster_count": 662,
+          "confidence_interval_supported": true
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "single_00010",
+          "block_minutes": 360,
+          "candidate_window_count": 652,
+          "selected_example_count": 652,
+          "evaluation_cluster_count": 652,
+          "confidence_interval_supported": true
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "single_00010",
+          "block_minutes": 1440,
+          "candidate_window_count": 619,
+          "selected_example_count": 619,
+          "evaluation_cluster_count": 619,
+          "confidence_interval_supported": true
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "single_00010",
+          "block_minutes": 2880,
+          "candidate_window_count": 125,
+          "selected_example_count": 125,
+          "evaluation_cluster_count": 125,
+          "confidence_interval_supported": true
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "single_00010",
+          "block_minutes": 4320,
+          "candidate_window_count": 111,
+          "selected_example_count": 111,
+          "evaluation_cluster_count": 111,
+          "confidence_interval_supported": true
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "single_00010",
+          "block_minutes": 10080,
+          "candidate_window_count": 103,
+          "selected_example_count": 103,
+          "evaluation_cluster_count": 103,
+          "confidence_interval_supported": true
+        },
+        {
+          "family_id": "long",
+          "pattern_id": "single_00010",
+          "block_minutes": 20160,
+          "candidate_window_count": 39,
+          "selected_example_count": 39,
+          "evaluation_cluster_count": 39,
+          "confidence_interval_supported": true
+        },
+        {
+          "family_id": "long",
+          "pattern_id": "single_00010",
+          "block_minutes": 24480,
+          "candidate_window_count": 32,
+          "selected_example_count": 32,
+          "evaluation_cluster_count": 32,
+          "confidence_interval_supported": true
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "single_00095",
+          "block_minutes": 15,
+          "candidate_window_count": 662,
+          "selected_example_count": 662,
+          "evaluation_cluster_count": 662,
+          "confidence_interval_supported": true
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "single_00095",
+          "block_minutes": 60,
+          "candidate_window_count": 659,
+          "selected_example_count": 659,
+          "evaluation_cluster_count": 659,
+          "confidence_interval_supported": true
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "single_00095",
+          "block_minutes": 360,
+          "candidate_window_count": 645,
+          "selected_example_count": 645,
+          "evaluation_cluster_count": 645,
+          "confidence_interval_supported": true
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "single_00095",
+          "block_minutes": 1440,
+          "candidate_window_count": 605,
+          "selected_example_count": 605,
+          "evaluation_cluster_count": 605,
+          "confidence_interval_supported": true
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "single_00095",
+          "block_minutes": 2880,
+          "candidate_window_count": 123,
+          "selected_example_count": 123,
+          "evaluation_cluster_count": 123,
+          "confidence_interval_supported": true
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "single_00095",
+          "block_minutes": 4320,
+          "candidate_window_count": 108,
+          "selected_example_count": 108,
+          "evaluation_cluster_count": 108,
+          "confidence_interval_supported": true
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "single_00095",
+          "block_minutes": 10080,
+          "candidate_window_count": 97,
+          "selected_example_count": 97,
+          "evaluation_cluster_count": 97,
+          "confidence_interval_supported": true
+        },
+        {
+          "family_id": "long",
+          "pattern_id": "single_00095",
+          "block_minutes": 20160,
+          "candidate_window_count": 36,
+          "selected_example_count": 36,
+          "evaluation_cluster_count": 36,
+          "confidence_interval_supported": true
+        },
+        {
+          "family_id": "long",
+          "pattern_id": "single_00095",
+          "block_minutes": 24480,
+          "candidate_window_count": 30,
+          "selected_example_count": 30,
+          "evaluation_cluster_count": 30,
+          "confidence_interval_supported": true
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "single_00300",
+          "block_minutes": 15,
+          "candidate_window_count": 665,
+          "selected_example_count": 665,
+          "evaluation_cluster_count": 665,
+          "confidence_interval_supported": true
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "single_00300",
+          "block_minutes": 60,
+          "candidate_window_count": 662,
+          "selected_example_count": 662,
+          "evaluation_cluster_count": 662,
+          "confidence_interval_supported": true
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "single_00300",
+          "block_minutes": 360,
+          "candidate_window_count": 646,
+          "selected_example_count": 646,
+          "evaluation_cluster_count": 646,
+          "confidence_interval_supported": true
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "single_00300",
+          "block_minutes": 1440,
+          "candidate_window_count": 603,
+          "selected_example_count": 603,
+          "evaluation_cluster_count": 603,
+          "confidence_interval_supported": true
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "single_00300",
+          "block_minutes": 2880,
+          "candidate_window_count": 122,
+          "selected_example_count": 122,
+          "evaluation_cluster_count": 122,
+          "confidence_interval_supported": true
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "single_00300",
+          "block_minutes": 4320,
+          "candidate_window_count": 109,
+          "selected_example_count": 109,
+          "evaluation_cluster_count": 109,
+          "confidence_interval_supported": true
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "single_00300",
+          "block_minutes": 10080,
+          "candidate_window_count": 100,
+          "selected_example_count": 100,
+          "evaluation_cluster_count": 100,
+          "confidence_interval_supported": true
+        },
+        {
+          "family_id": "long",
+          "pattern_id": "single_00300",
+          "block_minutes": 20160,
+          "candidate_window_count": 37,
+          "selected_example_count": 37,
+          "evaluation_cluster_count": 37,
+          "confidence_interval_supported": true
+        },
+        {
+          "family_id": "long",
+          "pattern_id": "single_00300",
+          "block_minutes": 24480,
+          "candidate_window_count": 31,
+          "selected_example_count": 31,
+          "evaluation_cluster_count": 31,
+          "confidence_interval_supported": true
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "single_00400",
+          "block_minutes": 15,
+          "candidate_window_count": 658,
+          "selected_example_count": 658,
+          "evaluation_cluster_count": 658,
+          "confidence_interval_supported": true
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "single_00400",
+          "block_minutes": 60,
+          "candidate_window_count": 655,
+          "selected_example_count": 655,
+          "evaluation_cluster_count": 655,
+          "confidence_interval_supported": true
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "single_00400",
+          "block_minutes": 360,
+          "candidate_window_count": 645,
+          "selected_example_count": 645,
+          "evaluation_cluster_count": 645,
+          "confidence_interval_supported": true
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "single_00400",
+          "block_minutes": 1440,
+          "candidate_window_count": 613,
+          "selected_example_count": 613,
+          "evaluation_cluster_count": 613,
+          "confidence_interval_supported": true
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "single_00400",
+          "block_minutes": 2880,
+          "candidate_window_count": 123,
+          "selected_example_count": 123,
+          "evaluation_cluster_count": 123,
+          "confidence_interval_supported": true
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "single_00400",
+          "block_minutes": 4320,
+          "candidate_window_count": 109,
+          "selected_example_count": 109,
+          "evaluation_cluster_count": 109,
+          "confidence_interval_supported": true
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "single_00400",
+          "block_minutes": 10080,
+          "candidate_window_count": 101,
+          "selected_example_count": 101,
+          "evaluation_cluster_count": 101,
+          "confidence_interval_supported": true
+        },
+        {
+          "family_id": "long",
+          "pattern_id": "single_00400",
+          "block_minutes": 20160,
+          "candidate_window_count": 38,
+          "selected_example_count": 38,
+          "evaluation_cluster_count": 38,
+          "confidence_interval_supported": true
+        },
+        {
+          "family_id": "long",
+          "pattern_id": "single_00400",
+          "block_minutes": 24480,
+          "candidate_window_count": 31,
+          "selected_example_count": 31,
+          "evaluation_cluster_count": 31,
+          "confidence_interval_supported": true
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "single_63680",
+          "block_minutes": 15,
+          "candidate_window_count": 655,
+          "selected_example_count": 655,
+          "evaluation_cluster_count": 655,
+          "confidence_interval_supported": true
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "single_63680",
+          "block_minutes": 60,
+          "candidate_window_count": 648,
+          "selected_example_count": 648,
+          "evaluation_cluster_count": 648,
+          "confidence_interval_supported": true
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "single_63680",
+          "block_minutes": 360,
+          "candidate_window_count": 626,
+          "selected_example_count": 626,
+          "evaluation_cluster_count": 626,
+          "confidence_interval_supported": true
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "single_63680",
+          "block_minutes": 1440,
+          "candidate_window_count": 572,
+          "selected_example_count": 572,
+          "evaluation_cluster_count": 572,
+          "confidence_interval_supported": true
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "single_63680",
+          "block_minutes": 2880,
+          "candidate_window_count": 110,
+          "selected_example_count": 110,
+          "evaluation_cluster_count": 110,
+          "confidence_interval_supported": true
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "single_63680",
+          "block_minutes": 4320,
+          "candidate_window_count": 91,
+          "selected_example_count": 91,
+          "evaluation_cluster_count": 91,
+          "confidence_interval_supported": true
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "single_63680",
+          "block_minutes": 10080,
+          "candidate_window_count": 73,
+          "selected_example_count": 73,
+          "evaluation_cluster_count": 73,
+          "confidence_interval_supported": true
+        },
+        {
+          "family_id": "long",
+          "pattern_id": "single_63680",
+          "block_minutes": 20160,
+          "candidate_window_count": 26,
+          "selected_example_count": 26,
+          "evaluation_cluster_count": 26,
+          "confidence_interval_supported": true
+        },
+        {
+          "family_id": "long",
+          "pattern_id": "single_63680",
+          "block_minutes": 24480,
+          "candidate_window_count": 19,
+          "selected_example_count": 19,
+          "evaluation_cluster_count": 19,
+          "confidence_interval_supported": true
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "paired_conductance_turbidity",
+          "block_minutes": 15,
+          "candidate_window_count": 652,
+          "selected_example_count": 652,
+          "evaluation_cluster_count": 652,
+          "confidence_interval_supported": true
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "paired_conductance_turbidity",
+          "block_minutes": 60,
+          "candidate_window_count": 645,
+          "selected_example_count": 645,
+          "evaluation_cluster_count": 645,
+          "confidence_interval_supported": true
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "paired_conductance_turbidity",
+          "block_minutes": 360,
+          "candidate_window_count": 619,
+          "selected_example_count": 619,
+          "evaluation_cluster_count": 619,
+          "confidence_interval_supported": true
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "paired_conductance_turbidity",
+          "block_minutes": 1440,
+          "candidate_window_count": 561,
+          "selected_example_count": 561,
+          "evaluation_cluster_count": 561,
+          "confidence_interval_supported": true
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "paired_conductance_turbidity",
+          "block_minutes": 2880,
+          "candidate_window_count": 110,
+          "selected_example_count": 110,
+          "evaluation_cluster_count": 110,
+          "confidence_interval_supported": true
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "paired_conductance_turbidity",
+          "block_minutes": 4320,
+          "candidate_window_count": 91,
+          "selected_example_count": 91,
+          "evaluation_cluster_count": 91,
+          "confidence_interval_supported": true
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "paired_conductance_turbidity",
+          "block_minutes": 10080,
+          "candidate_window_count": 72,
+          "selected_example_count": 72,
+          "evaluation_cluster_count": 72,
+          "confidence_interval_supported": true
+        },
+        {
+          "family_id": "long",
+          "pattern_id": "paired_conductance_turbidity",
+          "block_minutes": 20160,
+          "candidate_window_count": 25,
+          "selected_example_count": 25,
+          "evaluation_cluster_count": 25,
+          "confidence_interval_supported": true
+        },
+        {
+          "family_id": "long",
+          "pattern_id": "paired_conductance_turbidity",
+          "block_minutes": 24480,
+          "candidate_window_count": 18,
+          "selected_example_count": 18,
+          "evaluation_cluster_count": 18,
+          "confidence_interval_supported": true
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "full_five_channel_blackout",
+          "block_minutes": 15,
+          "candidate_window_count": 645,
+          "selected_example_count": 645,
+          "evaluation_cluster_count": 645,
+          "confidence_interval_supported": true
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "full_five_channel_blackout",
+          "block_minutes": 60,
+          "candidate_window_count": 638,
+          "selected_example_count": 638,
+          "evaluation_cluster_count": 638,
+          "confidence_interval_supported": true
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "full_five_channel_blackout",
+          "block_minutes": 360,
+          "candidate_window_count": 606,
+          "selected_example_count": 606,
+          "evaluation_cluster_count": 606,
+          "confidence_interval_supported": true
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "full_five_channel_blackout",
+          "block_minutes": 1440,
+          "candidate_window_count": 542,
+          "selected_example_count": 542,
+          "evaluation_cluster_count": 542,
+          "confidence_interval_supported": true
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "full_five_channel_blackout",
+          "block_minutes": 2880,
+          "candidate_window_count": 105,
+          "selected_example_count": 105,
+          "evaluation_cluster_count": 105,
+          "confidence_interval_supported": true
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "full_five_channel_blackout",
+          "block_minutes": 4320,
+          "candidate_window_count": 88,
+          "selected_example_count": 88,
+          "evaluation_cluster_count": 88,
+          "confidence_interval_supported": true
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "full_five_channel_blackout",
+          "block_minutes": 10080,
+          "candidate_window_count": 70,
+          "selected_example_count": 70,
+          "evaluation_cluster_count": 70,
+          "confidence_interval_supported": true
+        },
+        {
+          "family_id": "long",
+          "pattern_id": "full_five_channel_blackout",
+          "block_minutes": 20160,
+          "candidate_window_count": 23,
+          "selected_example_count": 23,
+          "evaluation_cluster_count": 23,
+          "confidence_interval_supported": true
+        },
+        {
+          "family_id": "long",
+          "pattern_id": "full_five_channel_blackout",
+          "block_minutes": 24480,
+          "candidate_window_count": 17,
+          "selected_example_count": 17,
+          "evaluation_cluster_count": 17,
+          "confidence_interval_supported": true
+        }
+      ]
+    },
+    {
+      "station_id": "USGS-11447650",
+      "station_role": "final_test",
+      "station_class": "core",
+      "path": "data\\processed\\masks_multistation_v1\\test\\USGS-11447650.jsonl",
+      "sha256": "4843fa5eee2af6ec7cf5baaaabe7554426070368262ce4b26e5fa5387cb57b31",
+      "example_count": 46608,
+      "source_csv_sha256": "7fb7e47f6486aeb1923ce5cac6b379c367a06bb6f3969b8a6fc7d999d5d55e84",
+      "task_support": [
+        {
+          "family_id": "short",
+          "pattern_id": "single_00010",
+          "block_minutes": 15,
+          "candidate_window_count": 1518,
+          "selected_example_count": 1518,
+          "evaluation_cluster_count": 1518,
+          "confidence_interval_supported": true
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "single_00010",
+          "block_minutes": 60,
+          "candidate_window_count": 1517,
+          "selected_example_count": 1517,
+          "evaluation_cluster_count": 1517,
+          "confidence_interval_supported": true
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "single_00010",
+          "block_minutes": 360,
+          "candidate_window_count": 1512,
+          "selected_example_count": 1512,
+          "evaluation_cluster_count": 1512,
+          "confidence_interval_supported": true
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "single_00010",
+          "block_minutes": 1440,
+          "candidate_window_count": 1422,
+          "selected_example_count": 1422,
+          "evaluation_cluster_count": 1422,
+          "confidence_interval_supported": true
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "single_00010",
+          "block_minutes": 2880,
+          "candidate_window_count": 291,
+          "selected_example_count": 291,
+          "evaluation_cluster_count": 291,
+          "confidence_interval_supported": true
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "single_00010",
+          "block_minutes": 4320,
+          "candidate_window_count": 276,
+          "selected_example_count": 276,
+          "evaluation_cluster_count": 276,
+          "confidence_interval_supported": true
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "single_00010",
+          "block_minutes": 10080,
+          "candidate_window_count": 229,
+          "selected_example_count": 229,
+          "evaluation_cluster_count": 229,
+          "confidence_interval_supported": true
+        },
+        {
+          "family_id": "long",
+          "pattern_id": "single_00010",
+          "block_minutes": 20160,
+          "candidate_window_count": 63,
+          "selected_example_count": 63,
+          "evaluation_cluster_count": 63,
+          "confidence_interval_supported": true
+        },
+        {
+          "family_id": "long",
+          "pattern_id": "single_00010",
+          "block_minutes": 24480,
+          "candidate_window_count": 50,
+          "selected_example_count": 50,
+          "evaluation_cluster_count": 50,
+          "confidence_interval_supported": true
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "single_00095",
+          "block_minutes": 15,
+          "candidate_window_count": 1517,
+          "selected_example_count": 1517,
+          "evaluation_cluster_count": 1517,
+          "confidence_interval_supported": true
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "single_00095",
+          "block_minutes": 60,
+          "candidate_window_count": 1516,
+          "selected_example_count": 1516,
+          "evaluation_cluster_count": 1516,
+          "confidence_interval_supported": true
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "single_00095",
+          "block_minutes": 360,
+          "candidate_window_count": 1507,
+          "selected_example_count": 1507,
+          "evaluation_cluster_count": 1507,
+          "confidence_interval_supported": true
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "single_00095",
+          "block_minutes": 1440,
+          "candidate_window_count": 1397,
+          "selected_example_count": 1397,
+          "evaluation_cluster_count": 1397,
+          "confidence_interval_supported": true
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "single_00095",
+          "block_minutes": 2880,
+          "candidate_window_count": 283,
+          "selected_example_count": 283,
+          "evaluation_cluster_count": 283,
+          "confidence_interval_supported": true
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "single_00095",
+          "block_minutes": 4320,
+          "candidate_window_count": 264,
+          "selected_example_count": 264,
+          "evaluation_cluster_count": 264,
+          "confidence_interval_supported": true
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "single_00095",
+          "block_minutes": 10080,
+          "candidate_window_count": 214,
+          "selected_example_count": 214,
+          "evaluation_cluster_count": 214,
+          "confidence_interval_supported": true
+        },
+        {
+          "family_id": "long",
+          "pattern_id": "single_00095",
+          "block_minutes": 20160,
+          "candidate_window_count": 59,
+          "selected_example_count": 59,
+          "evaluation_cluster_count": 59,
+          "confidence_interval_supported": true
+        },
+        {
+          "family_id": "long",
+          "pattern_id": "single_00095",
+          "block_minutes": 24480,
+          "candidate_window_count": 47,
+          "selected_example_count": 47,
+          "evaluation_cluster_count": 47,
+          "confidence_interval_supported": true
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "single_00300",
+          "block_minutes": 15,
+          "candidate_window_count": 1488,
+          "selected_example_count": 1488,
+          "evaluation_cluster_count": 1488,
+          "confidence_interval_supported": true
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "single_00300",
+          "block_minutes": 60,
+          "candidate_window_count": 1487,
+          "selected_example_count": 1487,
+          "evaluation_cluster_count": 1487,
+          "confidence_interval_supported": true
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "single_00300",
+          "block_minutes": 360,
+          "candidate_window_count": 1476,
+          "selected_example_count": 1476,
+          "evaluation_cluster_count": 1476,
+          "confidence_interval_supported": true
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "single_00300",
+          "block_minutes": 1440,
+          "candidate_window_count": 1387,
+          "selected_example_count": 1387,
+          "evaluation_cluster_count": 1387,
+          "confidence_interval_supported": true
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "single_00300",
+          "block_minutes": 2880,
+          "candidate_window_count": 283,
+          "selected_example_count": 283,
+          "evaluation_cluster_count": 283,
+          "confidence_interval_supported": true
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "single_00300",
+          "block_minutes": 4320,
+          "candidate_window_count": 267,
+          "selected_example_count": 267,
+          "evaluation_cluster_count": 267,
+          "confidence_interval_supported": true
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "single_00300",
+          "block_minutes": 10080,
+          "candidate_window_count": 217,
+          "selected_example_count": 217,
+          "evaluation_cluster_count": 217,
+          "confidence_interval_supported": true
+        },
+        {
+          "family_id": "long",
+          "pattern_id": "single_00300",
+          "block_minutes": 20160,
+          "candidate_window_count": 63,
+          "selected_example_count": 63,
+          "evaluation_cluster_count": 63,
+          "confidence_interval_supported": true
+        },
+        {
+          "family_id": "long",
+          "pattern_id": "single_00300",
+          "block_minutes": 24480,
+          "candidate_window_count": 51,
+          "selected_example_count": 51,
+          "evaluation_cluster_count": 51,
+          "confidence_interval_supported": true
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "single_00400",
+          "block_minutes": 15,
+          "candidate_window_count": 1516,
+          "selected_example_count": 1516,
+          "evaluation_cluster_count": 1516,
+          "confidence_interval_supported": true
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "single_00400",
+          "block_minutes": 60,
+          "candidate_window_count": 1515,
+          "selected_example_count": 1515,
+          "evaluation_cluster_count": 1515,
+          "confidence_interval_supported": true
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "single_00400",
+          "block_minutes": 360,
+          "candidate_window_count": 1509,
+          "selected_example_count": 1509,
+          "evaluation_cluster_count": 1509,
+          "confidence_interval_supported": true
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "single_00400",
+          "block_minutes": 1440,
+          "candidate_window_count": 1423,
+          "selected_example_count": 1423,
+          "evaluation_cluster_count": 1423,
+          "confidence_interval_supported": true
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "single_00400",
+          "block_minutes": 2880,
+          "candidate_window_count": 291,
+          "selected_example_count": 291,
+          "evaluation_cluster_count": 291,
+          "confidence_interval_supported": true
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "single_00400",
+          "block_minutes": 4320,
+          "candidate_window_count": 276,
+          "selected_example_count": 276,
+          "evaluation_cluster_count": 276,
+          "confidence_interval_supported": true
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "single_00400",
+          "block_minutes": 10080,
+          "candidate_window_count": 229,
+          "selected_example_count": 229,
+          "evaluation_cluster_count": 229,
+          "confidence_interval_supported": true
+        },
+        {
+          "family_id": "long",
+          "pattern_id": "single_00400",
+          "block_minutes": 20160,
+          "candidate_window_count": 63,
+          "selected_example_count": 63,
+          "evaluation_cluster_count": 63,
+          "confidence_interval_supported": true
+        },
+        {
+          "family_id": "long",
+          "pattern_id": "single_00400",
+          "block_minutes": 24480,
+          "candidate_window_count": 51,
+          "selected_example_count": 51,
+          "evaluation_cluster_count": 51,
+          "confidence_interval_supported": true
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "single_63680",
+          "block_minutes": 15,
+          "candidate_window_count": 1515,
+          "selected_example_count": 1515,
+          "evaluation_cluster_count": 1515,
+          "confidence_interval_supported": true
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "single_63680",
+          "block_minutes": 60,
+          "candidate_window_count": 1510,
+          "selected_example_count": 1510,
+          "evaluation_cluster_count": 1510,
+          "confidence_interval_supported": true
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "single_63680",
+          "block_minutes": 360,
+          "candidate_window_count": 1487,
+          "selected_example_count": 1487,
+          "evaluation_cluster_count": 1487,
+          "confidence_interval_supported": true
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "single_63680",
+          "block_minutes": 1440,
+          "candidate_window_count": 1324,
+          "selected_example_count": 1324,
+          "evaluation_cluster_count": 1324,
+          "confidence_interval_supported": true
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "single_63680",
+          "block_minutes": 2880,
+          "candidate_window_count": 263,
+          "selected_example_count": 263,
+          "evaluation_cluster_count": 263,
+          "confidence_interval_supported": true
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "single_63680",
+          "block_minutes": 4320,
+          "candidate_window_count": 242,
+          "selected_example_count": 242,
+          "evaluation_cluster_count": 242,
+          "confidence_interval_supported": true
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "single_63680",
+          "block_minutes": 10080,
+          "candidate_window_count": 170,
+          "selected_example_count": 170,
+          "evaluation_cluster_count": 170,
+          "confidence_interval_supported": true
+        },
+        {
+          "family_id": "long",
+          "pattern_id": "single_63680",
+          "block_minutes": 20160,
+          "candidate_window_count": 37,
+          "selected_example_count": 37,
+          "evaluation_cluster_count": 37,
+          "confidence_interval_supported": true
+        },
+        {
+          "family_id": "long",
+          "pattern_id": "single_63680",
+          "block_minutes": 24480,
+          "candidate_window_count": 25,
+          "selected_example_count": 25,
+          "evaluation_cluster_count": 25,
+          "confidence_interval_supported": true
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "paired_conductance_turbidity",
+          "block_minutes": 15,
+          "candidate_window_count": 1514,
+          "selected_example_count": 1514,
+          "evaluation_cluster_count": 1514,
+          "confidence_interval_supported": true
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "paired_conductance_turbidity",
+          "block_minutes": 60,
+          "candidate_window_count": 1509,
+          "selected_example_count": 1509,
+          "evaluation_cluster_count": 1509,
+          "confidence_interval_supported": true
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "paired_conductance_turbidity",
+          "block_minutes": 360,
+          "candidate_window_count": 1481,
+          "selected_example_count": 1481,
+          "evaluation_cluster_count": 1481,
+          "confidence_interval_supported": true
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "paired_conductance_turbidity",
+          "block_minutes": 1440,
+          "candidate_window_count": 1293,
+          "selected_example_count": 1293,
+          "evaluation_cluster_count": 1293,
+          "confidence_interval_supported": true
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "paired_conductance_turbidity",
+          "block_minutes": 2880,
+          "candidate_window_count": 253,
+          "selected_example_count": 253,
+          "evaluation_cluster_count": 253,
+          "confidence_interval_supported": true
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "paired_conductance_turbidity",
+          "block_minutes": 4320,
+          "candidate_window_count": 228,
+          "selected_example_count": 228,
+          "evaluation_cluster_count": 228,
+          "confidence_interval_supported": true
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "paired_conductance_turbidity",
+          "block_minutes": 10080,
+          "candidate_window_count": 156,
+          "selected_example_count": 156,
+          "evaluation_cluster_count": 156,
+          "confidence_interval_supported": true
+        },
+        {
+          "family_id": "long",
+          "pattern_id": "paired_conductance_turbidity",
+          "block_minutes": 20160,
+          "candidate_window_count": 32,
+          "selected_example_count": 32,
+          "evaluation_cluster_count": 32,
+          "confidence_interval_supported": true
+        },
+        {
+          "family_id": "long",
+          "pattern_id": "paired_conductance_turbidity",
+          "block_minutes": 24480,
+          "candidate_window_count": 20,
+          "selected_example_count": 20,
+          "evaluation_cluster_count": 20,
+          "confidence_interval_supported": true
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "full_five_channel_blackout",
+          "block_minutes": 15,
+          "candidate_window_count": 1474,
+          "selected_example_count": 1474,
+          "evaluation_cluster_count": 1474,
+          "confidence_interval_supported": true
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "full_five_channel_blackout",
+          "block_minutes": 60,
+          "candidate_window_count": 1469,
+          "selected_example_count": 1469,
+          "evaluation_cluster_count": 1469,
+          "confidence_interval_supported": true
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "full_five_channel_blackout",
+          "block_minutes": 360,
+          "candidate_window_count": 1438,
+          "selected_example_count": 1438,
+          "evaluation_cluster_count": 1438,
+          "confidence_interval_supported": true
+        },
+        {
+          "family_id": "short",
+          "pattern_id": "full_five_channel_blackout",
+          "block_minutes": 1440,
+          "candidate_window_count": 1245,
+          "selected_example_count": 1245,
+          "evaluation_cluster_count": 1245,
+          "confidence_interval_supported": true
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "full_five_channel_blackout",
+          "block_minutes": 2880,
+          "candidate_window_count": 242,
+          "selected_example_count": 242,
+          "evaluation_cluster_count": 242,
+          "confidence_interval_supported": true
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "full_five_channel_blackout",
+          "block_minutes": 4320,
+          "candidate_window_count": 218,
+          "selected_example_count": 218,
+          "evaluation_cluster_count": 218,
+          "confidence_interval_supported": true
+        },
+        {
+          "family_id": "medium",
+          "pattern_id": "full_five_channel_blackout",
+          "block_minutes": 10080,
+          "candidate_window_count": 143,
+          "selected_example_count": 143,
+          "evaluation_cluster_count": 143,
+          "confidence_interval_supported": true
+        },
+        {
+          "family_id": "long",
+          "pattern_id": "full_five_channel_blackout",
+          "block_minutes": 20160,
+          "candidate_window_count": 29,
+          "selected_example_count": 29,
+          "evaluation_cluster_count": 29,
+          "confidence_interval_supported": true
+        },
+        {
+          "family_id": "long",
+          "pattern_id": "full_five_channel_blackout",
+          "block_minutes": 24480,
+          "candidate_window_count": 17,
+          "selected_example_count": 17,
+          "evaluation_cluster_count": 17,
+          "confidence_interval_supported": true
+        }
+      ]
+    }
+  ],
+  "example_count_by_split": {
+    "train": 49652,
+    "validation": 20268,
+    "test": 46608
+  },
+  "total_mask_examples": 116528,
+  "source_values_modified": false,
+  "imputation_performed": false,
+  "model_training_performed": false,
+  "notes": [
+    "Only observed, Approved, unqualified targets inside the blackout are eligible labels.",
+    "Natural missingness and quality-excluded context remain missing; masks do not create labels inside them.",
+    "Training sampling is capped and balanced separately per station, pattern, and duration.",
+    "Validation/final-test windows are fixed-center and non-overlapping within each task.",
+    "Final-test masks were generated only after duration freeze; no target values or model scores were opened."
+  ]
+}

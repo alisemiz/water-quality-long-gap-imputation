@@ -1,0 +1,2233 @@
+{
+  "plan_id": "usgs_multistation_pretraining_plan_v1",
+  "status": "data_engineering_complete_v1_ready_for_next_project_phase",
+  "project_objective": "Train a generative model to fill short and long gaps in multivariate water-quality sensor series and evaluate it on stations never used for fitting or model selection.",
+  "source": {
+    "provider": "USGS",
+    "observations_api": "Water Data OGC API v1 continuous collection",
+    "station_metadata_api": "Water Data OGC API v0 time-series-metadata collection",
+    "api_key_environment_variable": "USGS_API_KEY",
+    "raw_responses_immutable": true
+  },
+  "target_schema": {
+    "reference_interval_minutes": 15,
+    "channel_order": [
+      "00010",
+      "00095",
+      "00300",
+      "00400",
+      "63680"
+    ],
+    "channels": {
+      "00010": {
+        "canonical_name": "water_temperature",
+        "canonical_unit": "degC"
+      },
+      "00095": {
+        "canonical_name": "specific_conductance",
+        "canonical_unit": "uS/cm"
+      },
+      "00300": {
+        "canonical_name": "dissolved_oxygen",
+        "canonical_unit": "mg/l"
+      },
+      "00400": {
+        "canonical_name": "ph",
+        "canonical_unit": "pH Units"
+      },
+      "63680": {
+        "canonical_name": "turbidity",
+        "canonical_unit": "FNU",
+        "known_source_aliases": [
+          "_FNU",
+          "FNU"
+        ]
+      }
+    },
+    "timestamp_policy": {
+      "raw_source_timestamps_must_be_preserved": true,
+      "reference_grid_alignment": "v1_exact_15min_grid; no snapping, rounding, or aggregation; off-grid source observations remain in raw/interim and are not silently moved onto the processed grid",
+      "candidate_policy": "exact match by default; any near-grid snapping requires an explicit per-dataset tolerance, stored source timestamp/offset, zero grid collisions, and a documented review",
+      "pilot_nearest_grid_metric_is_diagnostic_only": true
+    },
+    "quality_policy": {
+      "retain_all_source_statuses_and_qualifiers": true,
+      "eligible_target_requires": [
+        "numeric value",
+        "Approved status",
+        "no qualifier"
+      ],
+      "provisional_or_qualified_values_are_not_targets": true,
+      "no_imputation_or_outlier_clipping_during_data_preparation": true
+    }
+  },
+  "station_candidates": [
+    {
+      "station_id": "USGS-01632900",
+      "name": "Smith Creek Near New Market",
+      "state": "Virginia",
+      "role": "core_station_train_v1",
+      "full_archive_available": true,
+      "candidate_decision": "Retain the existing reference dataset as a core multistation-v1 training station; its full processed table is role-labeled in the frozen station split.",
+      "full_archive_review": {},
+      "station_split_config": "configs/data_engineering/station_split_multistation_v1.json",
+      "station_split_manifest": "data/processed/multistation_v1/manifest.json"
+    },
+    {
+      "station_id": "USGS-02035000",
+      "name": "James River at Cartersville",
+      "state": "Virginia",
+      "role": "core_station_train_v1",
+      "seasonal_pilot_cadence_minutes": 15,
+      "seasonal_pilot_exact_common_fraction_range": [
+        0.958,
+        0.976
+      ],
+      "candidate_decision": "Frozen as a core training station. Full-period source audit, processed candidate, per-channel and joint train-gap EDA, and mask support passed.",
+      "full_archive_review": {
+        "status": "frozen_train_role_v1_archive_processed_and_train_only_eda_complete",
+        "window_utc": {
+          "start": "2006-01-01T00:00:00Z",
+          "end": "2026-11-03T23:59:59Z"
+        },
+        "chunk_count": 7,
+        "raw_page_count": 315,
+        "channel_record_count_sum": 2979947,
+        "archive_audit_status": "passed",
+        "archive_audit_report": "data/interim/stations/USGS-02035000/analysis/archive_boundary_audit.json",
+        "archive_eda_directory": "data/interim/stations/USGS-02035000/archive",
+        "processed_candidate_config": "configs/data_engineering/stations/usgs_02035000_15min_candidate_v1.json",
+        "target_series_ids": {
+          "00010": [
+            "ffa73ff461004cb49ea4222ec1797762"
+          ],
+          "00095": [
+            "a946612757e746e5939e5338db7369f3"
+          ],
+          "00300": [
+            "be8e96e4896a487aa76fc27dd603a3b9"
+          ],
+          "00400": [
+            "c8bfe5df584348ac95ff140555b020af"
+          ],
+          "63680": [
+            "0c3a6ac9f2de409ca93d49065592306b",
+            "f0e453c7dd0546eaba83395ff13f728d"
+          ]
+        },
+        "series_transition_review": {
+          "parameter_code": "63680",
+          "old_series_metadata_end_utc": "2017-07-26T14:45:00.000001Z",
+          "new_series_metadata_start_utc": "2017-07-27T16:00:00.000001Z",
+          "same_source_unit": "_FNU",
+          "concurrent_archive_timestamps": 0,
+          "decision": "Retain both sequential IDs in the same target channel, preserve the transition gap, and retain series provenance in raw and dataset manifests."
+        },
+        "initial_five_channel_grid_start_utc": "2012-04-03T04:00:00Z",
+        "processed_candidate": {
+          "config": "configs/data_engineering/stations/usgs_02035000_15min_candidate_v1.json",
+          "csv": "data/processed/stations/USGS-02035000/james_river_15min_candidate_v1.csv",
+          "manifest": "data/processed/stations/USGS-02035000/james_river_15min_candidate_v1.manifest.json",
+          "row_count": 511472,
+          "sha256": "8ce07d6e37af69a00476a7822fe04a1255b2f9461d2cf26e5b543705dcdf12aa",
+          "validation_status": "passed",
+          "natural_gap_eda": "data/interim/stations/USGS-02035000/analysis/natural_gap_eda_candidate_full_period.json",
+          "combined_quality_eda": "data/interim/stations/USGS-02035000/analysis/combined_quality_eda_candidate.json",
+          "value_eda": "data/interim/stations/USGS-02035000/analysis/value_eda_candidate.json",
+          "mask_window_eligibility_diagnostic": "data/interim/stations/USGS-02035000/analysis/mask_window_eligibility_candidate_v2.json",
+          "target_eligible_counts_by_parameter": {
+            "00010": 490174,
+            "00095": 483314,
+            "00300": 479769,
+            "00400": 476065,
+            "63680": 457715
+          },
+          "target_unavailable_fraction_by_parameter": {
+            "00010": 0.04164,
+            "00095": 0.05505,
+            "00300": 0.06198,
+            "00400": 0.06923,
+            "63680": 0.1051
+          },
+          "longest_natural_missing_gap": {
+            "00300": "89.09 days",
+            "00400": "89.09 days",
+            "00010": "23.81 days",
+            "00095": "23.14 days",
+            "63680": "23.81 days"
+          },
+          "all_five_channel_mask_feasibility_nonoverlap_candidates": {
+            "7d_window_3d_blackout": 532,
+            "7d_window_4d_blackout": 445,
+            "30d_window_14d_blackout": 43,
+            "30d_window_17d_blackout": 29
+          },
+          "value_review_note": "Approved/unqualified values include 1,638 negative temperature observations (-0.1: 1,383; -0.2: 255) and 123 negative turbidity observations (-0.1 through -0.6 FNU), plus turbidity up to 900 FNU. Raw values were retained; no automatic clipping or removal was applied."
+        },
+        "early_raw_period_policy": "Keep raw archive observations before the five-channel start. Do not mix the off-grid, no-dissolved-oxygen early period into the 15-minute multivariate candidate grid.",
+        "station_split_role_assigned": true,
+        "model_training_performed": false
+      },
+      "station_split_config": "configs/data_engineering/station_split_multistation_v1.json",
+      "station_split_manifest": "data/processed/multistation_v1/manifest.json"
+    },
+    {
+      "station_id": "USGS-02054750",
+      "name": "Roanoke River at Route 117 at Roanoke",
+      "state": "Virginia",
+      "role": "core_station_train_v1",
+      "seasonal_pilot_cadence_minutes": 15,
+      "seasonal_pilot_exact_common_fraction_range_excluding_autumn_outage_window": [
+        0.965,
+        0.993
+      ],
+      "candidate_decision": "Frozen as a core training station. Use the explicitly selected newer aligned five-channel cohort; older concurrent series remain raw and are not merged.",
+      "full_archive_available": true,
+      "full_archive_review": {
+        "status": "built_candidate_v1_validation_passed",
+        "window_utc": {
+          "start": "2006-01-01T00:00:00Z",
+          "end": "2026-11-03T23:59:59Z"
+        },
+        "chunk_count": 7,
+        "raw_page_count": 290,
+        "channel_record_count_sum": 2686389,
+        "archive_audit_status": "passed",
+        "archive_audit_warning_count": 12,
+        "archive_audit": "data/interim/stations/USGS-02054750/analysis/archive_boundary_audit.json",
+        "raw_quality_eda": "data/interim/stations/USGS-02054750/analysis/combined_quality_eda_raw_archive.json",
+        "raw_value_eda": "data/interim/stations/USGS-02054750/analysis/value_eda_raw_archive.json",
+        "candidate_scoped_quality_eda": "data/interim/stations/USGS-02054750/analysis/combined_quality_eda_candidate.json",
+        "candidate_scoped_value_eda": "data/interim/stations/USGS-02054750/analysis/value_eda_candidate.json",
+        "candidate_config": "configs/data_engineering/stations/usgs_02054750_15min_candidate_v1.json",
+        "candidate_grid_utc": {
+          "start": "2019-09-13T17:15:00Z",
+          "end_exclusive": "2026-10-06T14:00:00Z"
+        },
+        "candidate_exact_five_channel_timestamps": 229160,
+        "candidate_five_channel_timestamp_union": 244736,
+        "candidate_exact_common_fraction": 0.936355910041841,
+        "processed_candidate_status": "built_candidate_v1",
+        "processed_candidate_csv": "data/processed/stations/USGS-02054750/roanoke_15min_candidate_v1.csv",
+        "processed_candidate_manifest": "data/processed/stations/USGS-02054750/roanoke_15min_candidate_v1.manifest.json",
+        "processed_candidate_validation": "data/processed/stations/USGS-02054750/roanoke_15min_candidate_v1_validation.json",
+        "processed_candidate_row_count": 247667,
+        "processed_candidate_sha256": "b9f43fd560769adc61d387f3c8a36d83ee8b4658e81a8e2ff96d5b1cf5530db9",
+        "processed_candidate_validation_status": "passed",
+        "candidate_per_channel_counts": {
+          "00010": {
+            "observed": 243181,
+            "target_eligible": 243177,
+            "excluded_quality_or_missing": 4490
+          },
+          "00095": {
+            "observed": 238496,
+            "target_eligible": 238492,
+            "excluded_quality_or_missing": 9175
+          },
+          "00300": {
+            "observed": 244644,
+            "target_eligible": 244640,
+            "excluded_quality_or_missing": 3027
+          },
+          "00400": {
+            "observed": 244123,
+            "target_eligible": 244117,
+            "excluded_quality_or_missing": 3550
+          },
+          "63680": {
+            "observed": 236721,
+            "target_eligible": 236533,
+            "excluded_quality_or_missing": 11134
+          }
+        }
+      },
+      "series_selection": {
+        "selection_basis": "Choose the latest-ending series per target channel as the newer, pilot-aligned five-channel cohort. Older concurrent series are not mixed into this candidate and remain preserved in raw archives.",
+        "target_series_ids": {
+          "00010": "fd0d4cc0ee8f465fbaba95dbad0991ce",
+          "00095": "09bb9b5479244027b3d3f8436005ecf8",
+          "00300": "7ba687f2d72145fe9e215c78e3be10d1",
+          "00400": "552403500f024bdd815a7fd1685af4e3",
+          "63680": "96bc402bed5a4330afd970c0c4cc8a89"
+        },
+        "excluded_older_time_series_ids": {
+          "00010": [
+            "61b23b24db4344f2a8b9e1f93c75c15a"
+          ],
+          "00095": [
+            "68c397e2bc514fedab336c456d31f55f"
+          ],
+          "00300": [
+            "60762620164e4daf8dab3c874680e7b8"
+          ],
+          "00400": [
+            "2dd673963ae24e718e4f65e1a0e2ff19"
+          ],
+          "63680": [
+            "12b073f6dc564e419e84690e3674e165"
+          ]
+        },
+        "candidate_period_utc": {
+          "start": "2019-09-13T17:15:00Z",
+          "end_exclusive": "2026-10-06T14:00:00Z"
+        },
+        "selected_five_channel_exact_common_fraction": 0.936355910041841
+      },
+      "station_split_config": "configs/data_engineering/station_split_multistation_v1.json",
+      "station_split_manifest": "data/processed/multistation_v1/manifest.json"
+    },
+    {
+      "station_id": "USGS-04027000",
+      "name": "Bad River near Odanah",
+      "state": "Wisconsin",
+      "role": "supplemental_partial_channel_train_v1",
+      "seasonal_pilot_cadence_minutes": 15,
+      "seasonal_pilot_exact_common_fraction_by_season": {
+        "winter": 0.0,
+        "spring": 0.64,
+        "summer": 0.997,
+        "autumn": 0.0
+      },
+      "candidate_decision": "Frozen as supplemental partial-channel training data, not counted toward the six core stations. Seasonal/natural outages and quality exclusions remain explicit.",
+      "full_archive_review": {
+        "status": "frozen_supplemental_partial_channel_train_role_v1_archive_processed_and_train_only_eda_complete",
+        "completed_windows": [
+          {
+            "window_utc": {
+              "start": "2010-01-01T00:00:00Z",
+              "end": "2012-12-31T23:59:59Z"
+            },
+            "channel_record_count_sum": 304169,
+            "raw_page_count": 34,
+            "exact_common_timestamps": 55743,
+            "union_timestamps": 62950,
+            "exact_common_fraction_of_union": 0.8855123113582208,
+            "nearest_15min_grid_collisions_by_parameter": {
+              "00010": 0,
+              "00095": 0,
+              "00300": 0,
+              "00400": 0,
+              "63680": 0
+            },
+            "manifest": "data/raw/usgs/USGS-04027000/observations/archive_2010-01-01_2012-12-31/manifest.json"
+          },
+          {
+            "window_utc": {
+              "start": "2019-01-02T00:00:00Z",
+              "end": "2022-01-01T23:59:59Z"
+            },
+            "status": "previously_complete"
+          },
+          {
+            "window_utc": {
+              "start": "2022-01-02T00:00:00Z",
+              "end": "2025-01-01T23:59:59Z"
+            },
+            "status": "previously_complete"
+          },
+          {
+            "window_utc": {
+              "start": "2025-01-02T00:00:00Z",
+              "end": "2026-11-03T23:59:59Z"
+            },
+            "status": "previously_complete"
+          },
+          {
+            "window_utc": {
+              "start": "2013-01-01T00:00:00Z",
+              "end": "2016-01-01T23:59:59Z"
+            },
+            "channel_record_count_sum": 466646,
+            "raw_page_count": 49,
+            "exact_common_timestamps": 77570,
+            "union_timestamps": 98131,
+            "exact_common_fraction_of_union": 0.790473958280258,
+            "nearest_15min_grid_collisions_by_parameter": {
+              "00010": 0,
+              "00095": 0,
+              "00300": 0,
+              "00400": 0,
+              "63680": 0
+            },
+            "manifest": "data/raw/usgs/USGS-04027000/observations/archive_2013-01-01_2016-01-01/manifest.json"
+          },
+          {
+            "window_utc": {
+              "start": "2016-01-02T00:00:00Z",
+              "end": "2019-01-01T23:59:59Z"
+            },
+            "channel_record_count_sum": 439292,
+            "raw_page_count": 47,
+            "exact_common_timestamps": 75626,
+            "union_timestamps": 94914,
+            "exact_common_fraction_of_union": 0.7967844575089028,
+            "nearest_15min_grid_collisions_by_parameter": {
+              "00010": 0,
+              "00095": 0,
+              "00300": 0,
+              "00400": 0,
+              "63680": 0
+            },
+            "manifest": "data/raw/usgs/USGS-04027000/observations/archive_2016-01-02_2019-01-01/manifest.json"
+          }
+        ],
+        "live_window_manifest": null,
+        "remaining_earlier_windows_pending_retry": [],
+        "processed_candidate_created": false,
+        "full_period_eda_status": "complete_train_only_natural_gap_and_joint_pattern_eda",
+        "station_split_role_assigned": true,
+        "model_training_performed": false,
+        "channel_record_count_sum": 2470649,
+        "raw_page_count": 262,
+        "archive_audit_status": "passed",
+        "split_role_assigned": true,
+        "archive_boundary_audit_report": "data/interim/stations/USGS-04027000/analysis/archive_boundary_audit.json",
+        "archive_audit_warning_count": 0,
+        "archive_audit_review_note": "No boundary, checksum, or series warnings in the offline archive audit.",
+        "window_utc": {
+          "start": "2010-01-01T00:00:00Z",
+          "end": "2026-11-03T23:59:59Z"
+        },
+        "chunk_count": 6,
+        "archive_eda_directory": "data/interim/stations/USGS-04027000/analysis",
+        "combined_quality_eda": "data/interim/stations/USGS-04027000/analysis/combined_quality_eda_raw_archive.json",
+        "value_eda": "data/interim/stations/USGS-04027000/analysis/value_eda_raw_archive.json",
+        "processed_candidate": {
+          "config": "configs/data_engineering/stations/usgs_04027000_15min_candidate_v1.json",
+          "csv": "data/processed/stations/USGS-04027000/bad_river_15min_candidate_v1.csv",
+          "manifest": "data/processed/stations/USGS-04027000/bad_river_15min_candidate_v1.manifest.json",
+          "row_count": 548236,
+          "sha256": "d6209c8dc3d719ce3689ce62bcd1938c81f5f37046093a4dee77baa11f791b22",
+          "validation_status": "passed",
+          "validation_report": "data/interim/stations/USGS-04027000/analysis/processed_dataset_validation.json",
+          "target_eligible_counts_by_parameter": {
+            "00010": 487542,
+            "00095": 460964,
+            "00300": 455605,
+            "00400": 478291,
+            "63680": 426003
+          },
+          "natural_gap_eda": "data/interim/stations/USGS-04027000/analysis/natural_gap_eda_multistation_train_v1.json"
+        },
+        "series_and_grid_review": {
+          "time_series_ids_per_parameter": 1,
+          "median_interval_minutes_by_parameter": {
+            "00010": 15.0,
+            "00095": 15.0,
+            "00300": 15.0,
+            "00400": 15.0,
+            "63680": 15.0
+          },
+          "nearest_15min_collisions_by_parameter": {
+            "00010": 0,
+            "00095": 0,
+            "00300": 0,
+            "00400": 0,
+            "63680": 0
+          },
+          "first_exact_all_five_timestamp_utc": "2011-03-17T05:00:00Z",
+          "station_role": "supplemental_partial_channel_train_v1"
+        }
+      },
+      "full_archive_available": true,
+      "station_split_config": "configs/data_engineering/station_split_multistation_v1.json",
+      "station_split_manifest": "data/processed/multistation_v1/manifest.json"
+    },
+    {
+      "station_id": "USGS-09380000",
+      "name": "Colorado River at Lees Ferry",
+      "state": "Arizona",
+      "role": "external_partial_channel_challenge_v1",
+      "seasonal_pilot_cadence_minutes": 15,
+      "seasonal_pilot_exact_common_fraction_by_season": {
+        "winter": 0.0,
+        "spring": 0.997,
+        "summer": 0.859,
+        "autumn": 0.0
+      },
+      "candidate_decision": "Processed and validated as a 2024-2026 exact-grid external challenge only; excluded from the primary core split because joint-channel history/support is limited and DO/turbidity have long natural outages.",
+      "partial_full_archive_review": {
+        "status": "complete_superseded_by_full_archive_review",
+        "completed_windows": [
+          {
+            "window_utc": {
+              "start": "2006-01-01T00:00:00Z",
+              "end": "2008-12-31T23:59:59Z"
+            },
+            "channel_record_count_sum": 24131,
+            "exact_all_five_common_timestamps": 0,
+            "union_timestamps": 12192
+          },
+          {
+            "window_utc": {
+              "start": "2009-01-01T00:00:00Z",
+              "end": "2012-01-01T23:59:59Z"
+            },
+            "channel_record_count_sum": 52048,
+            "exact_all_five_common_timestamps": 0,
+            "union_timestamps": 26220
+          },
+          {
+            "window_utc": {
+              "start": "2012-01-02T00:00:00Z",
+              "end": "2015-01-01T23:59:59Z"
+            },
+            "channel_record_count_sum": 197541,
+            "exact_all_five_common_timestamps": 0,
+            "union_timestamps": 99512
+          },
+          {
+            "window_utc": {
+              "start": "2015-01-02T00:00:00Z",
+              "end": "2018-01-01T23:59:59Z"
+            },
+            "channel_record_count_sum": 208058,
+            "exact_all_five_common_timestamps": 0,
+            "union_timestamps": 104364
+          },
+          {
+            "window_utc": {
+              "start": "2018-01-02T00:00:00Z",
+              "end": "2021-01-01T23:59:59Z"
+            },
+            "channel_record_count_sum": 210369,
+            "exact_all_five_common_timestamps": 0,
+            "union_timestamps": 105197
+          },
+          {
+            "window_utc": {
+              "start": "2021-01-02T00:00:00Z",
+              "end": "2024-01-02T23:59:59Z"
+            },
+            "channel_record_count_sum": 261333,
+            "channel_record_counts": {
+              "00010": 105024,
+              "00095": 104227,
+              "00300": 0,
+              "00400": 52082,
+              "63680": 0
+            },
+            "raw_page_count": 30,
+            "exact_all_five_common_timestamps": 0,
+            "union_timestamps": 105113,
+            "exact_common_fraction_of_union": 0.0,
+            "nearest_15min_grid_collisions_by_parameter": {
+              "00010": 0,
+              "00095": 0,
+              "00300": 0,
+              "00400": 0,
+              "63680": 0
+            },
+            "manifest": "data/raw/usgs/USGS-09380000/observations/archive_2021-01-02_2024-01-02/manifest.json"
+          },
+          {
+            "window_utc": {
+              "start": "2024-01-03T00:00:00Z",
+              "end": "2026-11-03T23:59:59Z"
+            },
+            "channel_record_count_sum": 464223,
+            "raw_page_count": 48,
+            "channel_record_counts": {
+              "00010": 98968,
+              "00095": 98850,
+              "00300": 92382,
+              "00400": 98978,
+              "63680": 75045
+            },
+            "exact_common_timestamps": 72992,
+            "union_timestamps": 100845,
+            "exact_common_fraction_of_union": 0.7238038574049284,
+            "nearest_15min_grid_common_fraction_diagnostic_only": 0.7547975489849689,
+            "nearest_15min_grid_collisions_by_parameter": {
+              "00010": 0,
+              "00095": 0,
+              "00300": 0,
+              "00400": 0,
+              "63680": 0
+            },
+            "manifest": "data/raw/usgs/USGS-09380000/observations/archive_2024-01-03_2026-11-03/manifest.json"
+          }
+        ],
+        "active_window_manifest": null,
+        "partial_channel_note": "Historical partial-window findings remain valid: no all-five common timestamps occurred before the final 2024-2026 archive segment. Full archive audit, raw/scoped quality and value EDA, 15-minute challenge candidate build, natural-gap EDA, and processed-table validation are now complete. Keep the station as non-core challenge data.",
+        "decision_note": "Final full-period decision: retain the 2024-2026 exact-grid candidate only for optional challenge evaluation. The processed candidate has 95,431 rows and a 71.55% exact five-channel target-eligible common fraction among its timestamp union; DO and turbidity include long outages. Do not count Colorado toward the minimum six core stations. Raw 2006-2026 observations remain preserved; no historical unsupported five-channel grid was manufactured.",
+        "live_window_manifest": null,
+        "window_utc": {
+          "start": "2006-01-01T00:00:00Z",
+          "end": "2026-11-03T23:59:59Z"
+        },
+        "chunk_count": 7,
+        "raw_page_count": 167,
+        "channel_record_count_sum": 1417703,
+        "archive_audit_status": "passed",
+        "processed_candidate_created": true,
+        "full_period_eda_status": "complete_candidate_scope_and_full_raw_archive",
+        "split_role_assigned": false
+      },
+      "full_archive_available": true,
+      "full_archive_review": {
+        "status": "built_challenge_candidate_v1_validation_passed",
+        "archive_audit_status": "passed",
+        "archive_boundary_audit_report": "data/interim/stations/USGS-09380000/analysis/archive_boundary_audit.json",
+        "archive_audit_warning_count": 4,
+        "archive_audit_review_note": "No boundary/checksum errors. Parameter 00010 and 00095 show 60-minute intervals at chunk boundaries; retain raw timestamps and assess station-specific cadence before choosing an alignment grid.",
+        "combined_quality_eda": "data/interim/stations/USGS-09380000/analysis/combined_quality_eda_raw_archive.json",
+        "value_eda": "data/interim/stations/USGS-09380000/analysis/value_eda_raw_archive.json",
+        "archive_eda_review_note": "All five channels have one series ID each, but exact all-five-channel timestamp overlap is zero in the archived chunks through 2021-2024; only the 2024-2026 chunk has joint coverage (about 72.4%). Older data have only temperature/conductance, initially at 60-minute cadence. Retain as partial-channel/regional challenge data; do not count as a long-history five-channel core station.",
+        "raw_quality_eda": "data/interim/stations/USGS-09380000/analysis/combined_quality_eda_raw_archive.json",
+        "raw_value_eda": "data/interim/stations/USGS-09380000/analysis/value_eda_raw_archive.json",
+        "candidate_scoped_quality_eda": "data/interim/stations/USGS-09380000/analysis/combined_quality_eda_challenge_candidate.json",
+        "candidate_scoped_value_eda": "data/interim/stations/USGS-09380000/analysis/value_eda_challenge_candidate.json",
+        "candidate_natural_gap_eda": "data/interim/stations/USGS-09380000/analysis/natural_gap_eda_challenge_candidate.json",
+        "candidate_natural_gap_events": "data/interim/stations/USGS-09380000/analysis/natural_gap_eda_challenge_candidate_events.csv",
+        "candidate_config": "configs/data_engineering/stations/usgs_09380000_15min_challenge_candidate_v1.json",
+        "candidate_grid_utc": {
+          "start": "2024-02-13T22:15:00Z",
+          "end_exclusive": "2026-11-04T00:00:00Z"
+        },
+        "processed_candidate_status": "built_challenge_candidate_v1",
+        "processed_candidate_csv": "data/processed/stations/USGS-09380000/colorado_15min_challenge_candidate_v1.csv",
+        "processed_candidate_manifest": "data/processed/stations/USGS-09380000/colorado_15min_challenge_candidate_v1.manifest.json",
+        "processed_candidate_validation": "data/processed/stations/USGS-09380000/colorado_15min_challenge_candidate_v1_validation.json",
+        "processed_candidate_row_count": 95431,
+        "processed_candidate_sha256": "230a0dd7319bb37b8312e659761ac122a0bd2930964ec50a7c386137bfd0c2cd",
+        "candidate_exact_observed_five_channel_timestamps": 72992,
+        "candidate_observed_timestamp_union": 95037,
+        "candidate_exact_observed_common_fraction": 0.7680377116281027,
+        "candidate_target_eligible_five_channel_timestamps": 57897,
+        "candidate_target_eligible_timestamp_union": 80916,
+        "candidate_exact_target_eligible_common_fraction": 0.7155197983093579,
+        "target_eligible_counts_by_parameter": {
+          "00010": 80843,
+          "00095": 80826,
+          "00300": 78277,
+          "00400": 80810,
+          "63680": 58126
+        },
+        "natural_missing_steps_by_parameter": {
+          "00010": 484,
+          "00095": 602,
+          "00300": 3049,
+          "00400": 474,
+          "63680": 22173
+        },
+        "quality_excluded_steps_by_parameter": {
+          "00010": 14104,
+          "00095": 14003,
+          "00300": 14105,
+          "00400": 14147,
+          "63680": 15132
+        },
+        "longest_natural_gap_by_parameter": {
+          "00010": "no gap longer than configured 6h reporting threshold",
+          "00095": "18.75 hours",
+          "00300": "590.75 hours",
+          "00400": "no gap longer than configured 6h reporting threshold",
+          "63680": "2763.5 hours"
+        },
+        "role_decision_note": "Do not include this station in the minimum six core stations or core training station count. The 2024-2026 exact-grid challenge candidate has 95,431 rows; only 57,897 timestamps have all five target-eligible channels simultaneously, the candidate-era history is under three years, and DO/turbidity have long outages. Use only if its unseen-station challenge role fits the frozen evaluation design.",
+        "grid_alignment_decision": "Exact timestamps only; no snapping/rounding. The full raw archive reports 1,787 off-15-minute turbidity observations; they remain in raw/interim and are not represented on the exact 15-minute candidate grid.",
+        "model_training_performed": false,
+        "synthetic_masks_generated": false
+      },
+      "station_split_config": "configs/data_engineering/station_split_multistation_v1.json",
+      "station_split_manifest": "data/processed/multistation_v1/manifest.json"
+    },
+    {
+      "station_id": "USGS-04087234",
+      "name": "Root River at 60th St near Caledonia",
+      "state": "Wisconsin",
+      "role": "excluded_from_15min_core",
+      "observed_median_cadence_minutes": 60,
+      "candidate_decision": "do not mix hourly data into the 15-minute core dataset",
+      "full_archive_review": {}
+    },
+    {
+      "station_id": "USGS-07374000",
+      "name": "Mississippi River at Baton Rouge",
+      "state": "Louisiana",
+      "role": "excluded_from_15min_core",
+      "observed_median_cadence_minutes": 30,
+      "candidate_decision": "separate 30-minute task only if the project later adopts multi-resolution support; most pilot channels are Provisional",
+      "full_archive_review": {}
+    },
+    {
+      "station_id": "USGS-07381600",
+      "name": "Lower Atchafalaya River at Morgan City",
+      "state": "Louisiana",
+      "role": "excluded_from_15min_core",
+      "observed_median_cadence_minutes": 30,
+      "candidate_decision": "separate 30-minute task only if the project later adopts multi-resolution support",
+      "full_archive_review": {}
+    },
+    {
+      "station_id": "USGS-01674500",
+      "state": "Virginia",
+      "role": "reserve_not_required_for_frozen_v1_split",
+      "seasonal_pilot_cadence_minutes": 15,
+      "seasonal_pilot_exact_common_fraction_by_season": {
+        "winter": 1.0,
+        "spring": 0.886,
+        "summer": 0.457,
+        "autumn": 0.907
+      },
+      "seasonal_pilot_quality": "all returned target values Approved; no qualifiers or timestamp duplicates",
+      "candidate_decision": "Retained as reserve; not required for the frozen v1 split and not included in readiness counts.",
+      "full_archive_review": {}
+    },
+    {
+      "station_id": "USGS-04067500",
+      "state": "Wisconsin",
+      "role": "excluded_from_15min_v1_5min_source_cadence",
+      "seasonal_pilot_cadence_minutes": 15,
+      "seasonal_pilot_exact_common_fraction_by_season": {
+        "winter": 1.0,
+        "spring": 1.0,
+        "summer": 1.0,
+        "autumn": 0.0
+      },
+      "seasonal_pilot_quality": "all returned target values Approved; no qualifiers or timestamp duplicates; no target observations in the autumn pilot window",
+      "candidate_decision": "Excluded from 15-minute v1. Its audited source median cadence is 5 minutes; raw archive is retained, and no unapproved averaging or rounding is applied.",
+      "full_archive_review": {
+        "status": "excluded_from_15min_v1_raw_archive_audited_source_cadence_5min",
+        "completed_windows": [
+          {
+            "window_utc": {
+              "start": "2010-01-01T00:00:00Z",
+              "end": "2012-12-31T23:59:59Z"
+            },
+            "channel_record_count_sum": 842157,
+            "raw_page_count": 86,
+            "channel_record_counts": {
+              "00010": 177796,
+              "00095": 175396,
+              "00300": 177519,
+              "00400": 148549,
+              "63680": 162897
+            },
+            "median_interval_minutes_by_parameter": {
+              "00010": 5.0,
+              "00095": 5.0,
+              "00300": 5.0,
+              "00400": 5.0,
+              "63680": 5.0
+            },
+            "exact_common_timestamps": 133931,
+            "union_timestamps": 178885,
+            "exact_common_fraction_of_union": 0.7486988847583643,
+            "nearest_15min_grid_common_fraction_diagnostic_only": 0.7508758402199239,
+            "nearest_15min_grid_collisions_by_parameter": {
+              "00010": 118501,
+              "00095": 116891,
+              "00300": 118313,
+              "00400": 99009,
+              "63680": 108392
+            },
+            "quality_note": "All five channels in this window have Approved status and no qualifiers; raw timestamps are approximately 5-minute cadence.",
+            "summary_csv": "data/interim/stations/USGS-04067500/archive/archive_USGS-04067500_2010-01-01_2012-12-31_summary.csv",
+            "overlap_json": "data/interim/stations/USGS-04067500/archive/archive_USGS-04067500_2010-01-01_2012-12-31_overlap.json",
+            "manifest": "data/raw/usgs/USGS-04067500/observations/archive_2010-01-01_2012-12-31/manifest.json"
+          }
+        ],
+        "live_window_manifest": "data/raw/usgs/USGS-04067500/observations/archive_2013-01-01_2016-01-01/manifest.json",
+        "processed_candidate_created": false,
+        "full_period_eda_status": "not_performed_excluded_from_15min_v1",
+        "cadence_policy_for_15_minute_core": "not_decided; do not snap or aggregate raw data until all-window cadence/series review and an explicit aggregation rule are approved in data config",
+        "station_split_role_assigned": false,
+        "model_training_performed": false,
+        "paused_at_utc": "2026-11-05T16:48:01Z",
+        "partial_window_state": {
+          "window_utc": {
+            "start": "2013-01-01T00:00:00Z",
+            "end": "2016-01-01T23:59:59Z"
+          },
+          "saved_raw_page_count": 29,
+          "saved_page_sha256_verified_count": 29,
+          "parameter_progress": {
+            "00010": {
+              "pages_complete": 29,
+              "records_seen": 290000
+            }
+          },
+          "last_error": "URLError: <urlopen error [WinError 10060] Bağlanılan uygun olarak belli bir süre içinde yanıt vermediğinden veya kurulan\r\nbağlantı bağlanılan ana bilgisayar yanıt vermediğinden bir bağlantı kurulamadı>"
+        },
+        "remaining_windows_after_partial": [
+          {
+            "start": "2016-01-02T00:00:00Z",
+            "end": "2019-01-01T23:59:59Z"
+          },
+          {
+            "start": "2019-01-02T00:00:00Z",
+            "end": "2022-01-01T23:59:59Z"
+          },
+          {
+            "start": "2022-01-02T00:00:00Z",
+            "end": "2025-01-01T23:59:59Z"
+          },
+          {
+            "start": "2025-01-02T00:00:00Z",
+            "end": "2026-11-03T23:59:59Z"
+          }
+        ],
+        "window_utc": {
+          "start": "2010-01-01T00:00:00Z",
+          "end": "2026-11-03T23:59:59Z"
+        },
+        "chunk_count": 6,
+        "raw_page_count": 297,
+        "channel_record_count_sum": 3896844,
+        "archive_audit_status": "passed",
+        "archive_boundary_audit_report": "data/interim/stations/USGS-04067500/analysis/archive_boundary_audit.json",
+        "archive_audit_warning_count": 13,
+        "archive_audit_review_note": "No checksum or duplicate-within-series errors. All five channels have 5-minute median cadence; nearest-15-minute diagnostics show high rounding collisions, so no 15-minute aggregation/alignment is approved. Long natural gaps also appear across chunks."
+      },
+      "station_split_config": "configs/data_engineering/station_split_multistation_v1.json",
+      "station_split_manifest": "data/processed/multistation_v1/manifest.json"
+    },
+    {
+      "station_id": "USGS-05543010",
+      "state": "Illinois",
+      "role": "core_station_train_v1",
+      "seasonal_pilot_cadence_minutes": 15,
+      "seasonal_pilot_exact_common_fraction_by_season": {
+        "winter": 0.983,
+        "spring": 0.99,
+        "summer": 0.997,
+        "autumn": 0.896
+      },
+      "seasonal_pilot_quality": "all returned target values Approved; no qualifiers or timestamp duplicates",
+      "metadata_note": "All five channels have time-series ID transitions around 2025-04; retain the IDs and inspect transition coverage and value continuity in the full archive",
+      "candidate_decision": "Frozen as a core training station. The 2025 transition uses sequential unit-consistent series IDs; off-grid source values remain unrounded.",
+      "full_archive_review": {
+        "status": "built_candidate_v1_validation_passed",
+        "window_utc": {
+          "start": "2011-01-01T00:00:00Z",
+          "end": "2026-11-03T23:59:59Z"
+        },
+        "chunk_count": 16,
+        "raw_page_count": 80,
+        "channel_record_count_sum": 1916028,
+        "archive_audit_status": "passed",
+        "archive_audit_warning_count": 31,
+        "archive_audit": "data/interim/stations/USGS-05543010/analysis/archive_boundary_audit.json",
+        "raw_quality_eda": "data/interim/stations/USGS-05543010/analysis/combined_quality_eda_raw_archive.json",
+        "raw_value_eda": "data/interim/stations/USGS-05543010/analysis/value_eda_raw_archive.json",
+        "candidate_scoped_quality_eda": "data/interim/stations/USGS-05543010/analysis/combined_quality_eda_candidate.json",
+        "candidate_scoped_value_eda": "data/interim/stations/USGS-05543010/analysis/value_eda_candidate.json",
+        "candidate_config": "configs/data_engineering/stations/usgs_05543010_15min_candidate_v1.json",
+        "candidate_grid_utc": {
+          "start": "2013-06-27T06:00:00Z",
+          "end_exclusive": "2026-11-03T19:00:00Z"
+        },
+        "candidate_exact_five_channel_timestamps": 310881,
+        "candidate_five_channel_timestamp_union": 476952,
+        "candidate_exact_common_fraction": 0.6518077290796558,
+        "processed_candidate_status": "built_candidate_v1",
+        "processed_candidate_csv": "data/processed/stations/USGS-05543010/illinois_15min_candidate_v1.csv",
+        "processed_candidate_manifest": "data/processed/stations/USGS-05543010/illinois_15min_candidate_v1.manifest.json",
+        "processed_candidate_validation": "data/processed/stations/USGS-05543010/illinois_15min_candidate_v1_validation.json",
+        "processed_candidate_row_count": 468244,
+        "processed_candidate_sha256": "a4e10bbe492d5597ad21b0cff3a140e0a479bc8f4db3c520ff3f63fd747727d5",
+        "processed_candidate_validation_status": "passed",
+        "candidate_per_channel_counts": {
+          "00010": {
+            "observed": 447865,
+            "target_eligible": 443368,
+            "excluded_quality_or_missing": 24876
+          },
+          "00095": {
+            "observed": 353963,
+            "target_eligible": 341271,
+            "excluded_quality_or_missing": 126973
+          },
+          "00300": {
+            "observed": 354695,
+            "target_eligible": 339559,
+            "excluded_quality_or_missing": 128685
+          },
+          "00400": {
+            "observed": 327482,
+            "target_eligible": 310455,
+            "excluded_quality_or_missing": 157789
+          },
+          "63680": {
+            "observed": 357442,
+            "target_eligible": 327552,
+            "excluded_quality_or_missing": 140692
+          }
+        }
+      },
+      "series_selection": {
+        "selection_basis": "Both source IDs per channel are sequential and have no shared timestamps; source units match. Preserve both IDs and the transition gap.",
+        "target_series_ids": {
+          "00010": [
+            "253808b6f7b04d5da5180900e8722061",
+            "38622610012044ce88e062468f410767"
+          ],
+          "00095": [
+            "565dac3832b84771a27e9b9183c4558b",
+            "ab490a4507f2446387a59648b35eb36e"
+          ],
+          "00300": [
+            "e38e4fe59be34a6ebf5d94e06a745047",
+            "45f2a1bfdf90451ab222ccae85f5aca9"
+          ],
+          "00400": [
+            "d8d16e9f6fd04c599009bf90d5151379",
+            "1af25e7666cb49a19cb1b1e1de416f45"
+          ],
+          "63680": [
+            "511fd4a7cb284986bb4ad9ca7b7551f7",
+            "c47afcbe47e8493d91d8606eeda83dd6"
+          ]
+        },
+        "transition_utc": "2025-04-15T16:45:00Z to 2025-04-15T18:45:00Z",
+        "concurrent_selected_timestamps": 0,
+        "off_grid_source_records_are_not_rounded": true
+      },
+      "station_split_config": "configs/data_engineering/station_split_multistation_v1.json",
+      "station_split_manifest": "data/processed/multistation_v1/manifest.json"
+    },
+    {
+      "station_id": "USGS-02292900",
+      "state": "Florida",
+      "role": "core_station_validation_v1",
+      "seasonal_pilot_cadence_minutes": 15,
+      "seasonal_pilot_exact_common_fraction_by_season": {
+        "winter": 1.0,
+        "spring": 0.969,
+        "summer": 0.997,
+        "autumn": 0.0
+      },
+      "seasonal_pilot_quality": "all returned target values Approved; no qualifiers or timestamp duplicates; no pH observations in the autumn pilot window",
+      "candidate_decision": "Promoted from seasonal/partial to core unseen validation after full-period review: the 2019-2025 coherent five-channel candidate has 97.45% exact observed common timestamps.",
+      "full_archive_review": {
+        "status": "built_candidate_v1_validation_passed",
+        "window_utc": {
+          "start": "2013-01-01T00:00:00Z",
+          "end": "2026-11-03T23:59:59Z"
+        },
+        "chunk_count": 14,
+        "raw_page_count": 70,
+        "channel_record_count_sum": 1783128,
+        "archive_audit_status": "passed",
+        "archive_audit_warning_count": 10,
+        "archive_audit": "data/interim/stations/USGS-02292900/analysis/archive_boundary_audit.json",
+        "raw_quality_eda": "data/interim/stations/USGS-02292900/analysis/combined_quality_eda_raw_archive.json",
+        "raw_value_eda": "data/interim/stations/USGS-02292900/analysis/value_eda_raw_archive.json",
+        "candidate_config": "configs/data_engineering/stations/usgs_02292900_15min_candidate_v1.json",
+        "candidate_grid_utc": {
+          "start": "2019-04-24T19:30:00Z",
+          "end_exclusive": "2025-12-10T17:15:00Z"
+        },
+        "candidate_exact_five_channel_timestamps": 224285,
+        "candidate_five_channel_timestamp_union": 230165,
+        "candidate_exact_common_fraction": 0.9744531097256316,
+        "processed_dataset_status": "built_candidate_v1_validation_passed",
+        "processed_candidate_config": "configs/data_engineering/stations/usgs_02292900_15min_candidate_v1.json",
+        "processed_candidate_csv": "data/processed/stations/USGS-02292900/florida_15min_candidate_v1.csv",
+        "processed_candidate_manifest": "data/processed/stations/USGS-02292900/florida_15min_candidate_v1.manifest.json",
+        "processed_candidate_validation": "data/processed/stations/USGS-02292900/florida_15min_candidate_v1_validation.json",
+        "processed_candidate_row_count": 232503,
+        "processed_candidate_sha256": "7ad2453b06b3de3072da97cf8a324d5e094522a4b70be69b673637cbbce2fed3",
+        "processed_candidate_validation_status": "passed",
+        "candidate_scoped_quality_eda": "data/interim/stations/USGS-02292900/analysis/combined_quality_eda_candidate.json",
+        "candidate_scoped_value_eda": "data/interim/stations/USGS-02292900/analysis/value_eda_candidate.json",
+        "candidate_per_channel_counts": {
+          "00010": {
+            "observed": 230155,
+            "target_eligible": 191150,
+            "excluded_quality_or_missing": 41353
+          },
+          "00095": {
+            "observed": 229305,
+            "target_eligible": 190303,
+            "excluded_quality_or_missing": 42200
+          },
+          "00300": {
+            "observed": 230081,
+            "target_eligible": 191077,
+            "excluded_quality_or_missing": 41426
+          },
+          "00400": {
+            "observed": 228298,
+            "target_eligible": 189297,
+            "excluded_quality_or_missing": 43206
+          },
+          "63680": {
+            "observed": 227021,
+            "target_eligible": 188613,
+            "excluded_quality_or_missing": 43890
+          }
+        }
+      },
+      "series_selection": {
+        "selection_basis": "Select the highest-volume later-era series for each channel to avoid same-timestamp collisions in the 2019 overlap; keep earlier series in raw archives.",
+        "target_series_ids": {
+          "00010": "304b974af34b4328ba0a0ad6ad647013",
+          "00095": "f6accec9f18742b08e35c70032ff3089",
+          "00300": "7d90647dab894565878880e32fcb5138",
+          "00400": "5c7ebbcc4b714eca90a85c18592be4af",
+          "63680": "013faec147b142d0808de7b6cde224a3"
+        },
+        "candidate_period_utc": {
+          "start": "2019-04-24T19:30:00Z",
+          "end_exclusive": "2025-12-10T17:15:00Z"
+        },
+        "earlier_series_preserved": true
+      },
+      "station_split_config": "configs/data_engineering/station_split_multistation_v1.json",
+      "station_split_manifest": "data/processed/multistation_v1/manifest.json"
+    },
+    {
+      "station_id": "USGS-09058000",
+      "state": "Colorado",
+      "role": "excluded_from_initial_five_channel_core",
+      "seasonal_pilot_cadence_minutes": 15,
+      "seasonal_pilot_exact_common_fraction_by_season": {
+        "winter": 0.0,
+        "spring": 0.0,
+        "summer": 0.142,
+        "autumn": 0.0
+      },
+      "candidate_decision": "do not advance as a five-channel station; only temperature has sustained pilot coverage and summer common five-channel overlap is low",
+      "full_archive_review": {}
+    },
+    {
+      "station_id": "USGS-11447650",
+      "state": "California",
+      "role": "core_station_final_test_v1",
+      "seasonal_pilot_cadence_minutes": 15,
+      "seasonal_pilot_raw_exact_common_fraction_by_season": {
+        "winter": 0.965,
+        "spring": 0.986,
+        "summer": 0.938,
+        "autumn": 1.0
+      },
+      "seasonal_pilot_selected_series_exact_common_fraction_by_season": {
+        "winter": 0.979,
+        "spring": 0.997,
+        "summer": 1.0,
+        "autumn": 1.0
+      },
+      "series_selection": {
+        "selection_basis": "Select the BGC PROJECT temperature series to match the sublocation of the other four target channels; preserve all source series in raw data",
+        "target_series_ids": {
+          "00010": "113047af1cfa4cc5ac8ba454fabe87de",
+          "00095": "39dbb396e21341a4b238a694f2de3dbd",
+          "00300": "0bc8d5a93f104f3cbe14a68260bb0c1a",
+          "00400": "bcd84f9048114025b2b8750d817a3189",
+          "63680": "b6cc344d4ced45ccae12841c18399dad"
+        },
+        "excluded_from_five_channel_temperature_target": {
+          "time_series_id": "b63de35d05ec43eda550480f8b4eb17b",
+          "sublocation": "West Fender",
+          "reason": "A distinct concurrent temperature sensor; not co-located with the BGC PROJECT target channels"
+        }
+      },
+      "seasonal_pilot_quality": "Selected BGC PROJECT series values are Approved and unqualified; duplicate timestamps disappear after the explicit temperature-series selection",
+      "candidate_decision": "Frozen as the geographically unseen core final-test station. The explicit BGC PROJECT temperature mapping is used; West Fender stays raw and excluded from the target.",
+      "full_archive_review": {
+        "status": "built_candidate_v1_validation_passed",
+        "window_utc": {
+          "start": "2006-01-01T00:00:00Z",
+          "end": "2026-11-03T23:59:59Z"
+        },
+        "chunk_count": 21,
+        "raw_page_count": 118,
+        "channel_record_count_sum": 3008313,
+        "archive_audit_status": "passed",
+        "archive_audit_warning_count": 18,
+        "archive_audit": "data/interim/stations/USGS-11447650/analysis/archive_boundary_audit.json",
+        "raw_quality_eda": "data/interim/stations/USGS-11447650/analysis/combined_quality_eda_raw_archive.json",
+        "raw_value_eda": "data/interim/stations/USGS-11447650/analysis/value_eda_raw_archive.json",
+        "raw_page_hash_reconciliation": "data/interim/stations/USGS-11447650/analysis/raw_page_hash_reconciliation.json",
+        "candidate_config": "configs/data_engineering/stations/usgs_11447650_15min_candidate_v1.json",
+        "candidate_grid_utc": {
+          "start": "2013-08-30T19:30:00Z",
+          "end_exclusive": "2026-11-04T00:00:00Z"
+        },
+        "candidate_exact_five_channel_timestamps": 452766,
+        "candidate_five_channel_timestamp_union": 459105,
+        "candidate_exact_common_fraction": 0.9861927010161075,
+        "processed_dataset_status": "built_candidate_v1_validation_passed",
+        "processed_candidate_config": "configs/data_engineering/stations/usgs_11447650_15min_candidate_v1.json",
+        "processed_candidate_csv": "data/processed/stations/USGS-11447650/california_15min_candidate_v1.csv",
+        "processed_candidate_manifest": "data/processed/stations/USGS-11447650/california_15min_candidate_v1.manifest.json",
+        "processed_candidate_validation": "data/processed/stations/USGS-11447650/california_15min_candidate_v1_validation.json",
+        "processed_candidate_row_count": 462066,
+        "processed_candidate_sha256": "fe1ceb3a88d2e75b26cca94711f74867443a29919b62479a093d2aae8aecb87c",
+        "processed_candidate_validation_status": "passed",
+        "candidate_scoped_quality_eda": "data/interim/stations/USGS-11447650/analysis/combined_quality_eda_candidate.json",
+        "candidate_scoped_value_eda": "data/interim/stations/USGS-11447650/analysis/value_eda_candidate.json",
+        "candidate_per_channel_counts": {
+          "00010": {
+            "observed": 458886,
+            "target_eligible": 436103,
+            "excluded_quality_or_missing": 25963
+          },
+          "00095": {
+            "observed": 458573,
+            "target_eligible": 435802,
+            "excluded_quality_or_missing": 26264
+          },
+          "00300": {
+            "observed": 458747,
+            "target_eligible": 427473,
+            "excluded_quality_or_missing": 34593
+          },
+          "00400": {
+            "observed": 455526,
+            "target_eligible": 435758,
+            "excluded_quality_or_missing": 26308
+          },
+          "63680": {
+            "observed": 456647,
+            "target_eligible": 434811,
+            "excluded_quality_or_missing": 27255
+          }
+        }
+      },
+      "station_split_config": "configs/data_engineering/station_split_multistation_v1.json",
+      "station_split_manifest": "data/processed/multistation_v1/manifest.json"
+    }
+  ],
+  "pilot_matrix_completion": {
+    "status": "complete",
+    "completed_at_utc": "2026-11-03T16:57:03Z",
+    "new_station_pilot_attempts": 24,
+    "new_station_pilot_failures": 0,
+    "combined_station_season_rows": 52,
+    "report_csv": "data/interim/station_inventory/candidate_seasonal_screening.csv",
+    "report_json": "data/interim/station_inventory/candidate_seasonal_screening.json",
+    "model_training_performed": false
+  },
+  "full_archive_candidate_queue": {
+    "status": "archives_processed_station_split_masks_and_readiness_frozen_v1",
+    "download_queue_config": "configs/data_engineering/multistation_archive_queue_v1.json",
+    "archive_station_ids": [
+      "USGS-02035000",
+      "USGS-02054750",
+      "USGS-04027000",
+      "USGS-09380000",
+      "USGS-04067500",
+      "USGS-05543010",
+      "USGS-02292900",
+      "USGS-11447650"
+    ],
+    "completed_archive_station_ids": [
+      "USGS-02035000",
+      "USGS-02054750",
+      "USGS-04027000",
+      "USGS-09380000",
+      "USGS-04067500",
+      "USGS-05543010",
+      "USGS-02292900",
+      "USGS-11447650"
+    ],
+    "paused_incomplete_archive_station_ids": [],
+    "remaining_archive_station_ids": [],
+    "core_candidate_station_ids": [
+      "USGS-02035000",
+      "USGS-02054750",
+      "USGS-05543010",
+      "USGS-11447650",
+      "USGS-02292900"
+    ],
+    "seasonal_or_partial_candidate_station_ids": [
+      "USGS-04027000",
+      "USGS-04067500"
+    ],
+    "alignment_challenge_candidate_station_ids": [
+      "USGS-09380000"
+    ],
+    "reserve_station_ids": [
+      "USGS-01674500"
+    ],
+    "excluded_from_initial_five_channel_core_station_ids": [
+      "USGS-09058000",
+      "USGS-04087234",
+      "USGS-07374000",
+      "USGS-07381600"
+    ],
+    "latest_batch_report": "data/interim/station_inventory/archive_batches/multistation_archive_batch_v1_20261110T132054158696Z_12752.json",
+    "live_chunk_manifest": null,
+    "note": "All eight raw archives are complete and audited; there is no active downloader. Seven multistation processed candidates pass their validators. The frozen primary split has six core stations: train = Smith Creek, James River, Roanoke, Illinois; validation = Florida; final test = California. Bad River is supplemental train data and does not count toward the six-core minimum. Colorado is a separate external challenge; Wisconsin USGS-04067500 is excluded from 15-minute v1 because its source cadence is 5 minutes and no aggregation rule was approved. Train-only natural-gap and exact joint-pattern EDA passed. The frozen mask matrix includes 15m/1h/6h/24h, 2d/3d/7d, and 14d/17d tasks across single-channel, conductance+turbidity, and all-five-channel patterns. 30d stress is excluded for insufficient independent held-out support. The final readiness audit passed; model training remains false.",
+    "in_progress_archive_station_id": null,
+    "latest_completed_chunk": {
+      "station_id": "USGS-04067500",
+      "window_utc": {
+        "start": "2010-01-01T00:00:00Z",
+        "end": "2012-12-31T23:59:59Z"
+      },
+      "record_count": 842157,
+      "raw_page_count": 86,
+      "exact_common_timestamps": 133931,
+      "union_timestamps": 178885,
+      "exact_common_fraction_of_union": 0.7486988847583643,
+      "nearest_15min_grid_common_fraction_diagnostic_only": 0.7508758402199239,
+      "nearest_15min_grid_collisions_by_parameter": {
+        "00010": 118501,
+        "00095": 116891,
+        "00300": 118313,
+        "00400": 99009,
+        "63680": 108392
+      },
+      "median_interval_minutes_by_parameter": {
+        "00010": 5.0,
+        "00095": 5.0,
+        "00300": 5.0,
+        "00400": 5.0,
+        "63680": 5.0
+      },
+      "summary_csv": "data/interim/stations/USGS-04067500/archive/archive_USGS-04067500_2010-01-01_2012-12-31_summary.csv",
+      "overlap_json": "data/interim/stations/USGS-04067500/archive/archive_USGS-04067500_2010-01-01_2012-12-31_overlap.json",
+      "manifest": "data/raw/usgs/USGS-04067500/observations/archive_2010-01-01_2012-12-31/manifest.json"
+    },
+    "completed_chunk_history": [
+      {
+        "station_id": "USGS-02054750",
+        "window_utc": {
+          "start": "2018-01-02T00:00:00Z",
+          "end": "2021-01-01T23:59:59Z"
+        },
+        "record_count": 1107681,
+        "raw_page_count": 112,
+        "exact_common_timestamps": 162834,
+        "union_timestamps": 191273,
+        "exact_common_fraction_of_union": 0.8513172272092768,
+        "nearest_15min_grid_common_fraction_diagnostic_only": 0.8981134868768902,
+        "alignment_decision_frozen": false,
+        "manifest": "data/raw/usgs/USGS-02054750/observations/archive_2018-01-02_2021-01-01/manifest.json"
+      },
+      {
+        "station_id": "USGS-02054750",
+        "window_utc": {
+          "start": "2021-01-02T00:00:00Z",
+          "end": "2024-01-02T23:59:59Z"
+        },
+        "record_count": 515686,
+        "raw_page_count": 54,
+        "exact_common_timestamps": 95593,
+        "union_timestamps": 105120,
+        "exact_common_fraction_of_union": 0.9093702435312024,
+        "nearest_15min_grid_common_fraction_diagnostic_only": 0.9093702435312024,
+        "nearest_15min_grid_collisions_by_parameter": {
+          "00010": 0,
+          "00095": 0,
+          "00300": 0,
+          "00400": 0,
+          "63680": 0
+        },
+        "alignment_decision_frozen": false,
+        "manifest": "data/raw/usgs/USGS-02054750/observations/archive_2021-01-02_2024-01-02/manifest.json"
+      },
+      {
+        "station_id": "USGS-02054750",
+        "window_utc": {
+          "start": "2024-01-03T00:00:00Z",
+          "end": "2026-11-03T23:59:59Z"
+        },
+        "record_count": 468721,
+        "raw_page_count": 50,
+        "exact_common_timestamps": 90868,
+        "union_timestamps": 94528,
+        "exact_common_fraction_of_union": 0.9612813134732566,
+        "nearest_15min_grid_common_fraction_diagnostic_only": 0.9612813134732566,
+        "nearest_15min_grid_collisions_by_parameter": {
+          "00010": 0,
+          "00095": 0,
+          "00300": 0,
+          "00400": 0,
+          "63680": 0
+        },
+        "summary_csv": "data/interim/stations/USGS-02054750/archive/archive_USGS-02054750_2024-01-03_2026-11-03_summary.csv",
+        "manifest": "data/raw/usgs/USGS-02054750/observations/archive_2024-01-03_2026-11-03/manifest.json"
+      },
+      {
+        "station_id": "USGS-04027000",
+        "window_utc": {
+          "start": "2010-01-01T00:00:00Z",
+          "end": "2012-12-31T23:59:59Z"
+        },
+        "record_count": 304169,
+        "raw_page_count": 34,
+        "exact_common_timestamps": 55743,
+        "union_timestamps": 62950,
+        "exact_common_fraction_of_union": 0.8855123113582208,
+        "nearest_15min_grid_common_fraction_diagnostic_only": 0.8855123113582208,
+        "nearest_15min_grid_collisions_by_parameter": {
+          "00010": 0,
+          "00095": 0,
+          "00300": 0,
+          "00400": 0,
+          "63680": 0
+        },
+        "summary_csv": "data/interim/stations/USGS-04027000/archive/archive_USGS-04027000_2010-01-01_2012-12-31_summary.csv",
+        "manifest": "data/raw/usgs/USGS-04027000/observations/archive_2010-01-01_2012-12-31/manifest.json"
+      },
+      {
+        "station_id": "USGS-04027000",
+        "window_utc": {
+          "start": "2013-01-01T00:00:00Z",
+          "end": "2016-01-01T23:59:59Z"
+        },
+        "record_count": 466646,
+        "raw_page_count": 49,
+        "exact_common_timestamps": 77570,
+        "union_timestamps": 98131,
+        "exact_common_fraction_of_union": 0.790473958280258,
+        "nearest_15min_grid_common_fraction_diagnostic_only": 0.790473958280258,
+        "nearest_15min_grid_collisions_by_parameter": {
+          "00010": 0,
+          "00095": 0,
+          "00300": 0,
+          "00400": 0,
+          "63680": 0
+        },
+        "summary_csv": "data/interim/stations/USGS-04027000/archive/archive_USGS-04027000_2013-01-01_2016-01-01_summary.csv",
+        "manifest": "data/raw/usgs/USGS-04027000/observations/archive_2013-01-01_2016-01-01/manifest.json"
+      },
+      {
+        "station_id": "USGS-04027000",
+        "window_utc": {
+          "start": "2016-01-02T00:00:00Z",
+          "end": "2019-01-01T23:59:59Z"
+        },
+        "record_count": 439292,
+        "raw_page_count": 47,
+        "exact_common_timestamps": 75626,
+        "union_timestamps": 94914,
+        "exact_common_fraction_of_union": 0.7967844575089028,
+        "nearest_15min_grid_common_fraction_diagnostic_only": 0.7967844575089028,
+        "nearest_15min_grid_collisions_by_parameter": {
+          "00010": 0,
+          "00095": 0,
+          "00300": 0,
+          "00400": 0,
+          "63680": 0
+        },
+        "summary_csv": "data/interim/stations/USGS-04027000/archive/archive_USGS-04027000_2016-01-02_2019-01-01_summary.csv",
+        "manifest": "data/raw/usgs/USGS-04027000/observations/archive_2016-01-02_2019-01-01/manifest.json"
+      },
+      {
+        "station_id": "USGS-09380000",
+        "window_utc": {
+          "start": "2021-01-02T00:00:00Z",
+          "end": "2024-01-02T23:59:59Z"
+        },
+        "record_count": 261333,
+        "raw_page_count": 30,
+        "exact_common_timestamps": 0,
+        "union_timestamps": 105113,
+        "exact_common_fraction_of_union": 0.0,
+        "nearest_15min_grid_common_fraction_diagnostic_only": 0.0,
+        "channel_record_counts": {
+          "00010": 105024,
+          "00095": 104227,
+          "00300": 0,
+          "00400": 52082,
+          "63680": 0
+        },
+        "summary_csv": "data/interim/stations/USGS-09380000/archive/archive_USGS-09380000_2021-01-02_2024-01-02_summary.csv",
+        "manifest": "data/raw/usgs/USGS-09380000/observations/archive_2021-01-02_2024-01-02/manifest.json"
+      },
+      {
+        "station_id": "USGS-09380000",
+        "window_utc": {
+          "start": "2024-01-03T00:00:00Z",
+          "end": "2026-11-03T23:59:59Z"
+        },
+        "record_count": 464223,
+        "raw_page_count": 48,
+        "exact_common_timestamps": 72992,
+        "union_timestamps": 100845,
+        "exact_common_fraction_of_union": 0.7238038574049284,
+        "nearest_15min_grid_common_fraction_diagnostic_only": 0.7547975489849689,
+        "nearest_15min_grid_collisions_by_parameter": {
+          "00010": 0,
+          "00095": 0,
+          "00300": 0,
+          "00400": 0,
+          "63680": 0
+        },
+        "summary_csv": "data/interim/stations/USGS-09380000/archive/archive_USGS-09380000_2024-01-03_2026-11-03_summary.csv",
+        "manifest": "data/raw/usgs/USGS-09380000/observations/archive_2024-01-03_2026-11-03/manifest.json"
+      },
+      {
+        "station_id": "USGS-04067500",
+        "window_utc": {
+          "start": "2010-01-01T00:00:00Z",
+          "end": "2012-12-31T23:59:59Z"
+        },
+        "record_count": 842157,
+        "raw_page_count": 86,
+        "exact_common_timestamps": 133931,
+        "union_timestamps": 178885,
+        "exact_common_fraction_of_union": 0.7486988847583643,
+        "nearest_15min_grid_common_fraction_diagnostic_only": 0.7508758402199239,
+        "nearest_15min_grid_collisions_by_parameter": {
+          "00010": 118501,
+          "00095": 116891,
+          "00300": 118313,
+          "00400": 99009,
+          "63680": 108392
+        },
+        "median_interval_minutes_by_parameter": {
+          "00010": 5.0,
+          "00095": 5.0,
+          "00300": 5.0,
+          "00400": 5.0,
+          "63680": 5.0
+        },
+        "summary_csv": "data/interim/stations/USGS-04067500/archive/archive_USGS-04067500_2010-01-01_2012-12-31_summary.csv",
+        "overlap_json": "data/interim/stations/USGS-04067500/archive/archive_USGS-04067500_2010-01-01_2012-12-31_overlap.json",
+        "manifest": "data/raw/usgs/USGS-04067500/observations/archive_2010-01-01_2012-12-31/manifest.json"
+      },
+      {
+        "station_id": "USGS-04067500",
+        "window_utc": {
+          "start": "2013-01-01T00:00:00Z",
+          "end": "2016-01-01T23:59:59Z"
+        },
+        "record_count": 1505216,
+        "raw_page_count": 153,
+        "page_sha256_verified_count": 153,
+        "channel_record_counts": {
+          "00010": 308165,
+          "00095": 306201,
+          "00300": 306971,
+          "00400": 310999,
+          "63680": 272880
+        },
+        "median_interval_minutes_by_parameter": {
+          "00010": 5.0,
+          "00095": 5.0,
+          "00300": 5.0,
+          "00400": 5.0,
+          "63680": 5.0
+        },
+        "all_channels_approved_unqualified_unique": true,
+        "exact_common_timestamps": 265577,
+        "union_timestamps": 311043,
+        "exact_common_fraction_of_union": 0.8538272843304624,
+        "nearest_15min_grid_common_fraction_diagnostic_only": 0.8565254302693525,
+        "nearest_15min_grid_collisions_by_parameter": {
+          "00010": 205468,
+          "00095": 204134,
+          "00300": 204657,
+          "00400": 207356,
+          "63680": 181677
+        },
+        "alignment_decision_frozen": false,
+        "summary_csv": "data/interim/stations/USGS-04067500/archive/archive_USGS-04067500_2013-01-01_2016-01-01_summary.csv",
+        "manifest": "data/raw/usgs/USGS-04067500/observations/archive_2013-01-01_2016-01-01/manifest.json"
+      },
+      {
+        "station_id": "USGS-05543010",
+        "window_utc": {
+          "start": "2011-01-01T00:00:00Z",
+          "end": "2011-12-31T23:59:59Z"
+        },
+        "record_count": 0,
+        "raw_page_count": 5,
+        "page_sha256_verified_count": 5,
+        "channel_record_counts": {
+          "00010": 0,
+          "00095": 0,
+          "00300": 0,
+          "00400": 0,
+          "63680": 0
+        },
+        "exact_common_timestamps": 0,
+        "union_timestamps": 0,
+        "exact_common_fraction_of_union": 0.0,
+        "alignment_decision_frozen": false,
+        "summary_csv": "data/interim/stations/USGS-05543010/archive/archive_USGS-05543010_2011-01-01_2011-12-31_summary.csv",
+        "manifest": "data/raw/usgs/USGS-05543010/observations/archive_2011-01-01_2011-12-31/manifest.json"
+      },
+      {
+        "station_id": "USGS-05543010",
+        "window_utc": {
+          "start": "2012-01-01T00:00:00Z",
+          "end": "2012-12-31T23:59:59Z"
+        },
+        "record_count": 7364,
+        "raw_page_count": 5,
+        "page_sha256_verified_count": 5,
+        "channel_record_counts": {
+          "00010": 7364,
+          "00095": 0,
+          "00300": 0,
+          "00400": 0,
+          "63680": 0
+        },
+        "median_interval_minutes_by_parameter": {
+          "00010": 15.0
+        },
+        "exact_common_timestamps": 0,
+        "union_timestamps": 7364,
+        "exact_common_fraction_of_union": 0.0,
+        "alignment_decision_frozen": false,
+        "summary_csv": "data/interim/stations/USGS-05543010/archive/archive_USGS-05543010_2012-01-01_2012-12-31_summary.csv",
+        "manifest": "data/raw/usgs/USGS-05543010/observations/archive_2012-01-01_2012-12-31/manifest.json"
+      },
+      {
+        "station_id": "USGS-02292900",
+        "window_utc": {
+          "start": "2013-01-01T00:00:00Z",
+          "end": "2013-12-31T23:59:59Z"
+        },
+        "record_count": 0,
+        "raw_page_count": 5,
+        "page_sha256_verified_count": 5,
+        "channel_record_counts": {
+          "00010": 0,
+          "00095": 0,
+          "00300": 0,
+          "00400": 0,
+          "63680": 0
+        },
+        "exact_common_timestamps": 0,
+        "union_timestamps": 0,
+        "exact_common_fraction_of_union": 0.0,
+        "alignment_decision_frozen": false,
+        "summary_csv": "data/interim/stations/USGS-02292900/archive/archive_USGS-02292900_2013-01-01_2013-12-31_summary.csv",
+        "manifest": "data/raw/usgs/USGS-02292900/observations/archive_2013-01-01_2013-12-31/manifest.json"
+      },
+      {
+        "station_id": "USGS-11447650",
+        "window_utc": {
+          "start": "2006-01-01T00:00:00Z",
+          "end": "2006-12-31T23:59:59Z"
+        },
+        "record_count": 0,
+        "raw_page_count": 5,
+        "page_sha256_verified_count": 5,
+        "channel_record_counts": {
+          "00010": 0,
+          "00095": 0,
+          "00300": 0,
+          "00400": 0,
+          "63680": 0
+        },
+        "exact_common_timestamps": 0,
+        "union_timestamps": 0,
+        "exact_common_fraction_of_union": 0.0,
+        "alignment_decision_frozen": false,
+        "summary_csv": "data/interim/stations/USGS-11447650/archive/archive_USGS-11447650_2006-01-01_2006-12-31_summary.csv",
+        "manifest": "data/raw/usgs/USGS-11447650/observations/archive_2006-01-01_2006-12-31/manifest.json"
+      },
+      {
+        "station_id": "USGS-11447650",
+        "window_utc": {
+          "start": "2007-01-01T00:00:00Z",
+          "end": "2007-12-31T23:59:59Z"
+        },
+        "record_count": 8800,
+        "raw_page_count": 5,
+        "exact_common_timestamps": 0,
+        "union_timestamps": 8800,
+        "exact_common_fraction_of_union": 0.0,
+        "nearest_15min_grid_collisions_by_parameter": {
+          "00010": 0,
+          "00095": 0,
+          "00300": 0,
+          "00400": 0,
+          "63680": 0
+        },
+        "manifest": "data/raw/usgs/USGS-11447650/observations/archive_2007-01-01_2007-12-31/manifest.json"
+      },
+      {
+        "station_id": "USGS-04067500",
+        "window_utc": {
+          "start": "2016-01-02T00:00:00Z",
+          "end": "2019-01-01T23:59:59Z"
+        },
+        "record_count": 534064,
+        "raw_page_count": 31,
+        "alignment_decision_frozen": false,
+        "manifest": "data/raw/usgs/USGS-04067500/observations/archive_2016-01-02_2019-01-01/manifest.json",
+        "download_report": "data/interim/station_inventory/archive_batches/multistation_archive_batch_v1_20261110T130045884659Z_11716.json"
+      },
+      {
+        "station_id": "USGS-04067500",
+        "window_utc": {
+          "start": "2019-01-02T00:00:00Z",
+          "end": "2022-01-01T23:59:59Z"
+        },
+        "record_count": 471143,
+        "raw_page_count": 12,
+        "alignment_decision_frozen": false,
+        "manifest": "data/raw/usgs/USGS-04067500/observations/archive_2019-01-02_2022-01-01/manifest.json",
+        "download_report": "data/interim/station_inventory/archive_batches/multistation_archive_batch_v1_20261110T130045884659Z_11716.json"
+      },
+      {
+        "station_id": "USGS-04067500",
+        "window_utc": {
+          "start": "2022-01-02T00:00:00Z",
+          "end": "2025-01-01T23:59:59Z"
+        },
+        "record_count": 460160,
+        "raw_page_count": 10,
+        "alignment_decision_frozen": false,
+        "manifest": "data/raw/usgs/USGS-04067500/observations/archive_2022-01-02_2025-01-01/manifest.json",
+        "download_report": "data/interim/station_inventory/archive_batches/multistation_archive_batch_v1_20261110T130045884659Z_11716.json"
+      },
+      {
+        "station_id": "USGS-04067500",
+        "window_utc": {
+          "start": "2025-01-02T00:00:00Z",
+          "end": "2026-11-03T23:59:59Z"
+        },
+        "record_count": 84104,
+        "raw_page_count": 5,
+        "alignment_decision_frozen": false,
+        "manifest": "data/raw/usgs/USGS-04067500/observations/archive_2025-01-02_2026-11-03/manifest.json",
+        "download_report": "data/interim/station_inventory/archive_batches/multistation_archive_batch_v1_20261110T130045884659Z_11716.json"
+      },
+      {
+        "station_id": "USGS-05543010",
+        "window_utc": {
+          "start": "2013-01-01T00:00:00Z",
+          "end": "2013-12-31T23:59:59Z"
+        },
+        "record_count": 98350,
+        "raw_page_count": 5,
+        "alignment_decision_frozen": false,
+        "manifest": "data/raw/usgs/USGS-05543010/observations/archive_2013-01-01_2013-12-31/manifest.json",
+        "download_report": "data/interim/station_inventory/archive_batches/multistation_archive_batch_v1_20261110T130049691359Z_24732.json"
+      },
+      {
+        "station_id": "USGS-11447650",
+        "window_utc": {
+          "start": "2008-01-01T00:00:00Z",
+          "end": "2008-12-31T23:59:59Z"
+        },
+        "record_count": 35134,
+        "raw_page_count": 5,
+        "alignment_decision_frozen": false,
+        "manifest": "data/raw/usgs/USGS-11447650/observations/archive_2008-01-01_2008-12-31/manifest.json",
+        "download_report": "data/interim/station_inventory/archive_batches/multistation_archive_batch_v1_20261110T130049691359Z_24732.json"
+      },
+      {
+        "station_id": "USGS-11447650",
+        "window_utc": {
+          "start": "2009-01-01T00:00:00Z",
+          "end": "2009-12-31T23:59:59Z"
+        },
+        "record_count": 37664,
+        "raw_page_count": 5,
+        "alignment_decision_frozen": false,
+        "manifest": "data/raw/usgs/USGS-11447650/observations/archive_2009-01-01_2009-12-31/manifest.json",
+        "download_report": "data/interim/station_inventory/archive_batches/multistation_archive_batch_v1_20261110T130049691359Z_24732.json"
+      },
+      {
+        "station_id": "USGS-11447650",
+        "window_utc": {
+          "start": "2010-01-01T00:00:00Z",
+          "end": "2010-12-31T23:59:59Z"
+        },
+        "record_count": 64644,
+        "raw_page_count": 5,
+        "alignment_decision_frozen": false,
+        "manifest": "data/raw/usgs/USGS-11447650/observations/archive_2010-01-01_2010-12-31/manifest.json",
+        "download_report": "data/interim/station_inventory/archive_batches/multistation_archive_batch_v1_20261110T130049691359Z_24732.json"
+      },
+      {
+        "station_id": "USGS-11447650",
+        "window_utc": {
+          "start": "2011-01-01T00:00:00Z",
+          "end": "2011-12-31T23:59:59Z"
+        },
+        "record_count": 48694,
+        "raw_page_count": 5,
+        "alignment_decision_frozen": false,
+        "manifest": "data/raw/usgs/USGS-11447650/observations/archive_2011-01-01_2011-12-31/manifest.json",
+        "download_report": "data/interim/station_inventory/archive_batches/multistation_archive_batch_v1_20261110T130049691359Z_24732.json"
+      },
+      {
+        "station_id": "USGS-11447650",
+        "window_utc": {
+          "start": "2012-01-01T00:00:00Z",
+          "end": "2012-12-31T23:59:59Z"
+        },
+        "record_count": 34241,
+        "raw_page_count": 5,
+        "alignment_decision_frozen": false,
+        "manifest": "data/raw/usgs/USGS-11447650/observations/archive_2012-01-01_2012-12-31/manifest.json",
+        "download_report": "data/interim/station_inventory/archive_batches/multistation_archive_batch_v1_20261110T130049691359Z_24732.json"
+      },
+      {
+        "station_id": "USGS-11447650",
+        "window_utc": {
+          "start": "2013-01-01T00:00:00Z",
+          "end": "2013-12-31T23:59:59Z"
+        },
+        "record_count": 106340,
+        "raw_page_count": 5,
+        "alignment_decision_frozen": false,
+        "manifest": "data/raw/usgs/USGS-11447650/observations/archive_2013-01-01_2013-12-31/manifest.json",
+        "download_report": "data/interim/station_inventory/archive_batches/multistation_archive_batch_v1_20261110T130049691359Z_24732.json"
+      },
+      {
+        "station_id": "USGS-05543010",
+        "window_utc": {
+          "start": "2020-01-01T00:00:00Z",
+          "end": "2020-12-31T23:59:59Z"
+        },
+        "record_count": 165266,
+        "raw_page_count": 5,
+        "alignment_decision_frozen": false,
+        "manifest": "data/raw/usgs/USGS-05543010/observations/archive_2020-01-01_2020-12-31/manifest.json",
+        "download_report": "data/interim/station_inventory/archive_batches/multistation_archive_batch_v1_20261110T130050816844Z_8684.json"
+      },
+      {
+        "station_id": "USGS-05543010",
+        "window_utc": {
+          "start": "2021-01-01T00:00:00Z",
+          "end": "2021-12-31T23:59:59Z"
+        },
+        "record_count": 140347,
+        "raw_page_count": 5,
+        "alignment_decision_frozen": false,
+        "manifest": "data/raw/usgs/USGS-05543010/observations/archive_2021-01-01_2021-12-31/manifest.json",
+        "download_report": "data/interim/station_inventory/archive_batches/multistation_archive_batch_v1_20261110T130050816844Z_8684.json"
+      },
+      {
+        "station_id": "USGS-05543010",
+        "window_utc": {
+          "start": "2022-01-01T00:00:00Z",
+          "end": "2022-12-31T23:59:59Z"
+        },
+        "record_count": 169932,
+        "raw_page_count": 5,
+        "alignment_decision_frozen": false,
+        "manifest": "data/raw/usgs/USGS-05543010/observations/archive_2022-01-01_2022-12-31/manifest.json",
+        "download_report": "data/interim/station_inventory/archive_batches/multistation_archive_batch_v1_20261110T130050816844Z_8684.json"
+      },
+      {
+        "station_id": "USGS-05543010",
+        "window_utc": {
+          "start": "2023-01-01T00:00:00Z",
+          "end": "2023-12-31T23:59:59Z"
+        },
+        "record_count": 171530,
+        "raw_page_count": 5,
+        "alignment_decision_frozen": false,
+        "manifest": "data/raw/usgs/USGS-05543010/observations/archive_2023-01-01_2023-12-31/manifest.json",
+        "download_report": "data/interim/station_inventory/archive_batches/multistation_archive_batch_v1_20261110T130050816844Z_8684.json"
+      },
+      {
+        "station_id": "USGS-05543010",
+        "window_utc": {
+          "start": "2024-01-01T00:00:00Z",
+          "end": "2024-12-31T23:59:59Z"
+        },
+        "record_count": 169202,
+        "raw_page_count": 5,
+        "alignment_decision_frozen": false,
+        "manifest": "data/raw/usgs/USGS-05543010/observations/archive_2024-01-01_2024-12-31/manifest.json",
+        "download_report": "data/interim/station_inventory/archive_batches/multistation_archive_batch_v1_20261110T130050816844Z_8684.json"
+      },
+      {
+        "station_id": "USGS-05543010",
+        "window_utc": {
+          "start": "2025-01-01T00:00:00Z",
+          "end": "2025-12-31T23:59:59Z"
+        },
+        "record_count": 164484,
+        "raw_page_count": 5,
+        "alignment_decision_frozen": false,
+        "manifest": "data/raw/usgs/USGS-05543010/observations/archive_2025-01-01_2025-12-31/manifest.json",
+        "download_report": "data/interim/station_inventory/archive_batches/multistation_archive_batch_v1_20261110T130050816844Z_8684.json"
+      },
+      {
+        "station_id": "USGS-05543010",
+        "window_utc": {
+          "start": "2026-01-01T00:00:00Z",
+          "end": "2026-11-03T23:59:59Z"
+        },
+        "record_count": 139452,
+        "raw_page_count": 5,
+        "alignment_decision_frozen": false,
+        "manifest": "data/raw/usgs/USGS-05543010/observations/archive_2026-01-01_2026-11-03/manifest.json",
+        "download_report": "data/interim/station_inventory/archive_batches/multistation_archive_batch_v1_20261110T130050816844Z_8684.json"
+      },
+      {
+        "station_id": "USGS-05543010",
+        "window_utc": {
+          "start": "2014-01-01T00:00:00Z",
+          "end": "2014-12-31T23:59:59Z"
+        },
+        "record_count": 96417,
+        "raw_page_count": 5,
+        "alignment_decision_frozen": false,
+        "manifest": "data/raw/usgs/USGS-05543010/observations/archive_2014-01-01_2014-12-31/manifest.json",
+        "download_report": "data/interim/station_inventory/archive_batches/multistation_archive_batch_v1_20261110T130051127134Z_14252.json"
+      },
+      {
+        "station_id": "USGS-05543010",
+        "window_utc": {
+          "start": "2015-01-01T00:00:00Z",
+          "end": "2015-12-31T23:59:59Z"
+        },
+        "record_count": 81069,
+        "raw_page_count": 5,
+        "alignment_decision_frozen": false,
+        "manifest": "data/raw/usgs/USGS-05543010/observations/archive_2015-01-01_2015-12-31/manifest.json",
+        "download_report": "data/interim/station_inventory/archive_batches/multistation_archive_batch_v1_20261110T130051127134Z_14252.json"
+      },
+      {
+        "station_id": "USGS-05543010",
+        "window_utc": {
+          "start": "2016-01-01T00:00:00Z",
+          "end": "2016-12-31T23:59:59Z"
+        },
+        "record_count": 95776,
+        "raw_page_count": 5,
+        "alignment_decision_frozen": false,
+        "manifest": "data/raw/usgs/USGS-05543010/observations/archive_2016-01-01_2016-12-31/manifest.json",
+        "download_report": "data/interim/station_inventory/archive_batches/multistation_archive_batch_v1_20261110T130051127134Z_14252.json"
+      },
+      {
+        "station_id": "USGS-05543010",
+        "window_utc": {
+          "start": "2017-01-01T00:00:00Z",
+          "end": "2017-12-31T23:59:59Z"
+        },
+        "record_count": 135989,
+        "raw_page_count": 5,
+        "alignment_decision_frozen": false,
+        "manifest": "data/raw/usgs/USGS-05543010/observations/archive_2017-01-01_2017-12-31/manifest.json",
+        "download_report": "data/interim/station_inventory/archive_batches/multistation_archive_batch_v1_20261110T130051127134Z_14252.json"
+      },
+      {
+        "station_id": "USGS-05543010",
+        "window_utc": {
+          "start": "2018-01-01T00:00:00Z",
+          "end": "2018-12-31T23:59:59Z"
+        },
+        "record_count": 135363,
+        "raw_page_count": 5,
+        "alignment_decision_frozen": false,
+        "manifest": "data/raw/usgs/USGS-05543010/observations/archive_2018-01-01_2018-12-31/manifest.json",
+        "download_report": "data/interim/station_inventory/archive_batches/multistation_archive_batch_v1_20261110T130051127134Z_14252.json"
+      },
+      {
+        "station_id": "USGS-05543010",
+        "window_utc": {
+          "start": "2019-01-01T00:00:00Z",
+          "end": "2019-12-31T23:59:59Z"
+        },
+        "record_count": 145487,
+        "raw_page_count": 5,
+        "alignment_decision_frozen": false,
+        "manifest": "data/raw/usgs/USGS-05543010/observations/archive_2019-01-01_2019-12-31/manifest.json",
+        "download_report": "data/interim/station_inventory/archive_batches/multistation_archive_batch_v1_20261110T130051127134Z_14252.json"
+      },
+      {
+        "station_id": "USGS-02292900",
+        "window_utc": {
+          "start": "2014-01-01T00:00:00Z",
+          "end": "2014-12-31T23:59:59Z"
+        },
+        "record_count": 70238,
+        "raw_page_count": 5,
+        "alignment_decision_frozen": false,
+        "manifest": "data/raw/usgs/USGS-02292900/observations/archive_2014-01-01_2014-12-31/manifest.json",
+        "download_report": "data/interim/station_inventory/archive_batches/multistation_archive_batch_v1_20261110T130051127134Z_14252.json"
+      },
+      {
+        "station_id": "USGS-02292900",
+        "window_utc": {
+          "start": "2015-01-01T00:00:00Z",
+          "end": "2015-12-31T23:59:59Z"
+        },
+        "record_count": 102399,
+        "raw_page_count": 5,
+        "alignment_decision_frozen": false,
+        "manifest": "data/raw/usgs/USGS-02292900/observations/archive_2015-01-01_2015-12-31/manifest.json",
+        "download_report": "data/interim/station_inventory/archive_batches/multistation_archive_batch_v1_20261110T130051127134Z_14252.json"
+      },
+      {
+        "station_id": "USGS-02292900",
+        "window_utc": {
+          "start": "2016-01-01T00:00:00Z",
+          "end": "2016-12-31T23:59:59Z"
+        },
+        "record_count": 103964,
+        "raw_page_count": 5,
+        "alignment_decision_frozen": false,
+        "manifest": "data/raw/usgs/USGS-02292900/observations/archive_2016-01-01_2016-12-31/manifest.json",
+        "download_report": "data/interim/station_inventory/archive_batches/multistation_archive_batch_v1_20261110T130051127134Z_14252.json"
+      },
+      {
+        "station_id": "USGS-02292900",
+        "window_utc": {
+          "start": "2017-01-01T00:00:00Z",
+          "end": "2017-12-31T23:59:59Z"
+        },
+        "record_count": 116781,
+        "raw_page_count": 5,
+        "alignment_decision_frozen": false,
+        "manifest": "data/raw/usgs/USGS-02292900/observations/archive_2017-01-01_2017-12-31/manifest.json",
+        "download_report": "data/interim/station_inventory/archive_batches/multistation_archive_batch_v1_20261110T130051127134Z_14252.json"
+      },
+      {
+        "station_id": "USGS-02292900",
+        "window_utc": {
+          "start": "2020-01-01T00:00:00Z",
+          "end": "2020-12-31T23:59:59Z"
+        },
+        "record_count": 174318,
+        "raw_page_count": 5,
+        "alignment_decision_frozen": false,
+        "manifest": "data/raw/usgs/USGS-02292900/observations/archive_2020-01-01_2020-12-31/manifest.json",
+        "download_report": "data/interim/station_inventory/archive_batches/multistation_archive_batch_v1_20261110T131500956842Z_2168.json"
+      },
+      {
+        "station_id": "USGS-02292900",
+        "window_utc": {
+          "start": "2021-01-01T00:00:00Z",
+          "end": "2021-12-31T23:59:59Z"
+        },
+        "record_count": 174669,
+        "raw_page_count": 5,
+        "alignment_decision_frozen": false,
+        "manifest": "data/raw/usgs/USGS-02292900/observations/archive_2021-01-01_2021-12-31/manifest.json",
+        "download_report": "data/interim/station_inventory/archive_batches/multistation_archive_batch_v1_20261110T131500956842Z_2168.json"
+      },
+      {
+        "station_id": "USGS-02292900",
+        "window_utc": {
+          "start": "2022-01-01T00:00:00Z",
+          "end": "2022-12-31T23:59:59Z"
+        },
+        "record_count": 173446,
+        "raw_page_count": 5,
+        "alignment_decision_frozen": false,
+        "manifest": "data/raw/usgs/USGS-02292900/observations/archive_2022-01-01_2022-12-31/manifest.json",
+        "download_report": "data/interim/station_inventory/archive_batches/multistation_archive_batch_v1_20261110T131500956842Z_2168.json"
+      },
+      {
+        "station_id": "USGS-02292900",
+        "window_utc": {
+          "start": "2023-01-01T00:00:00Z",
+          "end": "2023-12-31T23:59:59Z"
+        },
+        "record_count": 173481,
+        "raw_page_count": 5,
+        "alignment_decision_frozen": false,
+        "manifest": "data/raw/usgs/USGS-02292900/observations/archive_2023-01-01_2023-12-31/manifest.json",
+        "download_report": "data/interim/station_inventory/archive_batches/multistation_archive_batch_v1_20261110T131500956842Z_2168.json"
+      },
+      {
+        "station_id": "USGS-02292900",
+        "window_utc": {
+          "start": "2024-01-01T00:00:00Z",
+          "end": "2024-12-31T23:59:59Z"
+        },
+        "record_count": 172257,
+        "raw_page_count": 5,
+        "alignment_decision_frozen": false,
+        "manifest": "data/raw/usgs/USGS-02292900/observations/archive_2024-01-01_2024-12-31/manifest.json",
+        "download_report": "data/interim/station_inventory/archive_batches/multistation_archive_batch_v1_20261110T131500956842Z_2168.json"
+      },
+      {
+        "station_id": "USGS-02292900",
+        "window_utc": {
+          "start": "2018-01-01T00:00:00Z",
+          "end": "2018-12-31T23:59:59Z"
+        },
+        "record_count": 174807,
+        "raw_page_count": 5,
+        "alignment_decision_frozen": false,
+        "manifest": "data/raw/usgs/USGS-02292900/observations/archive_2018-01-01_2018-12-31/manifest.json",
+        "download_report": "data/interim/station_inventory/archive_batches/multistation_archive_batch_v1_20261110T131501255229Z_18904.json"
+      },
+      {
+        "station_id": "USGS-02292900",
+        "window_utc": {
+          "start": "2019-01-01T00:00:00Z",
+          "end": "2019-12-31T23:59:59Z"
+        },
+        "record_count": 182572,
+        "raw_page_count": 5,
+        "alignment_decision_frozen": false,
+        "manifest": "data/raw/usgs/USGS-02292900/observations/archive_2019-01-01_2019-12-31/manifest.json",
+        "download_report": "data/interim/station_inventory/archive_batches/multistation_archive_batch_v1_20261110T131501255229Z_18904.json"
+      },
+      {
+        "station_id": "USGS-11447650",
+        "window_utc": {
+          "start": "2014-01-01T00:00:00Z",
+          "end": "2014-12-31T23:59:59Z"
+        },
+        "record_count": 202239,
+        "raw_page_count": 6,
+        "alignment_decision_frozen": false,
+        "manifest": "data/raw/usgs/USGS-11447650/observations/archive_2014-01-01_2014-12-31/manifest.json",
+        "download_report": "data/interim/station_inventory/archive_batches/multistation_archive_batch_v1_20261110T131512688316Z_4460.json"
+      },
+      {
+        "station_id": "USGS-11447650",
+        "window_utc": {
+          "start": "2015-01-01T00:00:00Z",
+          "end": "2015-12-31T23:59:59Z"
+        },
+        "record_count": 203999,
+        "raw_page_count": 6,
+        "alignment_decision_frozen": false,
+        "manifest": "data/raw/usgs/USGS-11447650/observations/archive_2015-01-01_2015-12-31/manifest.json",
+        "download_report": "data/interim/station_inventory/archive_batches/multistation_archive_batch_v1_20261110T131854267142Z_14924.json"
+      },
+      {
+        "station_id": "USGS-11447650",
+        "window_utc": {
+          "start": "2016-01-01T00:00:00Z",
+          "end": "2016-12-31T23:59:59Z"
+        },
+        "record_count": 210319,
+        "raw_page_count": 6,
+        "alignment_decision_frozen": false,
+        "manifest": "data/raw/usgs/USGS-11447650/observations/archive_2016-01-01_2016-12-31/manifest.json",
+        "download_report": "data/interim/station_inventory/archive_batches/multistation_archive_batch_v1_20261110T131854267142Z_14924.json"
+      },
+      {
+        "station_id": "USGS-11447650",
+        "window_utc": {
+          "start": "2020-01-01T00:00:00Z",
+          "end": "2020-12-31T23:59:59Z"
+        },
+        "record_count": 210049,
+        "raw_page_count": 6,
+        "alignment_decision_frozen": false,
+        "manifest": "data/raw/usgs/USGS-11447650/observations/archive_2020-01-01_2020-12-31/manifest.json",
+        "download_report": "data/interim/station_inventory/archive_batches/multistation_archive_batch_v1_20261110T131854645535Z_21796.json"
+      }
+    ],
+    "paused_at_utc": null,
+    "pause_reason": null,
+    "current_chunk_window_utc": null,
+    "current_chunk_status": "All eight candidate raw archives are complete. Seven station candidate tables pass validation. Six core stations and one supplemental train station are assigned in the frozen station-ID split; train-only channel/joint natural-gap EDA, support diagnostics, short/medium/long masks, mask validation, and final readiness all pass. No model training was performed.",
+    "current_chunk_saved_page_count": 0,
+    "current_chunk_resume_started_at_utc": "2026-11-09T13:42:17Z",
+    "active_batch_reports": [],
+    "active_archive_workers": [],
+    "in_progress_archive_station_ids": [],
+    "parallel_offline_audit_completed_station_ids": [
+      "USGS-02054750",
+      "USGS-02292900",
+      "USGS-04027000",
+      "USGS-09380000",
+      "USGS-11447650"
+    ],
+    "throughput_note_updated_utc": "2026-11-10T15:10:00Z",
+    "paused_archive_workers": [],
+    "archive_downloads_completed_at_utc": "2026-11-10T13:53:19Z",
+    "archive_record_count_by_station": {
+      "USGS-02035000": 2979947,
+      "USGS-02054750": 2686389,
+      "USGS-04027000": 2470649,
+      "USGS-09380000": 1417703,
+      "USGS-04067500": 3896844,
+      "USGS-05543010": 1916028,
+      "USGS-02292900": 1783128,
+      "USGS-11447650": 3008313
+    },
+    "candidate_processed_station_ids": [
+      "USGS-02035000",
+      "USGS-02054750",
+      "USGS-04027000",
+      "USGS-05543010",
+      "USGS-02292900",
+      "USGS-11447650",
+      "USGS-09380000"
+    ],
+    "total_archived_channel_records": 20159001,
+    "final_readiness_report": "data/processed/multistation_v1/readiness.json",
+    "station_split_validation": "data/processed/multistation_v1/split_validation.json",
+    "mask_manifest": "data/processed/masks_multistation_v1/manifest.json",
+    "mask_validation": "data/processed/masks_multistation_v1/validation.json"
+  },
+  "station_split_policy": {
+    "assignment_unit": "station_id",
+    "roles": [
+      "train",
+      "validation",
+      "final_test"
+    ],
+    "station_id_must_appear_in_exactly_one_role": true,
+    "role_assignments": {
+      "train": [
+        "USGS-01632900",
+        "USGS-02035000",
+        "USGS-02054750",
+        "USGS-04027000",
+        "USGS-05543010"
+      ],
+      "validation": [
+        "USGS-02292900"
+      ],
+      "final_test": [
+        "USGS-11447650"
+      ]
+    },
+    "assignment_status": "frozen_v1_station_id_group_split_validator_passed",
+    "practical_minimum_for_first_cross_station_benchmark": {
+      "total_core_stations": 6,
+      "training_stations": 4,
+      "training_states": 2,
+      "unseen_validation_stations": 1,
+      "unseen_final_test_stations": 1
+    },
+    "preferred_design": "8 or more core stations, training stations from multiple states/hydrologic settings, and at least two untouched final-test stations",
+    "scaler_fit_scope": "eligible values in training stations only; never validation or final-test stations",
+    "test_use": "final test stations remain untouched until data, masks, model, scaler, and selection decisions are frozen",
+    "note": "The station counts are a practical minimum for an initial benchmark, not a guarantee of broad scientific generalization.",
+    "split_config": "configs/data_engineering/station_split_multistation_v1.json",
+    "split_manifest": "data/processed/multistation_v1/manifest.json",
+    "core_station_ids": [
+      "USGS-01632900",
+      "USGS-02035000",
+      "USGS-02054750",
+      "USGS-05543010",
+      "USGS-02292900",
+      "USGS-11447650"
+    ],
+    "supplemental_training_station_ids": [
+      "USGS-04027000"
+    ]
+  },
+  "natural_gap_eda": {
+    "required_before_mask_plan_freeze": true,
+    "run_on": "training stations and their training time partitions; validation may be described separately; final-test gap distributions do not set mask durations",
+    "separate_episode_types": [
+      "natural_missing",
+      "quality_excluded",
+      "combined_target_unavailable"
+    ],
+    "retain_channel_and_joint_channel_patterns": true,
+    "source_ground_truth_inside_natural_gaps": false,
+    "status": "train_only_channel_and_joint_pattern_eda_complete; validation_support_checked; final_test_not_used_for_duration_selection",
+    "train_station_ids": [
+      "USGS-01632900",
+      "USGS-02035000",
+      "USGS-02054750",
+      "USGS-04027000",
+      "USGS-05543010"
+    ],
+    "validation_station_ids_descriptive_only": [
+      "USGS-02292900"
+    ],
+    "final_test_station_ids_excluded_from_duration_selection": [
+      "USGS-11447650"
+    ],
+    "joint_channel_reports": "data/interim/stations/<USGS-ID>/analysis/joint_gap_eda_multistation_train_v1.json"
+  },
+  "mask_duration_matrix_candidate": {
+    "status": "frozen_v1_train_eda_and_support_validated",
+    "config": "configs/data_engineering/mask_scenarios_multistation_v1.json",
+    "support_report": "data/interim/station_inventory/multistation_mask_support_v1.json",
+    "target_must_be_eligible_at_every_masked_step": true,
+    "natural_missing_and_quality_excluded_context_remains_missing": true,
+    "short": {
+      "duration_range": "15 minutes through 24 hours",
+      "candidate_durations": [
+        "15m",
+        "1h",
+        "6h",
+        "24h"
+      ],
+      "window_minutes": 4320
+    },
+    "medium": {
+      "duration_range": "2 through 7 days",
+      "candidate_durations": [
+        "2d",
+        "3d",
+        "7d"
+      ],
+      "window_minutes": 20160
+    },
+    "long": {
+      "duration_range": "14 through 17 days",
+      "candidate_durations": [
+        "14d",
+        "17d"
+      ],
+      "window_minutes": 43200
+    },
+    "stress_only": {
+      "duration_range": "30 days",
+      "status": "excluded_from_v1_insufficient_heldout_independent_support",
+      "validation_all_five_nonoverlap_windows": 0,
+      "final_test_all_five_nonoverlap_windows": 3
+    },
+    "mask_patterns": [
+      "each_single_channel",
+      "specific_conductance_plus_turbidity",
+      "all_five_channels"
+    ],
+    "validation_min_nonoverlap_windows_included_tasks": 17,
+    "final_test_min_nonoverlap_windows_included_tasks": 17,
+    "training_rule": "station-balanced and pattern/duration-stratified; only target-eligible observed values may be synthetic labels",
+    "evaluation_rule": "held-out masks are fixed and non-overlapping by context window; report task support and withhold confidence intervals below 10 independent temporal clusters",
+    "model_training_performed": false,
+    "mask_manifest": "data/processed/masks_multistation_v1/manifest.json",
+    "mask_validation": "data/processed/masks_multistation_v1/validation.json"
+  },
+  "training_performed": false,
+  "full_archives_downloaded_for_new_stations": true,
+  "data_engineering_readiness_report": "data/processed/multistation_v1/readiness.json",
+  "data_engineering_completion_v1": {
+    "status": "passed_for_model_development",
+    "completed_date": "2026-11-10",
+    "readiness_report": "data/processed/multistation_v1/readiness.json",
+    "split_config": "configs/data_engineering/station_split_multistation_v1.json",
+    "split_manifest": "data/processed/multistation_v1/manifest.json",
+    "split_validation": "data/processed/multistation_v1/split_validation.json",
+    "mask_config": "configs/data_engineering/mask_scenarios_multistation_v1.json",
+    "mask_support": "data/interim/station_inventory/multistation_mask_support_v1.json",
+    "mask_manifest": "data/processed/masks_multistation_v1/manifest.json",
+    "mask_validation": "data/processed/masks_multistation_v1/validation.json",
+    "core_station_count": 6,
+    "core_station_ids_by_role": {
+      "train": [
+        "USGS-01632900",
+        "USGS-02035000",
+        "USGS-02054750",
+        "USGS-05543010"
+      ],
+      "validation": [
+        "USGS-02292900"
+      ],
+      "final_test": [
+        "USGS-11447650"
+      ]
+    },
+    "supplemental_train_station_ids": [
+      "USGS-04027000"
+    ],
+    "external_challenge_station_ids": [
+      "USGS-09380000"
+    ],
+    "excluded_15min_station_ids": [
+      "USGS-04067500"
+    ],
+    "mask_examples_by_split": {
+      "train": 49652,
+      "validation": 20268,
+      "final_test": 46608,
+      "total": 116528
+    },
+    "model_training_performed": false,
+    "limitations": [
+      "Six core stations meet the practical initial benchmark minimum but do not establish broad station generalization; preferred 8+ core stations remains unmet.",
+      "Thirty-day all-five-channel stress tasks are excluded from v1 for insufficient independent heldout support.",
+      "Wisconsin 5-minute source cadence has no approved 15-minute aggregation rule and is excluded from v1."
+    ]
+  }
+}

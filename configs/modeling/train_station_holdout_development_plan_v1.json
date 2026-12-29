@@ -1,0 +1,178 @@
+{
+  "plan_id": "train_station_holdout_development_plan_v1",
+  "status": "draft_fold_partition_verified_not_runnable",
+  "purpose": "Plan station-held-out development among existing outer-TRAIN stations before any new candidate training or hybrid selection.",
+  "channel_order": [
+    "00010",
+    "00095",
+    "00300",
+    "00400",
+    "63680"
+  ],
+  "source_manifest_sha256": {
+    "data/processed/multistation_v1/manifest.json": "8be2724200df08e93ced33997cf508bd98ecf8500d203d3143a2aa7e5c63277d",
+    "data/processed/masks_multistation_v1/manifest.json": "09d051fb8880c3d1ffd214e33fb7a55bfc52bab4dbf10492e49c45bf56513fe8"
+  },
+  "source_train_station_ids": [
+    "USGS-01632900",
+    "USGS-02035000",
+    "USGS-02054750",
+    "USGS-04027000",
+    "USGS-05543010"
+  ],
+  "folds": [
+    {
+      "fold_id": "holdout_USGS-01632900",
+      "heldout_station_id": "USGS-01632900",
+      "heldout_station_class": "core",
+      "fit_station_ids": [
+        "USGS-02035000",
+        "USGS-02054750",
+        "USGS-04027000",
+        "USGS-05543010"
+      ],
+      "scaler_fit_station_ids": [
+        "USGS-02035000",
+        "USGS-02054750",
+        "USGS-04027000",
+        "USGS-05543010"
+      ],
+      "metric_normalizer_fit_station_ids": [
+        "USGS-02035000",
+        "USGS-02054750",
+        "USGS-04027000",
+        "USGS-05543010"
+      ],
+      "reporting_group": "primary_core",
+      "source_station_role": "train",
+      "development_masks": "frozen outer-train mask records for the heldout station; no CSV/JSONL changes"
+    },
+    {
+      "fold_id": "holdout_USGS-02035000",
+      "heldout_station_id": "USGS-02035000",
+      "heldout_station_class": "core",
+      "fit_station_ids": [
+        "USGS-01632900",
+        "USGS-02054750",
+        "USGS-04027000",
+        "USGS-05543010"
+      ],
+      "scaler_fit_station_ids": [
+        "USGS-01632900",
+        "USGS-02054750",
+        "USGS-04027000",
+        "USGS-05543010"
+      ],
+      "metric_normalizer_fit_station_ids": [
+        "USGS-01632900",
+        "USGS-02054750",
+        "USGS-04027000",
+        "USGS-05543010"
+      ],
+      "reporting_group": "primary_core",
+      "source_station_role": "train",
+      "development_masks": "frozen outer-train mask records for the heldout station; no CSV/JSONL changes"
+    },
+    {
+      "fold_id": "holdout_USGS-02054750",
+      "heldout_station_id": "USGS-02054750",
+      "heldout_station_class": "core",
+      "fit_station_ids": [
+        "USGS-01632900",
+        "USGS-02035000",
+        "USGS-04027000",
+        "USGS-05543010"
+      ],
+      "scaler_fit_station_ids": [
+        "USGS-01632900",
+        "USGS-02035000",
+        "USGS-04027000",
+        "USGS-05543010"
+      ],
+      "metric_normalizer_fit_station_ids": [
+        "USGS-01632900",
+        "USGS-02035000",
+        "USGS-04027000",
+        "USGS-05543010"
+      ],
+      "reporting_group": "primary_core",
+      "source_station_role": "train",
+      "development_masks": "frozen outer-train mask records for the heldout station; no CSV/JSONL changes"
+    },
+    {
+      "fold_id": "holdout_USGS-04027000",
+      "heldout_station_id": "USGS-04027000",
+      "heldout_station_class": "supplemental_partial_channel_train",
+      "fit_station_ids": [
+        "USGS-01632900",
+        "USGS-02035000",
+        "USGS-02054750",
+        "USGS-05543010"
+      ],
+      "scaler_fit_station_ids": [
+        "USGS-01632900",
+        "USGS-02035000",
+        "USGS-02054750",
+        "USGS-05543010"
+      ],
+      "metric_normalizer_fit_station_ids": [
+        "USGS-01632900",
+        "USGS-02035000",
+        "USGS-02054750",
+        "USGS-05543010"
+      ],
+      "reporting_group": "supplemental_partial_channel",
+      "source_station_role": "train",
+      "development_masks": "frozen outer-train mask records for the heldout station; no CSV/JSONL changes"
+    },
+    {
+      "fold_id": "holdout_USGS-05543010",
+      "heldout_station_id": "USGS-05543010",
+      "heldout_station_class": "core",
+      "fit_station_ids": [
+        "USGS-01632900",
+        "USGS-02035000",
+        "USGS-02054750",
+        "USGS-04027000"
+      ],
+      "scaler_fit_station_ids": [
+        "USGS-01632900",
+        "USGS-02035000",
+        "USGS-02054750",
+        "USGS-04027000"
+      ],
+      "metric_normalizer_fit_station_ids": [
+        "USGS-01632900",
+        "USGS-02035000",
+        "USGS-02054750",
+        "USGS-04027000"
+      ],
+      "reporting_group": "primary_core",
+      "source_station_role": "train",
+      "development_masks": "frozen outer-train mask records for the heldout station; no CSV/JSONL changes"
+    }
+  ],
+  "proposed_fold_aggregation": "Equal weight over four core heldout station folds; Bad River heldout fold reported separately as supplemental partial-channel. Draft to freeze before experiments.",
+  "fold_scaler_policy": "Fit fresh scaler parameters only on unique eligible CSV observations of fit_station_ids. Do not reuse the old five-station scaler inside folds.",
+  "existing_checkpoint_policy": "The old diffusion/control checkpoints were fitted on all five stations. Do not reuse them as initial or evaluated weights for an allegedly station-held-out fold; fold candidate weights must exclude the heldout station throughout their lineage.",
+  "mask_policy": "Reuse immutable outer-TRAIN records for the heldout station in a versioned view. Their random mask offsets differ from centered Florida/California tasks; development scores are not directly comparable.",
+  "uncertainty_policy": "Outer-train JSONL records have no evaluation overlap_cluster_id. Do not treat rows as independent or apply the existing heldout bootstrap without a separately specified development cluster rule.",
+  "candidate_models": [],
+  "candidate_scaler_decision": null,
+  "hybrid_or_gating_rule": null,
+  "optimizer_budget_per_candidate_per_fold": null,
+  "checkpoint_selection_rule": null,
+  "evaluation_subset_and_seed": null,
+  "sampling_budget": null,
+  "frozen_metric_protocol": null,
+  "implementation_gates": [
+    "New versioned fold view with explicit fit/heldout allowlists for optimizer/scaler/sampler/metrics.",
+    "Candidate/model/scaler/loss/budget/checkpoint/evaluation protocol completed and recorded before training.",
+    "Train-only runtime and target/mask plumbing checks for the new candidate; existing frozen run remains unchanged."
+  ],
+  "training_started": false,
+  "model_weights_updated": false,
+  "florida_loaded": false,
+  "california_access_permitted": false,
+  "final_model_decisions_frozen": false
+}

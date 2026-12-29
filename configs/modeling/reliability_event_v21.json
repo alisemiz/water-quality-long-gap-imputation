@@ -1,0 +1,19 @@
+{
+  "version": "reliability_event_v21",
+  "seed": 20270121,
+  "var_prior": [0.5, 0.85, 0.97, 1.0],
+  "temperature": [0, 1, 2],
+  "event_strength": [0, 0.5, 1],
+  "amplitude_ratio_limits": [0.75, 1.5],
+  "minimum_event_points": 48,
+  "station_tail_fraction": 0.25,
+  "station_tail_weight": 0.25,
+  "peak_dip_weight": 0.025,
+  "variance_weight": 0.01,
+  "timing_weight": 0.01,
+  "event_weight": 0.03,
+  "bootstrap_replicates": 10000,
+  "success_gain": 0.05,
+  "success_station_fraction": 0.8,
+  "scope": "Select a reliability gate and bounded event amplitude correction on exposed V13 and V20a development stations. Freeze before fresh validation."
+}

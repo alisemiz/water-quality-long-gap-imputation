@@ -1,0 +1,368 @@
+{
+  "protocol_id": "hybrid_nested_preparation_v1",
+  "status": "frozen_preparation_only",
+  "purpose": "Prepare station-disjoint inner data/scalers for a multiple-component hybrid; no model/gate/calibration fitting.",
+  "source_identity": {
+    "data/processed/multistation_v1/manifest.json": "8be2724200df08e93ced33997cf508bd98ecf8500d203d3143a2aa7e5c63277d",
+    "data/processed/masks_multistation_v1/manifest.json": "09d051fb8880c3d1ffd214e33fb7a55bfc52bab4dbf10492e49c45bf56513fe8"
+  },
+  "frozen_dependency_sha256": {
+    "configs/modeling/generative_diffusion_protocol_v1.json": "86c5c59cbfd6a2114ff4dd4540423f6f2689693c70caaa50d8903961909b44fb",
+    "data/interim/modeling/multistation_train_scaler_candidates_v1.json": "ac91d3dcaee78f7d0d26c5a11660ec68732f1b94a7d12089904598a81d3bffad",
+    "data/processed/multistation_v1/manifest.json": "8be2724200df08e93ced33997cf508bd98ecf8500d203d3143a2aa7e5c63277d",
+    "data/processed/multistation_v1/split_validation.json": "a19e3cfb320f91867c51db42fd2999185989a922ca4fd2abd4e8c08155286848",
+    "data/processed/masks_multistation_v1/manifest.json": "09d051fb8880c3d1ffd214e33fb7a55bfc52bab4dbf10492e49c45bf56513fe8",
+    "configs/data_engineering/station_split_multistation_v1.json": "b03bf9d2516620a8b10ff26142229e44e60f507e22ab250b3790b99773ea16a2",
+    "configs/data_engineering/mask_scenarios_multistation_v1.json": "d91bcb86668741bf6c6e635783665eada20f117dfbdd6688a5cdaf71b778bd57",
+    "src/modeling/generate_conditional_diffusion_predictions.py": "5a0ff7c1355152964ffcc5ddb4892fca081e6a2b1c42fe75fd6d0ed4e1d9d1fe",
+    "src/modeling/train_conditional_diffusion_screen.py": "91b753b07a32028727bd102302c8eedc67235f289c92ca273771beca71dc9319",
+    "src/modeling/multistation_conditional_diffusion.py": "bd92efd0c8fa944664336f4c2a4908e6ae3d04ec3095f6affb875e68de556962",
+    "src/modeling/multistation_control_tcn.py": "5bd5b0a6fc1061aaa3f9ad495f6b3428402e23542cc3e58b8ca8ae5c959d9288",
+    "src/modeling/multistation_torch_data.py": "d6e04d2bfa08150a8f92f1ffb9c939a9b5f69e42a9ce1cc6aafa2114853686e0",
+    "src/modeling/multistation_scaling.py": "9ed0e1fe74a36a543e44f1752f845a8cddd07106b07f875a3f6ce74458c78ea9",
+    "src/modeling/multistation_dataset.py": "228aa511f9193a17a2bb91cefd2b4b81b6be953eb5281592d19e78f121343a8f",
+    "data/processed/multistation_v1/train/USGS-01632900.csv": "ed67fcb0b9429956aa2a7aa2dcec262a9ba552e85ac724f1de3acac5d410835a",
+    "data/processed/masks_multistation_v1/train/USGS-01632900.jsonl": "7dc9134ad332ece229a23256eaf5454c1455329e6f17fd1a3d46eadbbf091712",
+    "data/processed/multistation_v1/train/USGS-02035000.csv": "fcd7513f12bae70e871d5162a1b578e7f3d9e392b787856894fa27235b2de98e",
+    "data/processed/masks_multistation_v1/train/USGS-02035000.jsonl": "c9a3e940c9329cf9989051798e1dc23ef030d50dc6cb7643533bf85d6a85f249",
+    "data/processed/multistation_v1/train/USGS-02054750.csv": "7e9fdac0f6a15f8321147a1ee1af08b5ba8543d1f809471f0a2177c6caa5b3fa",
+    "data/processed/masks_multistation_v1/train/USGS-02054750.jsonl": "23fd6a832819bf1e78db6eb1239f1d2d28536daa98b162273b7591bd156de718",
+    "data/processed/multistation_v1/train/USGS-05543010.csv": "ae27742fd69be7263e59d3cede34c25988115240091bf074a6e9834ef3052e89",
+    "data/processed/masks_multistation_v1/train/USGS-05543010.jsonl": "15aa67cf75213f5b4c29b0f4df88131f93df4b5ba17e292efcb5b327b61c229e",
+    "data/processed/multistation_v1/train/USGS-04027000.csv": "b4b33596ecd829719f365a3df01a2200dc2581ee8620aa9270856c70f8f8e7a7",
+    "data/processed/masks_multistation_v1/train/USGS-04027000.jsonl": "6949c926a68f0d92fe6ff83961e7493043092a267405786f28dc260f67bbe09b"
+  },
+  "payload_dependency_sha256": {
+    "configs/modeling/hybrid_station_disjoint_development_plan_v1.json": "2112b5ecb5f8144fcc32c9641996cde3bd5f0dcbe2eed5c0f0efa1f35e814579",
+    "configs/modeling/interpolation_anchor_pilot_protocol_v1.json": "37a9596fea6726eff402273c6904d276c6dec568408e1a2f7103d092ba04dbc9",
+    "configs/modeling/residual_anchor_train_diagnostic_selection_v2.json": "852c50da13e1981878277dc34ea21d726834df17fbcae7fae50dd8675842cd6c",
+    "data/interim/modeling/reports/residual_anchor_train_diagnostic_v1/archive_validation.json": "1dcdc7da49a830134ee346fce114804701f788b76d7bc540d3e3c330fa65b5ef",
+    "data/interim/modeling/reports/residual_anchor_train_diagnostic_v1/report.json": "da0b629aaf2058c8474f36c225dfb19515a578517a2ec00e1dd21ef40a5e65f9",
+    "data/interim/modeling/reports/residual_anchor_train_diagnostic_v1/summary.json": "27cfb4382f3904d8e667093539c5c99fbd04c4dda0dc6aba3af63bbe986d06ab",
+    "data/interim/modeling/station_holdout_pilot_v1/holdout_USGS-01632900/evaluation_selection.json": "5504fabea59024070f186435692537a8c5e9344160cf0efd5ecc6ddceaf0d5a0",
+    "data/interim/modeling/station_holdout_pilot_v1/holdout_USGS-02035000/evaluation_selection.json": "a48022d70635dd691868edbb27458bd9ef42453d7c79042b4acff12e72079d77",
+    "data/interim/modeling/station_holdout_pilot_v1/holdout_USGS-02054750/evaluation_selection.json": "7af8af1a115db35fd55813698612a7781cbdcd689ccf5669775cd9534107e121",
+    "data/interim/modeling/station_holdout_pilot_v1/holdout_USGS-04027000/evaluation_selection.json": "6ea46e53702ccda73f17ce6be38071060fdc13dfac936be56b7a4a8d0c4f67e6",
+    "data/interim/modeling/station_holdout_pilot_v1/holdout_USGS-05543010/evaluation_selection.json": "bb240e0dd0fc5f641e4fcacf38a623cd297c5f520ebff19ab5f7318522a58f47",
+    "src/modeling/build_hybrid_nested_preparation_bundle_v1.py": "6e31561158fbc8b5840c8cd8363908251a83b3ffbedbd61145336ea51b92d248",
+    "src/modeling/fit_train_scaler_candidates.py": "b9c93d7c0e01a4171234a2598279e506e4f565babc2582cc15ea7db7d5a87154",
+    "src/modeling/hybrid_nested_data_v1.py": "9d81de4a59f7bbd824177f22c5ccc62d02e7599fbd0e60e5dab30c6895dc50a4",
+    "src/modeling/prepare_hybrid_nested_development_v1.py": "7506d89fa7e1c85c6a70b0b2255a2fd31035cf5d75da19a448502e7a0c3ded03",
+    "src/modeling/station_holdout_development_v1.py": "f2fd081b5c83201b1d82d2be3ea62786c5ea5cebcd9bafc551d10b854875d516",
+    "src/modeling/station_holdout_pilot_contract_v1.py": "2554703515ed143e0486e3cce17b9255e93d84102d14cad6772cda325755f066",
+    "src/modeling/validate_python_global_names_v1.py": "7878d159cc86af7d6ffddd8f61784c84818ba3f4fcbdbea15de014ec7678c155"
+  },
+  "diagnostic_report_sha256": "da0b629aaf2058c8474f36c225dfb19515a578517a2ec00e1dd21ef40a5e65f9",
+  "expected_pool_ids": [
+    "fit3_3680e1a68f21676d",
+    "fit3_39050c3678583ce1",
+    "fit3_5b34c9d119988f4a",
+    "fit3_7f2b1c3be9f6f2aa",
+    "fit3_a1f0aaeb83e17f1f",
+    "fit3_ac61c09ef2cfd71c",
+    "fit3_b551623731beb88d",
+    "fit3_bfe9e12ea62043f8",
+    "fit3_dfb2168223295cce",
+    "fit3_ecd7853a70b485fd"
+  ],
+  "nested_assignments": [
+    {
+      "outer_id": "holdout_USGS-01632900",
+      "inner_id": "holdout_USGS-01632900__inner_USGS-02035000",
+      "pool_id": "fit3_dfb2168223295cce",
+      "fit_station_ids": [
+        "USGS-02054750",
+        "USGS-04027000",
+        "USGS-05543010"
+      ],
+      "inner_heldout_station_id": "USGS-02035000",
+      "outer_heldout_station_id": "USGS-01632900"
+    },
+    {
+      "outer_id": "holdout_USGS-01632900",
+      "inner_id": "holdout_USGS-01632900__inner_USGS-02054750",
+      "pool_id": "fit3_7f2b1c3be9f6f2aa",
+      "fit_station_ids": [
+        "USGS-02035000",
+        "USGS-04027000",
+        "USGS-05543010"
+      ],
+      "inner_heldout_station_id": "USGS-02054750",
+      "outer_heldout_station_id": "USGS-01632900"
+    },
+    {
+      "outer_id": "holdout_USGS-01632900",
+      "inner_id": "holdout_USGS-01632900__inner_USGS-04027000",
+      "pool_id": "fit3_39050c3678583ce1",
+      "fit_station_ids": [
+        "USGS-02035000",
+        "USGS-02054750",
+        "USGS-05543010"
+      ],
+      "inner_heldout_station_id": "USGS-04027000",
+      "outer_heldout_station_id": "USGS-01632900"
+    },
+    {
+      "outer_id": "holdout_USGS-01632900",
+      "inner_id": "holdout_USGS-01632900__inner_USGS-05543010",
+      "pool_id": "fit3_3680e1a68f21676d",
+      "fit_station_ids": [
+        "USGS-02035000",
+        "USGS-02054750",
+        "USGS-04027000"
+      ],
+      "inner_heldout_station_id": "USGS-05543010",
+      "outer_heldout_station_id": "USGS-01632900"
+    },
+    {
+      "outer_id": "holdout_USGS-02035000",
+      "inner_id": "holdout_USGS-02035000__inner_USGS-01632900",
+      "pool_id": "fit3_dfb2168223295cce",
+      "fit_station_ids": [
+        "USGS-02054750",
+        "USGS-04027000",
+        "USGS-05543010"
+      ],
+      "inner_heldout_station_id": "USGS-01632900",
+      "outer_heldout_station_id": "USGS-02035000"
+    },
+    {
+      "outer_id": "holdout_USGS-02035000",
+      "inner_id": "holdout_USGS-02035000__inner_USGS-02054750",
+      "pool_id": "fit3_b551623731beb88d",
+      "fit_station_ids": [
+        "USGS-01632900",
+        "USGS-04027000",
+        "USGS-05543010"
+      ],
+      "inner_heldout_station_id": "USGS-02054750",
+      "outer_heldout_station_id": "USGS-02035000"
+    },
+    {
+      "outer_id": "holdout_USGS-02035000",
+      "inner_id": "holdout_USGS-02035000__inner_USGS-04027000",
+      "pool_id": "fit3_ac61c09ef2cfd71c",
+      "fit_station_ids": [
+        "USGS-01632900",
+        "USGS-02054750",
+        "USGS-05543010"
+      ],
+      "inner_heldout_station_id": "USGS-04027000",
+      "outer_heldout_station_id": "USGS-02035000"
+    },
+    {
+      "outer_id": "holdout_USGS-02035000",
+      "inner_id": "holdout_USGS-02035000__inner_USGS-05543010",
+      "pool_id": "fit3_bfe9e12ea62043f8",
+      "fit_station_ids": [
+        "USGS-01632900",
+        "USGS-02054750",
+        "USGS-04027000"
+      ],
+      "inner_heldout_station_id": "USGS-05543010",
+      "outer_heldout_station_id": "USGS-02035000"
+    },
+    {
+      "outer_id": "holdout_USGS-02054750",
+      "inner_id": "holdout_USGS-02054750__inner_USGS-01632900",
+      "pool_id": "fit3_7f2b1c3be9f6f2aa",
+      "fit_station_ids": [
+        "USGS-02035000",
+        "USGS-04027000",
+        "USGS-05543010"
+      ],
+      "inner_heldout_station_id": "USGS-01632900",
+      "outer_heldout_station_id": "USGS-02054750"
+    },
+    {
+      "outer_id": "holdout_USGS-02054750",
+      "inner_id": "holdout_USGS-02054750__inner_USGS-02035000",
+      "pool_id": "fit3_b551623731beb88d",
+      "fit_station_ids": [
+        "USGS-01632900",
+        "USGS-04027000",
+        "USGS-05543010"
+      ],
+      "inner_heldout_station_id": "USGS-02035000",
+      "outer_heldout_station_id": "USGS-02054750"
+    },
+    {
+      "outer_id": "holdout_USGS-02054750",
+      "inner_id": "holdout_USGS-02054750__inner_USGS-04027000",
+      "pool_id": "fit3_ecd7853a70b485fd",
+      "fit_station_ids": [
+        "USGS-01632900",
+        "USGS-02035000",
+        "USGS-05543010"
+      ],
+      "inner_heldout_station_id": "USGS-04027000",
+      "outer_heldout_station_id": "USGS-02054750"
+    },
+    {
+      "outer_id": "holdout_USGS-02054750",
+      "inner_id": "holdout_USGS-02054750__inner_USGS-05543010",
+      "pool_id": "fit3_a1f0aaeb83e17f1f",
+      "fit_station_ids": [
+        "USGS-01632900",
+        "USGS-02035000",
+        "USGS-04027000"
+      ],
+      "inner_heldout_station_id": "USGS-05543010",
+      "outer_heldout_station_id": "USGS-02054750"
+    },
+    {
+      "outer_id": "holdout_USGS-04027000",
+      "inner_id": "holdout_USGS-04027000__inner_USGS-01632900",
+      "pool_id": "fit3_39050c3678583ce1",
+      "fit_station_ids": [
+        "USGS-02035000",
+        "USGS-02054750",
+        "USGS-05543010"
+      ],
+      "inner_heldout_station_id": "USGS-01632900",
+      "outer_heldout_station_id": "USGS-04027000"
+    },
+    {
+      "outer_id": "holdout_USGS-04027000",
+      "inner_id": "holdout_USGS-04027000__inner_USGS-02035000",
+      "pool_id": "fit3_ac61c09ef2cfd71c",
+      "fit_station_ids": [
+        "USGS-01632900",
+        "USGS-02054750",
+        "USGS-05543010"
+      ],
+      "inner_heldout_station_id": "USGS-02035000",
+      "outer_heldout_station_id": "USGS-04027000"
+    },
+    {
+      "outer_id": "holdout_USGS-04027000",
+      "inner_id": "holdout_USGS-04027000__inner_USGS-02054750",
+      "pool_id": "fit3_ecd7853a70b485fd",
+      "fit_station_ids": [
+        "USGS-01632900",
+        "USGS-02035000",
+        "USGS-05543010"
+      ],
+      "inner_heldout_station_id": "USGS-02054750",
+      "outer_heldout_station_id": "USGS-04027000"
+    },
+    {
+      "outer_id": "holdout_USGS-04027000",
+      "inner_id": "holdout_USGS-04027000__inner_USGS-05543010",
+      "pool_id": "fit3_5b34c9d119988f4a",
+      "fit_station_ids": [
+        "USGS-01632900",
+        "USGS-02035000",
+        "USGS-02054750"
+      ],
+      "inner_heldout_station_id": "USGS-05543010",
+      "outer_heldout_station_id": "USGS-04027000"
+    },
+    {
+      "outer_id": "holdout_USGS-05543010",
+      "inner_id": "holdout_USGS-05543010__inner_USGS-01632900",
+      "pool_id": "fit3_3680e1a68f21676d",
+      "fit_station_ids": [
+        "USGS-02035000",
+        "USGS-02054750",
+        "USGS-04027000"
+      ],
+      "inner_heldout_station_id": "USGS-01632900",
+      "outer_heldout_station_id": "USGS-05543010"
+    },
+    {
+      "outer_id": "holdout_USGS-05543010",
+      "inner_id": "holdout_USGS-05543010__inner_USGS-02035000",
+      "pool_id": "fit3_bfe9e12ea62043f8",
+      "fit_station_ids": [
+        "USGS-01632900",
+        "USGS-02054750",
+        "USGS-04027000"
+      ],
+      "inner_heldout_station_id": "USGS-02035000",
+      "outer_heldout_station_id": "USGS-05543010"
+    },
+    {
+      "outer_id": "holdout_USGS-05543010",
+      "inner_id": "holdout_USGS-05543010__inner_USGS-02054750",
+      "pool_id": "fit3_a1f0aaeb83e17f1f",
+      "fit_station_ids": [
+        "USGS-01632900",
+        "USGS-02035000",
+        "USGS-04027000"
+      ],
+      "inner_heldout_station_id": "USGS-02054750",
+      "outer_heldout_station_id": "USGS-05543010"
+    },
+    {
+      "outer_id": "holdout_USGS-05543010",
+      "inner_id": "holdout_USGS-05543010__inner_USGS-04027000",
+      "pool_id": "fit3_5b34c9d119988f4a",
+      "fit_station_ids": [
+        "USGS-01632900",
+        "USGS-02035000",
+        "USGS-02054750"
+      ],
+      "inner_heldout_station_id": "USGS-04027000",
+      "outer_heldout_station_id": "USGS-05543010"
+    }
+  ],
+  "unique_fit3_pool_count": 10,
+  "nested_assignment_count": 20,
+  "station_selection_content_sha256": {
+    "USGS-01632900": "efd73133205f27fa767358514dc5de05ad6c895bba4b8cab5fe220f5b7d45dd2",
+    "USGS-02035000": "4595df8fa63ac6a24e8a2e44604fc751aac20c6403f3704f2668007d11b2c7ae",
+    "USGS-02054750": "e4343a8c2ddc2141faf7d8f188983034c3a5925c92a0d729c2a428e02b608f21",
+    "USGS-04027000": "2536b040c1748c9c4ca12750ed608eb0548909e9d7ca6337894e241f6491969b",
+    "USGS-05543010": "1c58d2b277aca5e9f50d78011907bf8908448032af34f4f6a280dd8e31f7ca40"
+  },
+  "new_selection_mask_count": 628,
+  "selection_uses_numeric_targets": false,
+  "selection_role": "inner_oof_development_only",
+  "original_outer_evaluation_mask_count": 630,
+  "outer_evaluation_references": [
+    {
+      "fold_id": "holdout_USGS-01632900",
+      "path": "data/interim/modeling/station_holdout_pilot_v1/holdout_USGS-01632900/evaluation_selection.json",
+      "sha256": "5504fabea59024070f186435692537a8c5e9344160cf0efd5ecc6ddceaf0d5a0"
+    },
+    {
+      "fold_id": "holdout_USGS-02035000",
+      "path": "data/interim/modeling/station_holdout_pilot_v1/holdout_USGS-02035000/evaluation_selection.json",
+      "sha256": "a48022d70635dd691868edbb27458bd9ef42453d7c79042b4acff12e72079d77"
+    },
+    {
+      "fold_id": "holdout_USGS-02054750",
+      "path": "data/interim/modeling/station_holdout_pilot_v1/holdout_USGS-02054750/evaluation_selection.json",
+      "sha256": "7af8af1a115db35fd55813698612a7781cbdcd689ccf5669775cd9534107e121"
+    },
+    {
+      "fold_id": "holdout_USGS-04027000",
+      "path": "data/interim/modeling/station_holdout_pilot_v1/holdout_USGS-04027000/evaluation_selection.json",
+      "sha256": "6ea46e53702ccda73f17ce6be38071060fdc13dfac936be56b7a4a8d0c4f67e6"
+    },
+    {
+      "fold_id": "holdout_USGS-05543010",
+      "path": "data/interim/modeling/station_holdout_pilot_v1/holdout_USGS-05543010/evaluation_selection.json",
+      "sha256": "bb240e0dd0fc5f641e4fcacf38a623cd297c5f520ebff19ab5f7318522a58f47"
+    }
+  ],
+  "support_exception": "Roanoke long full-five-channel 17-day stratum has only 2 original masks, both previously scored, so inner selection has 0 here; 62 supported strata/124 masks there, 63/126 elsewhere. No old-ID reuse, task fabrication or change to original outer V1 frame.",
+  "selection_exclusions": "Original 630 scored masks plus latest FIT diagnostic V2 unique masks; ID-disjoint does not imply independent new test stations.",
+  "scaler_candidate": "robust_iqr_global_pooled",
+  "scaler_scope": "Unique numeric eligible cells of exactly each three-station FIT set; both excluded stations absent from fitting.",
+  "shared_pool_rule": "A model/scaler trained on the same exact three stations can serve two nested assignments that swap the two excluded stations, only with identical source/scaler/schedule/model/seed contracts. No outer-heldout station enters fitting.",
+  "candidate_schedule": "2000 proposed balanced batches x2 per pool, metadata-only; a later separate model training protocol must freeze actual component list and execution budget.",
+  "existing_four_station_checkpoints_allowed_for_inner_oof": false,
+  "fit3_scaler_final_for_project": false,
+  "clipping": false,
+  "data_or_mask_modification_permitted": false,
+  "optimizer_steps": 0,
+  "synthetic_target_views_permitted": false,
+  "new_component_training_started": false,
+  "hybrid_weights_fitted": false,
+  "validation_used": false,
+  "final_test_access_permitted": false,
+  "technical_stop": "Hash/provenance/support/nonfinite/nonpositive-IQR error: stop; do not change transformations or tasks automatically.",
+  "next_step": "Validate complete preparation archive; then version a fresh three-station component training protocol. Selection/gates/calibration use only inner out-of-station development outputs."
+}

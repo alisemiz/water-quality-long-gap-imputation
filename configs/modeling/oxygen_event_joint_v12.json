@@ -1,0 +1,28 @@
+{
+  "version": "oxygen_event_joint_v12",
+  "seed": 20261231,
+  "target_channel": 2,
+  "fractions": [0.4, 0.5, 0.6],
+  "patterns": ["target_only", "paired", "all_hidden"],
+  "minimum_expert_weight": 0.05,
+  "initial_alpha": 0.25,
+  "steps": 250,
+  "learning_rate": 0.03,
+  "soft_time_temperature": 0.15,
+  "soft_duration_temperature": 0.1,
+  "regularization": 0.005,
+  "loss_weights": {
+    "nmae": 1.0,
+    "peak_error": 0.15,
+    "dip_error": 0.15,
+    "std_error": 0.1,
+    "peak_time_fraction": 0.05,
+    "dip_time_fraction": 0.05,
+    "high_duration_fraction": 0.05,
+    "low_duration_fraction": 0.05
+  },
+  "minimum_relative_nmae_gain": 0.02,
+  "minimum_station_win_fraction": 0.7,
+  "duration_tolerance_fraction": 0.02,
+  "scope": "V7/V8 development only. Fit global positive four-expert weights and interpolation shrinkage on target-only oxygen gaps. Compare joint loss and point-only loss using leave-one-station-out. V10d is excluded."
+}

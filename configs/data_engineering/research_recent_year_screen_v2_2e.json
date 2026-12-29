@@ -1,0 +1,254 @@
+{
+  "version": "V2.2e",
+  "status": "frozen_before_2025_observation_fetch",
+  "rule": "all V2.2 round candidates with source15 all5 in2022-24, 11..19 full5_18d packed, complete2025 metadata; exclude already extended 381142122015801/09070500/11510700",
+  "selected": [
+    {
+      "station": {
+        "station_id": "USGS-09095500",
+        "status": "metadata_five_series",
+        "sublocation": "MAIN",
+        "years": [
+          2022,
+          2023,
+          2024
+        ],
+        "common_start": "2020-08-27T19:30:00+00:00",
+        "common_end": "2026-12-20T18:30:00+00:00",
+        "series": {
+          "00010": {
+            "id": "ad343296d3064d3ba376deaeed2a6fb7",
+            "unit_of_measure": "degC",
+            "parameter_code": "00010",
+            "begin_utc": "2007-10-01T07:00:00+00:00",
+            "end_utc": "2026-12-21T17:15:00+00:00",
+            "sublocation_identifier": null
+          },
+          "00095": {
+            "id": "b48dab121ab94aa4b771aefbfe9e7275",
+            "unit_of_measure": "uS/cm",
+            "parameter_code": "00095",
+            "begin_utc": "2007-10-01T07:00:00+00:00",
+            "end_utc": "2026-12-21T17:15:00+00:00",
+            "sublocation_identifier": null
+          },
+          "00300": {
+            "id": "b3289803e4be4699b3eed2bd3722084d",
+            "unit_of_measure": "mg/l",
+            "parameter_code": "00300",
+            "begin_utc": "2020-08-27T18:15:00+00:00",
+            "end_utc": "2026-12-20T19:45:00+00:00",
+            "sublocation_identifier": null
+          },
+          "00400": {
+            "id": "df320431be054e769f106ee981ce3aed",
+            "unit_of_measure": "pH Units",
+            "parameter_code": "00400",
+            "begin_utc": "2020-08-27T19:30:00+00:00",
+            "end_utc": "2026-12-20T19:45:00+00:00",
+            "sublocation_identifier": null
+          },
+          "63680": {
+            "id": "fbf4c20a845040d7bea490fb6cfbac97",
+            "unit_of_measure": "_FNU",
+            "parameter_code": "63680",
+            "begin_utc": "2020-08-27T18:15:00+00:00",
+            "end_utc": "2026-12-20T18:30:00+00:00",
+            "sublocation_identifier": null
+          }
+        },
+        "metadata_path": "data/raw/research_v2_2/metadata/USGS-09095500.json",
+        "metadata_sha256": "2b66b92c49da828ebe30a79ee457d4109961346c368d92f1da28bbdc8d60b9dc"
+      },
+      "source_raw": "research_v2_2",
+      "base_18d": 12,
+      "base_gate_sha256": "46acdde571502a9aa1c30ac9a9d16c1a37406210b099ecabc103d5df47af7159"
+    },
+    {
+      "station": {
+        "station_id": "USGS-09071750",
+        "status": "metadata_five_series",
+        "sublocation": "MAIN",
+        "years": [
+          2022,
+          2023,
+          2024
+        ],
+        "common_start": "2020-10-29T19:30:00+00:00",
+        "common_end": "2026-12-21T04:45:00+00:00",
+        "series": {
+          "00010": {
+            "id": "81ef70fecba04523b54c76f5246c572d",
+            "unit_of_measure": "degC",
+            "parameter_code": "00010",
+            "begin_utc": "2007-10-01T07:00:00+00:00",
+            "end_utc": "2026-12-21T16:45:00+00:00",
+            "sublocation_identifier": null
+          },
+          "00095": {
+            "id": "fb25e5a55d8c4a3180ef6eb4a0a590b5",
+            "unit_of_measure": "uS/cm",
+            "parameter_code": "00095",
+            "begin_utc": "1995-10-01T07:00:00+00:00",
+            "end_utc": "2026-12-21T16:45:00+00:00",
+            "sublocation_identifier": null
+          },
+          "00300": {
+            "id": "5e664de72f1a4583ae71ca16ed787a3a",
+            "unit_of_measure": "mg/l",
+            "parameter_code": "00300",
+            "begin_utc": "2020-10-29T19:30:00+00:00",
+            "end_utc": "2026-12-21T05:45:00+00:00",
+            "sublocation_identifier": null
+          },
+          "00400": {
+            "id": "d14f19c1d6e946b78485f6ad619b2da9",
+            "unit_of_measure": "pH Units",
+            "parameter_code": "00400",
+            "begin_utc": "2020-10-29T19:30:00+00:00",
+            "end_utc": "2026-12-21T04:45:00+00:00",
+            "sublocation_identifier": null
+          },
+          "63680": {
+            "id": "737c3552a3f5458b9f2302d0e2e2fd44",
+            "unit_of_measure": "_FNU",
+            "parameter_code": "63680",
+            "begin_utc": "2020-10-29T19:30:00+00:00",
+            "end_utc": "2026-12-21T04:45:00+00:00",
+            "sublocation_identifier": null
+          }
+        },
+        "metadata_path": "data/raw/research_v2_2b/metadata/USGS-09071750.json",
+        "metadata_sha256": "4fda4822021d3b467b5f2ca28fbd67ad55fe70f94665161eb1b46d33a3dcd927"
+      },
+      "source_raw": "research_v2_2b",
+      "base_18d": 12,
+      "base_gate_sha256": "ccd4592bf25759b2e9afe6e307e95238ad704ce9934c9b07ce82aa962fd7058c"
+    },
+    {
+      "station": {
+        "station_id": "USGS-05553700",
+        "status": "metadata_five_series",
+        "sublocation": "BN",
+        "years": [
+          2022,
+          2023,
+          2024
+        ],
+        "common_start": "2021-09-23T20:15:00+00:00",
+        "common_end": "2026-12-20T19:00:00+00:00",
+        "series": {
+          "00010": {
+            "id": "f0dc275e8dee41f28a02a8393df26c40",
+            "unit_of_measure": "degC",
+            "parameter_code": "00010",
+            "begin_utc": "2021-09-23T20:15:00+00:00",
+            "end_utc": "2026-12-20T20:00:00+00:00",
+            "sublocation_identifier": "BN"
+          },
+          "00095": {
+            "id": "2ec3bf86e1f1468a9a23174dd390334c",
+            "unit_of_measure": "uS/cm",
+            "parameter_code": "00095",
+            "begin_utc": "2021-09-23T20:15:00+00:00",
+            "end_utc": "2026-12-20T19:00:00+00:00",
+            "sublocation_identifier": "BN"
+          },
+          "00300": {
+            "id": "fd8bcb6a5ff34662aec2c07c4829bbfc",
+            "unit_of_measure": "mg/l",
+            "parameter_code": "00300",
+            "begin_utc": "2021-09-23T20:15:00+00:00",
+            "end_utc": "2026-12-20T19:00:00+00:00",
+            "sublocation_identifier": "BN"
+          },
+          "00400": {
+            "id": "84d03f1c4ed24301887669090699f102",
+            "unit_of_measure": "pH Units",
+            "parameter_code": "00400",
+            "begin_utc": "2021-09-23T20:15:00+00:00",
+            "end_utc": "2026-12-20T20:00:00+00:00",
+            "sublocation_identifier": "BN"
+          },
+          "63680": {
+            "id": "b880790c06a74c33839ff7360cefcdc9",
+            "unit_of_measure": "_FNU",
+            "parameter_code": "63680",
+            "begin_utc": "2021-09-23T20:15:00+00:00",
+            "end_utc": "2026-12-20T20:00:00+00:00",
+            "sublocation_identifier": "BN"
+          }
+        },
+        "metadata_path": "data/raw/research_v2_2c/metadata/USGS-05553700.json",
+        "metadata_sha256": "634546510b0f71b35545b5ca728fcc6d8759e03171a7ba12e4afd05ce0c0a509"
+      },
+      "source_raw": "research_v2_2c",
+      "base_18d": 14,
+      "base_gate_sha256": "696750a48bd7e04865255206f5f2967f59f4aa9ff5dba75b919a5fe24192eee7"
+    },
+    {
+      "station": {
+        "station_id": "USGS-09085000",
+        "status": "metadata_five_series",
+        "sublocation": "MAIN",
+        "years": [
+          2022,
+          2023,
+          2024
+        ],
+        "common_start": "2021-04-24T02:45:00+00:00",
+        "common_end": "2026-12-21T04:45:00+00:00",
+        "series": {
+          "00010": {
+            "id": "32630205771848a98b6856c1dc5b526c",
+            "unit_of_measure": "degC",
+            "parameter_code": "00010",
+            "begin_utc": "2007-10-01T07:00:00+00:00",
+            "end_utc": "2026-12-21T08:45:00+00:00",
+            "sublocation_identifier": null
+          },
+          "00095": {
+            "id": "af75996d7c7f4121acc12821fd59d903",
+            "unit_of_measure": "uS/cm",
+            "parameter_code": "00095",
+            "begin_utc": "2021-04-24T02:45:00+00:00",
+            "end_utc": "2026-12-21T04:45:00+00:00",
+            "sublocation_identifier": null
+          },
+          "00300": {
+            "id": "27e2f117ef184010b31c1b863220685a",
+            "unit_of_measure": "mg/l",
+            "parameter_code": "00300",
+            "begin_utc": "2021-04-24T02:45:00+00:00",
+            "end_utc": "2026-12-21T04:45:00+00:00",
+            "sublocation_identifier": null
+          },
+          "00400": {
+            "id": "237ee41e35ba4ad78b3672fde8a13bea",
+            "unit_of_measure": "pH Units",
+            "parameter_code": "00400",
+            "begin_utc": "2021-04-24T02:45:00+00:00",
+            "end_utc": "2026-12-21T04:45:00+00:00",
+            "sublocation_identifier": null
+          },
+          "63680": {
+            "id": "aa3158ef7beb4451886342177c60108a",
+            "unit_of_measure": "_FNU",
+            "parameter_code": "63680",
+            "begin_utc": "2021-04-24T02:45:00+00:00",
+            "end_utc": "2026-12-21T04:45:00+00:00",
+            "sublocation_identifier": null
+          }
+        },
+        "metadata_path": "data/raw/research_v2_2c/metadata/USGS-09085000.json",
+        "metadata_sha256": "50e9066972432d5a20293c0667860455ed649b096a9ea9e0da994df26ab07187"
+      },
+      "source_raw": "research_v2_2c",
+      "base_18d": 11,
+      "base_gate_sha256": "696750a48bd7e04865255206f5f2967f59f4aa9ff5dba75b919a5fe24192eee7"
+    }
+  ],
+  "quality": "finite Approved unqualified correct units, no duplicate/no resampling",
+  "candidate_values_policy": "sealed raw numerical observations, public time/quality/support only, no scores",
+  "new_final_roles_assigned": false
+}

@@ -1,0 +1,17 @@
+{
+  "version": "four_goal_discovery_v20",
+  "seed": 20270120,
+  "minimum_metadata_days": 90,
+  "minimum_stations_goal": 12,
+  "preferred_stations_goal": 16,
+  "minimum_huc2_goal": 3,
+  "window_days": 30,
+  "embargo_days": 7,
+  "minimum_channel_coverage": 0.9,
+  "maximum_periods_per_station": 12,
+  "preferred_stations": 16,
+  "network_distance_km": 2000,
+  "maximum_candidates": 35,
+  "maximum_pages_per_parameter": 100,
+  "scope": "Fresh validation candidates selected by metadata, network screening and availability only."
+}

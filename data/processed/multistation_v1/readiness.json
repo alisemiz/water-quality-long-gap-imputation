@@ -1,0 +1,139 @@
+{
+  "readiness_id": "multistation_data_engineering_readiness_v1",
+  "status": "passed_for_model_development",
+  "created_at_utc": "2026-11-10T15:13:35+00:00",
+  "project_objective": "Train a generative model to fill short and long gaps in multivariate water-quality sensor series and evaluate it on stations never used for fitting or model selection.",
+  "archive_station_count": 8,
+  "archive_record_count": 20159001,
+  "archive_audits": [
+    {
+      "station_id": "USGS-02035000",
+      "audit": "data/interim/stations/USGS-02035000/analysis/archive_boundary_audit.json",
+      "status": "passed"
+    },
+    {
+      "station_id": "USGS-02054750",
+      "audit": "data/interim/stations/USGS-02054750/analysis/archive_boundary_audit.json",
+      "status": "passed"
+    },
+    {
+      "station_id": "USGS-02292900",
+      "audit": "data/interim/stations/USGS-02292900/analysis/archive_boundary_audit.json",
+      "status": "passed"
+    },
+    {
+      "station_id": "USGS-04027000",
+      "audit": "data/interim/stations/USGS-04027000/analysis/archive_boundary_audit.json",
+      "status": "passed"
+    },
+    {
+      "station_id": "USGS-04067500",
+      "audit": "data/interim/stations/USGS-04067500/analysis/archive_boundary_audit.json",
+      "status": "passed"
+    },
+    {
+      "station_id": "USGS-05543010",
+      "audit": "data/interim/stations/USGS-05543010/analysis/archive_boundary_audit.json",
+      "status": "passed"
+    },
+    {
+      "station_id": "USGS-09380000",
+      "audit": "data/interim/stations/USGS-09380000/analysis/archive_boundary_audit.json",
+      "status": "passed"
+    },
+    {
+      "station_id": "USGS-11447650",
+      "audit": "data/interim/stations/USGS-11447650/analysis/archive_boundary_audit.json",
+      "status": "passed"
+    }
+  ],
+  "processed_candidate_validation_count": 7,
+  "processed_candidate_validations": [
+    {
+      "station_id": "USGS-02035000",
+      "csv": "data\\processed\\stations\\USGS-02035000\\james_river_15min_candidate_v1.csv",
+      "manifest": "data\\processed\\stations\\USGS-02035000\\james_river_15min_candidate_v1.manifest.json",
+      "validation": "data\\processed\\stations\\USGS-02035000\\james_river_15min_candidate_v1_validation.json",
+      "validation_status": "passed"
+    },
+    {
+      "station_id": "USGS-02054750",
+      "csv": "data\\processed\\stations\\USGS-02054750\\roanoke_15min_candidate_v1.csv",
+      "manifest": "data\\processed\\stations\\USGS-02054750\\roanoke_15min_candidate_v1.manifest.json",
+      "validation": "data\\processed\\stations\\USGS-02054750\\roanoke_15min_candidate_v1_validation.json",
+      "validation_status": "passed"
+    },
+    {
+      "station_id": "USGS-02292900",
+      "csv": "data\\processed\\stations\\USGS-02292900\\florida_15min_candidate_v1.csv",
+      "manifest": "data\\processed\\stations\\USGS-02292900\\florida_15min_candidate_v1.manifest.json",
+      "validation": "data\\processed\\stations\\USGS-02292900\\florida_15min_candidate_v1_validation.json",
+      "validation_status": "passed"
+    },
+    {
+      "station_id": "USGS-04027000",
+      "csv": "data\\processed\\stations\\USGS-04027000\\bad_river_15min_candidate_v1.csv",
+      "manifest": "data\\processed\\stations\\USGS-04027000\\bad_river_15min_candidate_v1.manifest.json",
+      "validation": "data\\processed\\stations\\USGS-04027000\\bad_river_15min_candidate_v1_validation.json",
+      "validation_status": "passed"
+    },
+    {
+      "station_id": "USGS-05543010",
+      "csv": "data\\processed\\stations\\USGS-05543010\\illinois_15min_candidate_v1.csv",
+      "manifest": "data\\processed\\stations\\USGS-05543010\\illinois_15min_candidate_v1.manifest.json",
+      "validation": "data\\processed\\stations\\USGS-05543010\\illinois_15min_candidate_v1_validation.json",
+      "validation_status": "passed"
+    },
+    {
+      "station_id": "USGS-09380000",
+      "csv": "data\\processed\\stations\\USGS-09380000\\colorado_15min_challenge_candidate_v1.csv",
+      "manifest": "data\\processed\\stations\\USGS-09380000\\colorado_15min_challenge_candidate_v1.manifest.json",
+      "validation": "data\\processed\\stations\\USGS-09380000\\colorado_15min_challenge_candidate_v1_validation.json",
+      "validation_status": "passed"
+    },
+    {
+      "station_id": "USGS-11447650",
+      "csv": "data\\processed\\stations\\USGS-11447650\\california_15min_candidate_v1.csv",
+      "manifest": "data\\processed\\stations\\USGS-11447650\\california_15min_candidate_v1.manifest.json",
+      "validation": "data\\processed\\stations\\USGS-11447650\\california_15min_candidate_v1_validation.json",
+      "validation_status": "passed"
+    }
+  ],
+  "frozen_split_manifest": "data/processed/multistation_v1/manifest.json",
+  "split_validation": "data/processed/multistation_v1/split_validation.json",
+  "core_station_count": 6,
+  "station_count_by_role": {
+    "train": 5,
+    "validation": 1,
+    "final_test": 1
+  },
+  "train_natural_gap_eda_reports": [
+    "data\\interim\\stations\\USGS-01632900\\analysis\\natural_gap_eda_multistation_train_v1.json",
+    "data\\interim\\stations\\USGS-02035000\\analysis\\natural_gap_eda_multistation_train_v1.json",
+    "data\\interim\\stations\\USGS-02054750\\analysis\\natural_gap_eda_multistation_train_v1.json",
+    "data\\interim\\stations\\USGS-05543010\\analysis\\natural_gap_eda_multistation_train_v1.json",
+    "data\\interim\\stations\\USGS-04027000\\analysis\\natural_gap_eda_multistation_train_v1.json"
+  ],
+  "train_joint_gap_eda_reports": [
+    "data\\interim\\stations\\USGS-01632900\\analysis\\joint_gap_eda_multistation_train_v1.json",
+    "data\\interim\\stations\\USGS-02035000\\analysis\\joint_gap_eda_multistation_train_v1.json",
+    "data\\interim\\stations\\USGS-02054750\\analysis\\joint_gap_eda_multistation_train_v1.json",
+    "data\\interim\\stations\\USGS-05543010\\analysis\\joint_gap_eda_multistation_train_v1.json",
+    "data\\interim\\stations\\USGS-04027000\\analysis\\joint_gap_eda_multistation_train_v1.json"
+  ],
+  "mask_support_report": "data/interim/station_inventory/multistation_mask_support_v1.json",
+  "mask_manifest": "data/processed/masks_multistation_v1/manifest.json",
+  "mask_validation": "data/processed/masks_multistation_v1/validation.json",
+  "mask_examples_by_split": {
+    "train": 49652,
+    "validation": 20268,
+    "test": 46608
+  },
+  "heldout_task_count_below_10_clusters": 0,
+  "model_training_performed": false,
+  "errors": [],
+  "warnings": [
+    "USGS-04067500 (Wisconsin) is excluded from 15-minute v1 because its 5-minute source cadence has no approved aggregation rule; raw data remain archived.",
+    "30-day stress masks are excluded because held-out independent window support is insufficient; the frozen long-gap range is 14–17 days."
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "prediction_contract_id": "multistation_quantile_prediction_v1",
+  "status": "candidate_v1",
+  "role_policy": {
+    "development_role": "validation",
+    "final_test_role": "final_test",
+    "final_test_requires_freeze_manifest": true
+  },
+  "prediction_file": {
+    "format": "csv",
+    "columns": [
+      "station_id",
+      "example_id",
+      "timestamp_utc",
+      "parameter_code",
+      "q05",
+      "q25",
+      "q50",
+      "q75",
+      "q95"
+    ],
+    "one_row_per_loss_mask_cell": true,
+    "sort_key": [
+      "station_id",
+      "example_id",
+      "timestamp_utc",
+      "parameter_code"
+    ],
+    "prediction_units": "original_physical_units_after_inverse_transform",
+    "quantile_levels": [0.05, 0.25, 0.5, 0.75, 0.95],
+    "quantiles_must_be_finite_and_monotone": true
+  },
+  "metrics": {
+    "point_estimate": "q50",
+    "point_metrics": [
+      "mae",
+      "rmse",
+      "mean_error_prediction_minus_target",
+      "median_absolute_error",
+      "p95_absolute_error"
+    ],
+    "probabilistic_metrics": [
+      "weighted_interval_score",
+      "pinball_loss_by_quantile",
+      "coverage_50",
+      "width_50",
+      "coverage_90",
+      "width_90"
+    ],
+    "central_intervals": [
+      {
+        "nominal_coverage": 0.5,
+        "lower_quantile": "q25",
+        "upper_quantile": "q75"
+      },
+      {
+        "nominal_coverage": 0.9,
+        "lower_quantile": "q05",
+        "upper_quantile": "q95"
+      }
+    ],
+    "target_cells": "loss_mask_true_only",
+    "channel_units_are_aggregated": false
+  },
+  "aggregation": {
+    "example_metric_scope": [
+      "example_id",
+      "parameter_code"
+    ],
+    "cluster_field": "overlap_cluster_id",
+    "cluster_summary": "arithmetic_mean_of_example_metrics_within_cluster",
+    "headline_summary": "arithmetic_mean_of_cluster_metrics",
+    "bootstrap": {
+      "method": "overlap_cluster_resampling",
+      "confidence_level": 0.95,
+      "replicates": 2000,
+      "seed": 20261030,
+      "minimum_clusters": 10
+    }
+  },
+  "selection_policy": {
+    "validation_for_selection": true,
+    "final_test_for_selection": false,
+    "freeze_before_final_test": true
+  },
+  "notes": [
+    "This is a candidate evaluation contract; freeze it after validation review and before final-test access.",
+    "Weighted interval score uses the median and the declared 50% and 90% central intervals.",
+    "All groups remain separated by window family, mask pattern, duration and parameter code."
+  ]
+}

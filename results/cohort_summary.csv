@@ -1,0 +1,11 @@
+phase,stations,windows,score_rows,source,role
+V1,7,not comparable,,data/processed/multistation_v1/manifest.json,5 train; 1 validation; 1 final
+V10d,6,12,648.0,data/interim/modeling/reports/independent_oxygen_validation_v10d/scores.json,phase-specific evaluation
+V13e,6,12,1800.0,data/interim/modeling/reports/daily_convergence_v13e/scores.json,exploratory reused development
+V19,20,40,27540.0,data/interim/modeling/reports/four_goal_final_v18/scores.json,phase-specific evaluation
+V20a,14,28,5040.0,data/interim/modeling/reports/reliability_hybrid_v20a/final_scores.json,phase-specific evaluation
+V21,18,36,7128.0,data/interim/modeling/reports/reliability_event_v21/final_scores.json,phase-specific evaluation
+V22,13,26,7020.0,data/interim/modeling/reports/expert_sensor_v22/scores.json,phase-specific evaluation
+V24,13,26,6552.0,data/interim/modeling/reports/context_validation_v24/scores.json,phase-specific evaluation
+V25,7,14,840.0,data/interim/modeling/reports/event_validation_v25/scores.json,phase-specific evaluation
+V23,31,development folds,,data/interim/modeling/reports/context_expert_v23/plan.json,context-gate development on V21/V22

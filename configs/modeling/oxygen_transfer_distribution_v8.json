@@ -1,0 +1,21 @@
+{
+  "version": "oxygen_transfer_distribution_v8",
+  "seed": 20261228,
+  "stations": [
+    {"id": "USGS-0208458893", "sources": {"research_v2_2": [2017, 2018, 2019]}, "network_note": "Archived NLDI routes unavailable; independence unresolved"},
+    {"id": "USGS-09070500", "sources": {"research_v2_2c": [2022, 2023, 2024], "research_v2_2d": [2025]}, "network_note": "Archived routes link 09058000 and Colorado candidates; dependent transfer only"},
+    {"id": "USGS-11510700", "sources": {"research_v2_2c": [2019, 2020, 2021, 2022, 2023, 2024]}, "network_note": "Archived route links availability candidate 11509500; independence unresolved"}
+  ],
+  "preferred_window_days": [30, 25, 20],
+  "windows_per_station": 2,
+  "embargo_days": 7,
+  "fractions": [0.4, 0.5, 0.6],
+  "target_channel": 2,
+  "patterns": {"target_only": [2], "paired": [0, 2], "all_hidden": [0, 1, 2, 3, 4]},
+  "diffusion_draws": 4,
+  "spread_scales": [0.75, 1.0, 1.25, 1.5, 2.0],
+  "calibration_objective": "Leave-one-V7-station-out mean CRPS plus 0.05 peak/dip CRPS and 0.05 longest-duration CRPS divided by gap hours",
+  "primary_hypothesis": "Equal four versus interpolation for oxygen-only masks on newly scored stations",
+  "selection": "Quality-only complete five-channel blocks, prefer 30 then 25 then 20 days, SHA256 rank, seven-day embargo",
+  "scope": "Exploratory transfer; new stations are excluded from calibration and are not certified independent final stations"
+}

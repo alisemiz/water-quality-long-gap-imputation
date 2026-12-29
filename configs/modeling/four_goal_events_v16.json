@@ -1,0 +1,10 @@
+{
+  "version": "four_goal_events_v16",
+  "seed": 20261224,
+  "candidate_count": 192,
+  "expert_floor": 0.01,
+  "weights": {"point": 1.0, "peak": 0.2, "dip": 0.2, "spread": 0.2, "peak_time": 0.1, "dip_time": 0.1, "high_fraction": 0.1, "low_fraction": 0.1},
+  "diffusion_draws": 32,
+  "interval_levels": [0.5, 0.8, 0.95],
+  "scope": "Predefined event-sensitive candidate selection on development stations. Report point and event objectives separately."
+}

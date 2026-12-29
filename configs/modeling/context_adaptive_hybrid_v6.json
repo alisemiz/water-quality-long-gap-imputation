@@ -1,0 +1,23 @@
+{
+  "version": "context_adaptive_hybrid_v6",
+  "seed": 20261226,
+  "source": "physical_event_hybrid_v5",
+  "outer_split": "leave_one_station_out",
+  "inner_split": "leave_one_station_out_within_outer_training_stations",
+  "candidates": [
+    {"name": "static", "adaptive": false, "regularization": 0.03},
+    {"name": "context_low", "adaptive": true, "regularization": 0.03},
+    {"name": "context_high", "adaptive": true, "regularization": 0.3}
+  ],
+  "strengths": [0.0, 0.25, 0.5, 0.75, 1.0],
+  "mask_fractions": [0.4, 0.5, 0.6],
+  "steps": 100,
+  "learning_rate": 0.02,
+  "sample_per_channel_block_mask": 192,
+  "context_steps_each_side": 192,
+  "event_extrema_weight": 0.03,
+  "event_spread_weight": 0.03,
+  "hard_nonnegative_channels": [1, 2, 4],
+  "selection": "Minimum equal-station mean inner validation nMAE after physical projection; ties favor smaller strength then static and stronger regularization",
+  "scope": "Exploratory nested station validation on exposed V5 blocks; all-channel contiguous masks only; no independent final"
+}

@@ -1,0 +1,58 @@
+{
+  "mask_plan_id": "smith_creek_long_gap_masks_v1",
+  "dataset_id": "smith_creek_15min_v1",
+  "status": "frozen_v1",
+  "frozen_at": "2026-10-28",
+  "eligibility": {
+    "target_mask_column": "{parameter_code}_target_mask",
+    "window_requires_all_five_targets": true,
+    "window_must_fit_inside_one_split": true,
+    "natural_missing_values_are_not_targets": true
+  },
+  "split_candidates": {
+    "train": "2017-09-08T00:00:00Z/2023-01-01T00:00:00Z",
+    "validation": "2023-01-01T00:00:00Z/2025-01-01T00:00:00Z",
+    "test": "2025-01-01T00:00:00Z/2026-08-18T17:30:00Z"
+  },
+  "window_families": [
+    {
+      "window_days": 7,
+      "candidate_stride_days": {"train": 1, "validation": 1, "test": 1},
+      "block_days": [3, 4],
+      "mask_patterns": [
+        {"id": "single_00010", "parameter_codes": ["00010"]},
+        {"id": "single_00095", "parameter_codes": ["00095"]},
+        {"id": "single_00300", "parameter_codes": ["00300"]},
+        {"id": "single_00400", "parameter_codes": ["00400"]},
+        {"id": "single_63680", "parameter_codes": ["63680"]},
+        {"id": "paired_conductance_turbidity", "parameter_codes": ["00095", "63680"]},
+        {"id": "full_five_channel_blackout", "parameter_codes": ["00010", "00095", "00300", "00400", "63680"]}
+      ],
+      "position_policy": {"train": "seeded_random_with_at_least_1_day_context_on_each_side", "validation": "centered_fixed", "test": "centered_fixed"},
+      "evaluation_window_selection": "greedy_non_overlapping_scan_at_15min_resolution"
+    },
+    {
+      "window_days": 30,
+      "candidate_stride_days": {"train": 1, "validation": 1, "test": 1},
+      "block_days": [14, 17],
+      "mask_patterns": [
+        {"id": "single_00095", "parameter_codes": ["00095"]},
+        {"id": "single_63680", "parameter_codes": ["63680"]},
+        {"id": "paired_conductance_turbidity", "parameter_codes": ["00095", "63680"]},
+        {"id": "full_five_channel_blackout", "parameter_codes": ["00010", "00095", "00300", "00400", "63680"]}
+      ],
+      "position_policy": {"train": "seeded_random_with_at_least_6_days_context_on_each_side", "validation": "centered_fixed", "test": "centered_fixed"}
+    }
+  ],
+  "seeds": {"train": 20261028, "validation": 20261029, "test": 20261030},
+  "outputs": {
+    "manifest_format": "jsonl",
+    "source_values_are_modified": false,
+    "artificial_mask_is_separate_from_target_mask": true
+  },
+  "notes": [
+    "The v1 plan and generated mask manifests are frozen reproducibility artifacts.",
+    "Validation and test mask positions are fixed for reproducible model comparisons.",
+    "Overlapping windows and repeated masks are correlated; report independent time windows/events separately."
+  ]
+}

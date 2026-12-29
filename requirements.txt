@@ -1,0 +1,3 @@
+# Inference versions checked by src/modeling/impute_window_v1.py
+numpy==2.1.3
+torch==2.11.0

@@ -1,0 +1,11 @@
+{
+  "status": "staged_final_inputs_after_valid_freeze_v1",
+  "freeze_sha256": "9defbcbd25059f773826c3611f700284071ae71e11e41dc68ee71c3e49f8759d",
+  "files": {
+    "data/processed/multistation_v1/final_test/USGS-11447650.csv": "7fb7e47f6486aeb1923ce5cac6b379c367a06bb6f3969b8a6fc7d999d5d55e84",
+    "data/processed/masks_multistation_v1/test/USGS-11447650.jsonl": "4843fa5eee2af6ec7cf5baaaabe7554426070368262ce4b26e5fa5387cb57b31",
+    "data/processed/multistation_v1/final_test/USGS-11447650.manifest.json": "11bff1bef25ea519b53f7478b3fd2794889dc7300309a7ca00dded4a9649019a",
+    "configs/data_engineering/station_split_v1/usgs_11447650_multistation_v1.json": "13a6752207d28964d2fd57978ffd0260f47d4a461d51bd132f703615df6576be"
+  },
+  "final_test_loader_constructed": false
+}

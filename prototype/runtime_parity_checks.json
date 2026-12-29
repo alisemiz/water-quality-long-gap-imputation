@@ -1,0 +1,138 @@
+{
+  "status": "passed_project_delivery_runtime_v1",
+  "environment": {
+    "python": "3.13.16",
+    "numpy": "2.1.3",
+    "torch": "2.11.0+cu130",
+    "cuda": "13.0",
+    "gpu_name": "Tesla T4"
+  },
+  "checks": [
+    {
+      "status": "passed_frozen_application_parity_v1",
+      "binding": {
+        "metadata_sha256": "c0b51974ed14ac6a6db21dc39d3973d9abd29ad1d256bdbf3e0949bde451b7af",
+        "config_sha256": "68355359f9f854fe05bd50f00ef319145471bd398b23705c1581b8f4347f0aaf",
+        "checkpoint_sha256": {
+          "anchor_tcn": "e4bc76d9a1eb57fe60bfe5a838e4b3a3388e296f0bdcfb51a15e7d5ee1619bc3",
+          "anchor_v": "ec72de7c7b46bee42b12e55e3d69106f057e23fdeec0873ec826065aaa30dfeb",
+          "anchor_bigru": "2401bc7bf3c36373fa20106d701a2bc441d0280bb789941885d68bad871ceacf",
+          "anchor_patch_transformer": "91488ac8e94f5c4738640999a77b8c00b377d6ca6eb99eab339ea8ede5f54db5"
+        },
+        "target_views_opened": 0
+      },
+      "example_id": "train_USGS-01632900_short_full_five_channel_blackout_1d_00120",
+      "window_family": "short",
+      "query_cells": 480,
+      "sample_seed": 4274273975414973014,
+      "max_quantile_difference": 1.7763568394002505e-15,
+      "max_draw_difference": 0.0,
+      "relative_tolerance": 1e-07,
+      "absolute_tolerance": 1e-07,
+      "reference_quantile_sha256": "0c8daf9fd319f1caf2af7bfcf3bb6f052d2fa34a78edf05e3b8ce74f01ffc66b",
+      "application_quantile_sha256": "4253ab7ed07262ee337041a913e7ffadb6b1368e5d98e57b29c0a29535fdc876",
+      "reference_draw_sha256": "7be1ca6ad651d6a8576f59f1d53d634e22d9d299a8cd0939168c3252058cc08a",
+      "application_draw_sha256": "7be1ca6ad651d6a8576f59f1d53d634e22d9d299a8cd0939168c3252058cc08a",
+      "target_views_opened": 0,
+      "optimizer_steps": 0,
+      "validation_used": false,
+      "final_test_used": false
+    },
+    {
+      "status": "passed_frozen_application_parity_v1",
+      "binding": {
+        "metadata_sha256": "c7395416453bdd5fb47245b38c33a5a79c429e0a7723714cf443a42bb9639fea",
+        "config_sha256": "68355359f9f854fe05bd50f00ef319145471bd398b23705c1581b8f4347f0aaf",
+        "checkpoint_sha256": {
+          "anchor_tcn": "e4bc76d9a1eb57fe60bfe5a838e4b3a3388e296f0bdcfb51a15e7d5ee1619bc3",
+          "anchor_v": "ec72de7c7b46bee42b12e55e3d69106f057e23fdeec0873ec826065aaa30dfeb",
+          "anchor_bigru": "2401bc7bf3c36373fa20106d701a2bc441d0280bb789941885d68bad871ceacf",
+          "anchor_patch_transformer": "91488ac8e94f5c4738640999a77b8c00b377d6ca6eb99eab339ea8ede5f54db5"
+        },
+        "target_views_opened": 0
+      },
+      "example_id": "train_USGS-01632900_medium_full_five_channel_blackout_7d_00098",
+      "window_family": "medium",
+      "query_cells": 3360,
+      "sample_seed": 8922259568740817262,
+      "max_quantile_difference": 1.1368683772161603e-13,
+      "max_draw_difference": 0.0,
+      "relative_tolerance": 1e-07,
+      "absolute_tolerance": 1e-07,
+      "reference_quantile_sha256": "5477104f483ee8943fba94507aeb307963af11794086f46bbc07c0a6010a144e",
+      "application_quantile_sha256": "e9054e65ebecd261d12e32b3fd7407968855e5ed4f393031d20b4c5f00a7e59c",
+      "reference_draw_sha256": "6982ddf7a48676639803e2078db92fb1294553e941a0344e7cd20d04ad82165e",
+      "application_draw_sha256": "6982ddf7a48676639803e2078db92fb1294553e941a0344e7cd20d04ad82165e",
+      "target_views_opened": 0,
+      "optimizer_steps": 0,
+      "validation_used": false,
+      "final_test_used": false
+    },
+    {
+      "status": "passed_frozen_application_parity_v1",
+      "binding": {
+        "metadata_sha256": "77e08980b4b412305524ac1c24f9ee8cb4ae089d8ec16ee2c027653222c20164",
+        "config_sha256": "68355359f9f854fe05bd50f00ef319145471bd398b23705c1581b8f4347f0aaf",
+        "checkpoint_sha256": {
+          "anchor_tcn": "e4bc76d9a1eb57fe60bfe5a838e4b3a3388e296f0bdcfb51a15e7d5ee1619bc3",
+          "anchor_v": "ec72de7c7b46bee42b12e55e3d69106f057e23fdeec0873ec826065aaa30dfeb",
+          "anchor_bigru": "2401bc7bf3c36373fa20106d701a2bc441d0280bb789941885d68bad871ceacf",
+          "anchor_patch_transformer": "91488ac8e94f5c4738640999a77b8c00b377d6ca6eb99eab339ea8ede5f54db5"
+        },
+        "target_views_opened": 0
+      },
+      "example_id": "train_USGS-01632900_long_full_five_channel_blackout_17d_00002",
+      "window_family": "long",
+      "query_cells": 8160,
+      "sample_seed": 5889845377178557683,
+      "max_quantile_difference": 5.684341886080802e-14,
+      "max_draw_difference": 0.0,
+      "relative_tolerance": 1e-07,
+      "absolute_tolerance": 1e-07,
+      "reference_quantile_sha256": "af382482afd8b437ec2d06dfb4b90f30346239be73ae959a95b0bb07947aa150",
+      "application_quantile_sha256": "cc3b52d3d650ad102afc00038455d5f04fbd6d9768ae648e80a5b90a31184e3a",
+      "reference_draw_sha256": "61c7b0a0fc5cbcd5a1b03489ee6f881aec0bf7293176456e3343cee79fd20b15",
+      "application_draw_sha256": "61c7b0a0fc5cbcd5a1b03489ee6f881aec0bf7293176456e3343cee79fd20b15",
+      "target_views_opened": 0,
+      "optimizer_steps": 0,
+      "validation_used": false,
+      "final_test_used": false
+    },
+    {
+      "status": "passed_frozen_application_parity_v1",
+      "binding": {
+        "metadata_sha256": "5f52284023c519eb172fa97f41dcb3c36af505474c6668b4a0c85951f248db99",
+        "config_sha256": "68355359f9f854fe05bd50f00ef319145471bd398b23705c1581b8f4347f0aaf",
+        "checkpoint_sha256": {
+          "anchor_tcn": "e4bc76d9a1eb57fe60bfe5a838e4b3a3388e296f0bdcfb51a15e7d5ee1619bc3",
+          "anchor_v": "ec72de7c7b46bee42b12e55e3d69106f057e23fdeec0873ec826065aaa30dfeb",
+          "anchor_bigru": "2401bc7bf3c36373fa20106d701a2bc441d0280bb789941885d68bad871ceacf",
+          "anchor_patch_transformer": "91488ac8e94f5c4738640999a77b8c00b377d6ca6eb99eab339ea8ede5f54db5"
+        },
+        "target_views_opened": 0
+      },
+      "example_id": "natural_query_befccfda87acc3c93038",
+      "window_family": "short",
+      "query_cells": 4,
+      "sample_seed": 8063777966363166725,
+      "max_quantile_difference": 0.0,
+      "max_draw_difference": 0.0,
+      "relative_tolerance": 1e-07,
+      "absolute_tolerance": 1e-07,
+      "reference_quantile_sha256": "93cc77a26b45efb049c722aaad40a1c500aeeb947c3052c222a7efffbfa02df6",
+      "application_quantile_sha256": "93cc77a26b45efb049c722aaad40a1c500aeeb947c3052c222a7efffbfa02df6",
+      "reference_draw_sha256": "d0e77aa6f67fac1fda71d2deaece4934ecd25bc4ed7a18544e7f22073acca346",
+      "application_draw_sha256": "d0e77aa6f67fac1fda71d2deaece4934ecd25bc4ed7a18544e7f22073acca346",
+      "target_views_opened": 0,
+      "optimizer_steps": 0,
+      "validation_used": false,
+      "final_test_used": false
+    }
+  ],
+  "real_train_target_views": 0,
+  "real_natural_gap_quality_measured": false,
+  "synthetic_natural_csv_adapter_checked": true,
+  "optimizer_steps": 0,
+  "validation_used": false,
+  "final_test_used": false
+}

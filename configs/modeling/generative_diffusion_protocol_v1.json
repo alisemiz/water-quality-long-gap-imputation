@@ -1,0 +1,297 @@
+{
+  "protocol_id": "multistation_conditional_tcn_diffusion_v1",
+  "status": "draft_requires_end_to_end_train_only_runtime_profile",
+  "purpose": "Define the first probabilistic, mask-conditioned generative imputation screen for multistation V1 before any Florida validation evaluation.",
+  "scope": {
+    "experiment_type": "single-candidate feasibility and validation screen",
+    "not_a_final_model_freeze": true,
+    "not_a_convergence_claim": true,
+    "california_final_test_used": false
+  },
+  "data_roles": {
+    "scaler_fit_and_optimizer_updates": "train_only",
+    "profile_inputs": "train_only",
+    "validation": "one shared full Florida scoring pass for the diffusion candidate and matched deterministic control after both fixed-step trainings and all protocol fields are frozen",
+    "final_test": "locked_until_all_model_and_metric_decisions_are_frozen"
+  },
+  "primary_scaler": {
+    "candidate_id": "robust_iqr_global_pooled",
+    "fit_source": "existing train-only scaler candidate report",
+    "fit_on_validation": false,
+    "clipping": false,
+    "status": "selected_for_first_generative_screen_only"
+  },
+  "candidate_model": {
+    "model_id": "mask_conditioned_residual_dilated_tcn_diffusion_v1",
+    "method_family": "CSDI-style conditional Gaussian diffusion with a custom temporal convolutional denoiser",
+    "station_id_as_feature": false,
+    "time_covariates": "none in this first screen; preserve the existing 25-plane input contract",
+    "conditioning_input": {
+      "shape": "[batch, 25, time]",
+      "planes": [
+        "five robust-IQR-scaled visible value planes",
+        "five input_mask planes",
+        "five artificial_mask planes",
+        "five natural_missing_mask planes",
+        "five quality_excluded_mask planes"
+      ]
+    },
+    "diffusion_state_input": {
+      "shape": "[batch, 5, time]",
+      "meaning": "x_t, the noised scaled target state, nonzero only at loss_mask cells",
+      "clean_loss_targets_raw_passed_to_forward": false,
+      "clean_loss_targets_scaled_passed_to_forward": false
+    },
+    "denoiser_input_planes": 30,
+    "denoiser_output": "five-channel epsilon/noise prediction",
+    "diffusion_step_embedding_dim": 128,
+    "backbone": {
+      "base_channels": 32,
+      "residual_blocks": 10,
+      "dilations": [
+        1,
+        2,
+        4,
+        8,
+        16,
+        32,
+        64,
+        128,
+        256,
+        512
+      ],
+      "kernel_size": 3,
+      "convolutions_per_block": 2,
+      "normalization": "GroupNorm with 8 groups",
+      "normalization_groups": 8,
+      "diffusion_step_conditioning": "sinusoidal embedding projected to per-block scale/shift conditioning",
+      "theoretical_receptive_field_steps": 4093,
+      "largest_v1_window_steps": 2880,
+      "prior_profile_warning": "The deterministic TCN profile is not substituted for the diffusion profile. The diffusion-specific memory profile is complete; end-to-end prediction-generation runtime profile remains required."
+    }
+  },
+  "diffusion_objective": {
+    "training_steps": 50,
+    "training_timestep_sampling": "uniform over integer diffusion steps",
+    "beta_schedule": "quadratic",
+    "beta_start": 0.0001,
+    "beta_end": 0.5,
+    "training_target": "Gaussian noise epsilon",
+    "elementwise_loss": "squared error between sampled epsilon and predicted epsilon",
+    "loss_cells": "loss_mask_true_only",
+    "loss_reduction_order": [
+      "mean over target times within each example and channel",
+      "mean available channel losses within each example",
+      "mean example losses within the batch"
+    ],
+    "purpose": "Train the conditional distribution while preventing long gaps or multi-channel masks from receiving extra weight solely due to target-cell count.",
+    "reference_note": "The CSDI paper uses conditional noise prediction and target-masked denoising loss. The official reference configuration uses 50 steps with a quadratic schedule; this project adapts the objective to the frozen multistation mask and loss contract."
+  },
+  "training": {
+    "role": "train",
+    "batch_family_policy": "one window_family per batch; uniformly rotate short, medium, and long families",
+    "within_batch_draw_order": [
+      "train station uniformly among available stations in family",
+      "pattern uniformly among available patterns for station and family",
+      "duration uniformly among available durations for station, family, and pattern",
+      "example uniformly within the selected group"
+    ],
+    "batch_size": 2,
+    "batch_size_status": "train_only_forward_backward_profiled; optimizer-step memory still to be observed during fixed-step training",
+    "optimizer": "AdamW",
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "gradient_clip_global_norm": 1.0,
+    "precision": "float32",
+    "tf32": false,
+    "cuda_required": true,
+    "optimizer_steps": 20000,
+    "budget_status": "fixed pilot budget; train-only forward/backward runtime is a lower bound and the 20000-step run must persist resumable checkpoints",
+    "training_seed": 20261119,
+    "sampler_seed": 20261119,
+    "diffusion_noise_seed": 20261120,
+    "checkpoint_rule": "Use only the terminal state at exactly the frozen optimizer-step budget; do not select checkpoints using Florida.",
+    "checkpoint_interval_steps": 500,
+    "checkpoint_persistence": "write resumable checkpoints and run metadata to Drive every 500 steps; train from Colab local disk",
+    "early_stopping": false,
+    "loss_trace_interval_steps": 100
+  },
+  "matched_deterministic_control": {
+    "model_id": "mask_conditioned_residual_dilated_tcn_v1",
+    "scaler_id": "robust_iqr_global_pooled",
+    "purpose": "Provide a same-budget point-imputation reference for the generated q50 predictions.",
+    "optimizer_steps": 20000,
+    "batch_size": 2,
+    "optimizer_and_runtime_settings": "same as the diffusion candidate where applicable",
+    "training_loss": "existing balanced masked Huber loss",
+    "sample_index_schedule": "identical saved train-only schedule used for the diffusion candidate",
+    "validation_timing": "complete fixed-step training before the single shared Florida scoring pass",
+    "comparison_limit": "Equal optimizer updates and sample schedule improve comparability but do not equalize FLOPs or training loss; report measured wall time and do not claim an architecture-only causal effect.",
+    "prior_2000_step_control": "The existing 2000-step scaler-screen TCN is historical context, not the matched primary comparison."
+  },
+  "sampling_and_quantiles": {
+    "sampler": "ancestral reverse DDPM with the same 50-step schedule",
+    "samples_per_validation_example": 100,
+    "sample_count_status": "100 draws retained; memory profile passed at chunk 8; end-to-end generation runtime profile required before training",
+    "sample_chunk_size_candidates": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "sample_chunk_size_selection_rule": "Choose the largest candidate whose peak reserved CUDA memory stays below the protocol headroom fraction for every family; estimate full-role time for all safe candidates.",
+    "prediction_quantiles": [
+      0.05,
+      0.25,
+      0.5,
+      0.75,
+      0.95
+    ],
+    "quantiles_computed_from": "the 100 generated samples per target cell after inverse scaling to physical units",
+    "monte_carlo_precision_note": "With 100 samples, each 5% tail contains only about five draws; report this finite-sample limitation and keep the sample count fixed across all validation examples.",
+    "sample_seed": 20261121,
+    "observed_cells": "preserve visible input values; score only artificial-gap loss_mask cells",
+    "selected_sample_chunk_size_by_memory": 8
+  },
+  "train_only_profile_gate": {
+    "status": "passed_diffusion_memory_profile; end_to_end_runtime_review_pending",
+    "must_load_roles": [
+      "train"
+    ],
+    "must_not_construct": [
+      "validation_dataset",
+      "final_test_dataset"
+    ],
+    "profile_batches": "one representative train batch from each of short, medium, and long families for both the diffusion model and matched deterministic control",
+    "timing_draw_count_per_chunk_trial": 8,
+    "sample_chunk_candidates": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "sample_chunk_memory_headroom_fraction": 0.7,
+    "runtime_projection_eval_batch_size": 2,
+    "measurements": [
+      "forward/backward peak CUDA allocated and reserved memory",
+      "forward/backward wall time per family without applying optimizer updates",
+      "8-draw timing trial at each sample chunk size for the 50-reverse-step sampler",
+      "safe sample chunk peak memory by family",
+      "projected 100-draw, 50-reverse-step full Florida evaluation runtime using previously recorded example counts as metadata only"
+    ],
+    "optimizer_updates_during_profile": 0,
+    "validation_example_counts_for_runtime_projection_only": {
+      "short": 17725,
+      "medium": 2141,
+      "long": 402,
+      "total": 20268,
+      "source": "previously completed train-validation loader evidence; do not instantiate or read the validation dataset during this profile"
+    },
+    "decision_rule": "The completed memory-profile runtime projection measures diffusion sampling only. Use a separate train-only pipeline profile for collation, control inference, 100-draw sampling, inverse scaling, quantiles and shard writing. If the reviewed full prediction-generation projection is impractical, stop before training/validation and revise the protocol; do not tune from Florida scores.",
+    "required_report_fields": [
+      "device and runtime versions",
+      "role_loaded",
+      "optimizer_steps",
+      "family measurements",
+      "estimated full evaluation time",
+      "profile code and protocol hashes",
+      "memory headroom for full 100-draw output tensors",
+      "profile and protocol source hashes"
+    ]
+  },
+  "leakage_audit": {
+    "existing_data_contract_review": "passed_read_only_design_review",
+    "diffusion_implementation_review": "passed_train_only_memory_profile; end_to_end_prediction_profile_pending",
+    "reviewed_at": "2026-11-19",
+    "clean_target_as_forward_argument": false,
+    "noisy_target_state_x_t_as_training_forward_input": true,
+    "noisy_target_state_allowed_only_at_loss_mask": true,
+    "inference_sampler_input": "conditioning_inputs_only",
+    "profile_dataset_role_construction": "train_only",
+    "validation_target_access": "after all generated predictions and quantiles exist; scorer only",
+    "scaler_fit_role": "train",
+    "station_id_as_model_feature": false,
+    "final_test_dataset_constructed": false
+  },
+  "validation_policy": {
+    "load_timing": "only after the profile passes, the run finishes its fixed budget, and this protocol is frozen",
+    "number_of_full_evaluations": 1,
+    "validation_targets_in_forward": false,
+    "target_access": "read loss_targets_raw only after all samples and prediction quantiles have been generated",
+    "prediction_units": "original physical units after inverse transform",
+    "primary_probabilistic_metric": "macro train-IQR-normalized cluster-macro weighted interval score using duration -> pattern -> family -> channel aggregation",
+    "probabilistic_metric_normalizer": "fixed pooled train-only IQR for the corresponding channel",
+    "primary_comparable_point_metric": "q50 macro train-IQR-normalized cluster-macro MAE, compared against the matched 20000-step robust-IQR deterministic TCN control",
+    "metric_aggregation_order": "duration -> pattern -> family -> channel; equal-weight eligible strata at each level",
+    "paired_bootstrap": {
+      "method": "Stratified overlap-cluster bootstrap for diffusion WIS; for q50 MAE, resample the same clusters in both candidates within each stratum and recompute the paired difference.",
+      "replicates": 2000,
+      "seed": 20261030,
+      "confidence_level": 0.95,
+      "minimum_clusters_per_stratum": 10,
+      "below_minimum": "exclude that stratum from both the paired point macro and bootstrap macro; report excluded strata explicitly",
+      "same_strata_for_point_and_interval": true
+    },
+    "probabilistic_metrics": [
+      "weighted interval score",
+      "pinball loss at q05/q25/q50/q75/q95",
+      "50% and 90% interval coverage and width"
+    ],
+    "derived_metric_implementation_gate": "Implemented in score_conditional_diffusion_screen.py; complete static contract review and train-only end-to-end runtime review before validation is constructed.",
+    "secondary_reports": [
+      "single-candidate overlap-cluster bootstrap for diffusion train-IQR-normalized macro WIS",
+      "paired overlap-cluster bootstrap for macro q50 NMAE and diffusion-minus-control difference; do not use separate candidate intervals as the paired difference interval",
+      "physical-unit metrics by channel, family, pattern, duration, and overlap cluster",
+      "sampling seed and quantile Monte Carlo draw count"
+    ],
+    "checkpoint_selection_from_validation": false,
+    "repeated_validation_screen_allowed": false,
+    "interpretation_limit": "Florida is one unseen station; overlap-cluster resampling estimates within-station temporal uncertainty, not between-station generalization."
+  },
+  "final_test_policy": {
+    "california_role_loaded": false,
+    "access_condition": "all model, scaler, metric, and checkpoint decisions frozen and final-freeze manifest prepared",
+    "final_test_selection_allowed": false
+  },
+  "reference_sources": {
+    "paper": "https://proceedings.neurips.cc/paper_files/paper/2021/hash/cfe8504bda37b575c70ee1a8276f3486-Abstract.html",
+    "official_model_code": "https://github.com/ermongroup/CSDI/blob/main/main_model.py",
+    "official_base_config": "https://github.com/ermongroup/CSDI/blob/main/config/base.yaml"
+  },
+  "open_gates": [
+    "reviewed train-only diffusion memory profile completed: Tesla T4, batch size 2, optimizer updates 0, all families memory-safe at sample chunk 8",
+    "run and review the train-only end-to-end prediction pipeline profile before any optimizer update",
+    "confirm fixed-step training and resumable validation prediction generation are practical using measured estimates",
+    "only after the profile gate passes, run both fixed-step train-only candidates and freeze model/metric decisions before the single Florida validation scoring pass"
+  ],
+  "training_started": false,
+  "validation_loaded_for_this_candidate": false,
+  "final_model_decisions_frozen": false,
+  "california_final_test_used": false,
+  "prediction_pipeline_profile_gate": {
+    "status": "required_before_model_training_or_validation",
+    "role": "train_only",
+    "must_not_construct": [
+      "validation_dataset",
+      "final_test_dataset"
+    ],
+    "must_not_access": [
+      "validation_targets",
+      "final_test_targets"
+    ],
+    "optimizer_updates": 0,
+    "model_weights_updated": false,
+    "draw_count": 100,
+    "diffusion_steps": 50,
+    "sample_chunk_size": 8,
+    "measured_operations": [
+      "target-free model input construction, scaling and collation",
+      "matched deterministic control forward inference",
+      "100-draw diffusion sampling",
+      "inverse scaling and quantile calculation",
+      "one prediction shard write per evaluation batch"
+    ],
+    "projection_counts_source": "Previously recorded Florida validation counts used as metadata only",
+    "runtime_scope_limit": "Projection includes one prediction CSV write/hash and one completion-marker write per batch; excludes validation dataset construction, final directory/manifest reconciliation, and the later CPU scoring/bootstrap pass."
+  }
+}

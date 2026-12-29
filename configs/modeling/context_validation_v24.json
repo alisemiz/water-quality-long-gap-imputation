@@ -1,0 +1,11 @@
+{
+  "version": "context_validation_v24",
+  "seed": 20270124,
+  "shards": 3,
+  "bootstrap_replicates": 10000,
+  "minimum_stations": 12,
+  "minimum_huc2": 3,
+  "success_gain": 0.05,
+  "success_station_fraction": 0.8,
+  "scope": "Fresh station validation of the frozen V23 gate. Primary single oxygen nMAE versus seasonal VAR."
+}

@@ -1,0 +1,68 @@
+{
+  "dataset_id": "usgs_04027000_multistation_v1",
+  "status": "frozen_v1",
+  "station_id": "USGS-04027000",
+  "station_name": "Bad River near Odanah",
+  "station_role": "train",
+  "reference_interval_minutes": 15,
+  "grid_start_utc": "2011-03-17T05:00:00Z",
+  "grid_end_exclusive_utc": "2026-11-04T00:00:00Z",
+  "channels": {
+    "00010": {
+      "name": "water_temperature",
+      "unit": "degC",
+      "time_series_ids": [
+        "d79591c73c3e448380e42a532aa63191"
+      ]
+    },
+    "00095": {
+      "name": "specific_conductance",
+      "unit": "uS/cm",
+      "time_series_ids": [
+        "dc11d5dacc104383990a6048fc0b36d7"
+      ]
+    },
+    "00300": {
+      "name": "dissolved_oxygen",
+      "unit": "mg/l",
+      "time_series_ids": [
+        "5d3b17b7509a43d5bf35a58d1e130a26"
+      ]
+    },
+    "00400": {
+      "name": "pH",
+      "unit": "pH Units",
+      "time_series_ids": [
+        "a4b3a6a2fc1f40429c637d9551db9801"
+      ]
+    },
+    "63680": {
+      "name": "turbidity",
+      "unit": "_FNU",
+      "time_series_ids": [
+        "2d8b034fba8348ebbe4082eae706b874"
+      ]
+    }
+  },
+  "quality_policy": {
+    "target_eligible_approval_status": "Approved",
+    "target_eligible_qualifier": "none",
+    "retain_raw_value_and_flags": true,
+    "provisional_values_are_not_targets": true,
+    "estimated_or_other_qualified_values_are_not_targets": true
+  },
+  "chronological_splits_utc": [
+    {
+      "name": "train",
+      "start": "2011-03-17T05:00:00Z",
+      "end_exclusive": "2026-11-04T00:00:00Z"
+    }
+  ],
+  "source_audit": "data/interim/stations/USGS-04027000/analysis/archive_boundary_audit.json",
+  "model_training_performed": false,
+  "synthetic_masks_generated": false,
+  "candidate_window_rationale": "The grid begins at the first exact timestamp shared by all five target channels. Every channel has a 15-minute median source interval, one consistent source series and unit across the archive, and no nearest-15-minute rounding collisions. Source timestamps are matched exactly; no rounding, aggregation, imputation, or station split role is applied. Earlier raw observations remain archived.",
+  "station_class": "supplemental_partial_channel_train",
+  "source_candidate_config": "configs\\data_engineering\\stations\\usgs_04027000_15min_candidate_v1.json",
+  "freeze_note": "Station-ID group split only. The entire selected candidate window is assigned to this station role; original candidate tables remain unchanged."
+}

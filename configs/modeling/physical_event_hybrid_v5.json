@@ -1,0 +1,24 @@
+{
+  "version": "physical_event_hybrid_v5",
+  "seed": 20261225,
+  "stations": [
+    {"id": "USGS-12098700", "root": "research_v2_2b", "years": [2018, 2019, 2020], "role": "fit"},
+    {"id": "USGS-05553700", "root": "research_v2_2c", "years": [2022, 2023, 2024], "role": "fit"},
+    {"id": "USGS-14317450", "root": "research_v2_2b", "years": [2022, 2023, 2024], "role": "validation"},
+    {"id": "USGS-03512000", "root": "research_v2_2", "years": [2015, 2016, 2017, 2018, 2019, 2020, 2021], "role": "check"}
+  ],
+  "preferred_window_days": [30, 25, 20],
+  "windows_per_station": 2,
+  "embargo_days": 7,
+  "fractions": [0.4, 0.5, 0.6],
+  "diffusion_draws": 4,
+  "residual_cap_iqr": 0.25,
+  "steps": 100,
+  "validation_every": 10,
+  "learning_rate": 0.003,
+  "weight_decay": 0.03,
+  "shrinkage_candidates": [0.0, 0.25, 0.5, 0.75, 1.0],
+  "selection": "Complete approved 15-minute windows ranked by SHA256; exclude previously scored V2.2/V3/V4 windows plus 7 days. Prefer longer windows.",
+  "objective": "V4 event and physical objective; equal station/window/fraction/channel weighting; validation selects checkpoint and shrinkage",
+  "limitations": "All stations are development data. Bounded network checks do not establish independent basins. No final evaluation."
+}

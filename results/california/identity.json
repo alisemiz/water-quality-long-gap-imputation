@@ -1,0 +1,13 @@
+{
+  "contract_id": "four_arch_final_evaluation_run_v1",
+  "protocol_sha256": "d54a82912bc4ece2f8b0aff7c381a7f20aba28fe04815c66caad462b089593b0",
+  "payload_manifest_sha256": "fd3206c537bc7d5f5fd95ca2f3c3e0ec35ab8a77c51ba5523c53d1b913021488",
+  "training_report_sha256": "41b8a6967d8eaf8a05e843b3ee6ef7f6a8342724a2346f60062f48f983545ebe",
+  "environment": {
+    "python": "3.13.16",
+    "numpy": "2.1.3",
+    "torch": "2.11.0+cu130",
+    "cuda": "13.0",
+    "gpu_name": "Tesla T4"
+  }
+}

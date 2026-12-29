@@ -1,0 +1,137 @@
+{
+  "protocol_id": "station_holdout_candidate_profile_v1",
+  "status": "ready_zero_optimizer_gpu_profile",
+  "purpose": "Check fit-only plumbing, epsilon/v algebra, finite gradients, unchanged weights, T4 memory and timing before freezing a training budget.",
+  "preparation_identity_sha256": "ca51074230c6b08cd1467210ce61947f1d5b1558dbe859dc247b54aaf3b6fad1",
+  "payload_dependency_sha256": {
+    "configs/modeling/train_station_holdout_development_plan_v1.json": "f51e8afa8e11a54d5ea950e0ebea2ed7eeff3a7d2f6c5e3516932801320d6499",
+    "data/interim/modeling/development_v1/holdout_USGS-01632900/checks.json": "28109fb2c0b1f960fdff39d6e1f722185658b37a66d8106403a3ac4cdfce3d4e",
+    "data/interim/modeling/development_v1/holdout_USGS-01632900/engineering_schedule.json": "7dec7885003410727a692a5a183a10887149044fcb4123a3d75b0f6c805273a2",
+    "data/interim/modeling/development_v1/holdout_USGS-01632900/scaler_candidates.json": "f51d14358024ad7b9e624a466b5553df46f0f631da26865413930d182e6791d0",
+    "data/interim/modeling/development_v1/holdout_USGS-02035000/checks.json": "35ae7d3c186cdc52f3a8e8c02fca9d83b6cfb0917b9a3f0783efc139ba0e3654",
+    "data/interim/modeling/development_v1/holdout_USGS-02035000/engineering_schedule.json": "9320bb89362ca72a357f4d1d2ec84c6891bb776c5d5b23e3d5935e39c3856c26",
+    "data/interim/modeling/development_v1/holdout_USGS-02035000/scaler_candidates.json": "0cabb1a06ab2876eb41850ad91577ebce46e1b73f325030152acf8f422dcd629",
+    "data/interim/modeling/development_v1/holdout_USGS-02054750/checks.json": "61ac2d7d76df1dc5694c5fdc61115e11b017affb4d23b673abcd9a0d205038e3",
+    "data/interim/modeling/development_v1/holdout_USGS-02054750/engineering_schedule.json": "85788ee356f74425f3fa25315b9bb660c802042b48837e4fafdb43c435174412",
+    "data/interim/modeling/development_v1/holdout_USGS-02054750/scaler_candidates.json": "7f3abc8562792aefcf74f1d3d9a6106db3714f59031a6fd0611bc52c0953caa5",
+    "data/interim/modeling/development_v1/holdout_USGS-04027000/checks.json": "a1edbf8897f0ac26805a01ee333567cb84e42ee0b8968a4216b8951cb3ba68cd",
+    "data/interim/modeling/development_v1/holdout_USGS-04027000/engineering_schedule.json": "3ecdb7d1334ec4cb0583c4c4163b50a05661710194a922ef15d2ea5b1f1d7ff8",
+    "data/interim/modeling/development_v1/holdout_USGS-04027000/scaler_candidates.json": "7773c84b0cc0cdce54c3a41adceaadf70fa86406edca1fbc0a7ae8b6fdb1028d",
+    "data/interim/modeling/development_v1/holdout_USGS-05543010/checks.json": "e2a19772b9f1aacbf6fd5471506851d5c603644466efca2252ba84a2a6760d95",
+    "data/interim/modeling/development_v1/holdout_USGS-05543010/engineering_schedule.json": "4e589fdc19972a852fa586666b95e2e29cf5e135b749efd2358a4a03426bbf73",
+    "data/interim/modeling/development_v1/holdout_USGS-05543010/scaler_candidates.json": "20c3ab5c7b21f7837503af5230b99bc44b887ea806d3c3e69016f8ef8ba38319",
+    "data/interim/modeling/development_v1/identity.json": "ca51074230c6b08cd1467210ce61947f1d5b1558dbe859dc247b54aaf3b6fad1",
+    "data/interim/modeling/development_v1/preparation_report.json": "4a8467ff3e90125e9aa36d8e1ce7f544e1ef276bb5a3af379115fe49ce79118e",
+    "src/modeling/build_station_holdout_profile_bundle_v1.py": "b0a74a7937687c2d945b12699b92415d79806ce46ada4c9ae3ab06ddfad3eab4",
+    "src/modeling/diffusion_parameterization_math_v1.py": "be39c30be79c8652635ee5ce3af1a2ceeb0f3ea9163125ea468c7a739e2c741d",
+    "src/modeling/multistation_parameterized_diffusion_v1.py": "8824475c44a014e8ced547092b74a8eb5a537c2d46d2b2f0a439377338364a53",
+    "src/modeling/prepare_station_holdout_development_v1.py": "f6aba3dbf3c905d7858db2ae10d73f2b98cccf366cd9a30219f001e342e4c43b",
+    "src/modeling/profile_station_holdout_candidates_v1.py": "c7cca809c6d5627f0ac157880b4b374a0a24556867c770fdd72a1803ce6a7dae",
+    "src/modeling/station_holdout_development_v1.py": "f2fd081b5c83201b1d82d2be3ea62786c5ea5cebcd9bafc551d10b854875d516"
+  },
+  "source_role": "train",
+  "profile_fold_id": "holdout_USGS-01632900",
+  "scaler_candidate": "robust_iqr_global_pooled",
+  "scaler_scope": "fresh parameters from four fit stations only",
+  "scaler_report_sha256": "f51d14358024ad7b9e624a466b5553df46f0f631da26865413930d182e6791d0",
+  "scaler_is_final_decision": false,
+  "profile_sample_rule": "Short/medium: first batch per family of fixed engineering schedule. Long: one single-channel temperature and DO, maximum supported duration, lowest SHA256(profile_v1|example_id) among FIT records. Metadata only; not a performance evaluation subset.",
+  "selected_fit_batches": [
+    {
+      "batch_index": 2,
+      "window_family": "short",
+      "examples": [
+        {
+          "view_index": 23504,
+          "source_dataset_index": 33434,
+          "example_id": "train_USGS-05543010_short_full_five_channel_blackout_15m_00003",
+          "station_id": "USGS-05543010"
+        },
+        {
+          "view_index": 15848,
+          "source_dataset_index": 25778,
+          "example_id": "train_USGS-02054750_short_paired_conductance_turbidity_15m_00081",
+          "station_id": "USGS-02054750"
+        }
+      ]
+    },
+    {
+      "batch_index": 0,
+      "window_family": "medium",
+      "examples": [
+        {
+          "view_index": 30800,
+          "source_dataset_index": 40730,
+          "example_id": "train_USGS-04027000_medium_paired_conductance_turbidity_7d_00035",
+          "station_id": "USGS-04027000"
+        },
+        {
+          "view_index": 33448,
+          "source_dataset_index": 43378,
+          "example_id": "train_USGS-04027000_medium_full_five_channel_blackout_3d_00164",
+          "station_id": "USGS-04027000"
+        }
+      ]
+    },
+    {
+      "batch_index": null,
+      "window_family": "long",
+      "examples": [
+        {
+          "view_index": 19459,
+          "source_dataset_index": 29389,
+          "example_id": "train_USGS-05543010_long_single_00010_17d_00020",
+          "station_id": "USGS-05543010"
+        },
+        {
+          "view_index": 109,
+          "source_dataset_index": 10039,
+          "example_id": "train_USGS-02035000_long_single_00300_17d_00011",
+          "station_id": "USGS-02035000"
+        }
+      ]
+    }
+  ],
+  "batch_size": 2,
+  "timed_backward_repeats": 3,
+  "profile_draws": 8,
+  "sample_chunk_size": 8,
+  "diffusion_steps": 50,
+  "initialization_seed": 20261207,
+  "noise_seed": 20261208,
+  "sampling_seed": 20261209,
+  "initialization": "Fresh random weights; epsilon and v initialized identically; no checkpoint load.",
+  "candidate_hypothesis": "Compare epsilon vs v prediction using identical residual TCN, quadratic beta schedule and original 50-step DDPM sampler.",
+  "v_definition": "x_t=a*x0+b*epsilon; v=a*epsilon-b*x0; x0_hat=a*x_t-b*v_hat; epsilon_hat=b*x_t+a*v_hat",
+  "a_definition": "sqrt(alpha_bar_t)",
+  "b_definition": "sqrt(1-alpha_bar_t)",
+  "native_loss": "Masked MSE balanced over time, available channels, examples. v MSE changes implicit SNR weighting relative to epsilon MSE.",
+  "interpretation": "A parameterization/objective hypothesis, not proof of a unique previous failure cause or improved sensor imputation.",
+  "reference": "https://arxiv.org/abs/2202.00512",
+  "unchanged_components": [
+    "25-plane condition",
+    "TCN capacity",
+    "50-step quadratic beta .0001 to .5",
+    "DDPM posterior noise",
+    "no clipping"
+  ],
+  "dtype": "float32",
+  "amp": false,
+  "tf32": false,
+  "optimizer_steps": 0,
+  "old_checkpoint_loaded": false,
+  "heldout_targets_accessed": false,
+  "validation_used": false,
+  "final_test_used": false,
+  "candidate_selection_performed": false,
+  "training_budget_frozen": false,
+  "training_protocol_ready": false,
+  "expected_environment": {
+    "runtime": "Colab 2026.10",
+    "python": "3.13.x",
+    "numpy": "2.1.3",
+    "torch": "2.11.0",
+    "gpu": "Tesla T4"
+  },
+  "next_gate": "Review actual profile report before freezing fresh-weight LOSO pilot budget, checkpoint rule, metrics and evaluation subset. Never interpret untrained profile losses/draws as candidate accuracy."
+}

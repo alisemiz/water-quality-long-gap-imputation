@@ -1,0 +1,304 @@
+{
+  "contract_id": "four_arch_full_train_fusion_transfer_v1",
+  "component_order": [
+    "anchor_tcn",
+    "anchor_v",
+    "anchor_bigru",
+    "anchor_patch_transformer"
+  ],
+  "groups": [
+    {
+      "window_family": "short",
+      "parameter_code": "00010",
+      "weights": {
+        "anchor_tcn": 0.5,
+        "anchor_v": 0.1,
+        "anchor_bigru": 0.28,
+        "anchor_patch_transformer": 0.12000000000000002
+      },
+      "delta50_iqr": 0.010803054727832205,
+      "delta90_iqr": 0.03542368443523082,
+      "source_outer_ids": [
+        "holdout_USGS-01632900",
+        "holdout_USGS-02035000",
+        "holdout_USGS-02054750",
+        "holdout_USGS-04027000",
+        "holdout_USGS-05543010"
+      ]
+    },
+    {
+      "window_family": "short",
+      "parameter_code": "00095",
+      "weights": {
+        "anchor_tcn": 0.5599999999999999,
+        "anchor_v": 0.12000000000000002,
+        "anchor_bigru": 0.22000000000000003,
+        "anchor_patch_transformer": 0.1
+      },
+      "delta50_iqr": 0.0110818754963465,
+      "delta90_iqr": 0.0377807777057389,
+      "source_outer_ids": [
+        "holdout_USGS-01632900",
+        "holdout_USGS-02035000",
+        "holdout_USGS-02054750",
+        "holdout_USGS-04027000",
+        "holdout_USGS-05543010"
+      ]
+    },
+    {
+      "window_family": "short",
+      "parameter_code": "00300",
+      "weights": {
+        "anchor_tcn": 0.22000000000000003,
+        "anchor_v": 0.13999999999999999,
+        "anchor_bigru": 0.5,
+        "anchor_patch_transformer": 0.14
+      },
+      "delta50_iqr": 0.011527951398853343,
+      "delta90_iqr": 0.07224228593224849,
+      "source_outer_ids": [
+        "holdout_USGS-01632900",
+        "holdout_USGS-02035000",
+        "holdout_USGS-02054750",
+        "holdout_USGS-04027000",
+        "holdout_USGS-05543010"
+      ]
+    },
+    {
+      "window_family": "short",
+      "parameter_code": "00400",
+      "weights": {
+        "anchor_tcn": 0.45999999999999996,
+        "anchor_v": 0.14,
+        "anchor_bigru": 0.26,
+        "anchor_patch_transformer": 0.14
+      },
+      "delta50_iqr": 0.01808996374687817,
+      "delta90_iqr": 0.10258556744257703,
+      "source_outer_ids": [
+        "holdout_USGS-01632900",
+        "holdout_USGS-02035000",
+        "holdout_USGS-02054750",
+        "holdout_USGS-04027000",
+        "holdout_USGS-05543010"
+      ]
+    },
+    {
+      "window_family": "short",
+      "parameter_code": "63680",
+      "weights": {
+        "anchor_tcn": 0.4,
+        "anchor_v": 0.16,
+        "anchor_bigru": 0.33999999999999997,
+        "anchor_patch_transformer": 0.1
+      },
+      "delta50_iqr": 0.02657088808416791,
+      "delta90_iqr": 0.17076972446923847,
+      "source_outer_ids": [
+        "holdout_USGS-01632900",
+        "holdout_USGS-02035000",
+        "holdout_USGS-02054750",
+        "holdout_USGS-04027000",
+        "holdout_USGS-05543010"
+      ]
+    },
+    {
+      "window_family": "medium",
+      "parameter_code": "00010",
+      "weights": {
+        "anchor_tcn": 0.5599999999999999,
+        "anchor_v": 0.1,
+        "anchor_bigru": 0.2,
+        "anchor_patch_transformer": 0.14
+      },
+      "delta50_iqr": 0.022913987053724966,
+      "delta90_iqr": 0.08548791190652139,
+      "source_outer_ids": [
+        "holdout_USGS-01632900",
+        "holdout_USGS-02035000",
+        "holdout_USGS-02054750",
+        "holdout_USGS-04027000",
+        "holdout_USGS-05543010"
+      ]
+    },
+    {
+      "window_family": "medium",
+      "parameter_code": "00095",
+      "weights": {
+        "anchor_tcn": 0.6399999999999999,
+        "anchor_v": 0.1,
+        "anchor_bigru": 0.16,
+        "anchor_patch_transformer": 0.1
+      },
+      "delta50_iqr": 0.022314450826663643,
+      "delta90_iqr": 0.08653083269355057,
+      "source_outer_ids": [
+        "holdout_USGS-01632900",
+        "holdout_USGS-02035000",
+        "holdout_USGS-02054750",
+        "holdout_USGS-04027000",
+        "holdout_USGS-05543010"
+      ]
+    },
+    {
+      "window_family": "medium",
+      "parameter_code": "00300",
+      "weights": {
+        "anchor_tcn": 0.48,
+        "anchor_v": 0.14,
+        "anchor_bigru": 0.27999999999999997,
+        "anchor_patch_transformer": 0.1
+      },
+      "delta50_iqr": 0.05851349568395402,
+      "delta90_iqr": 0.3305620297462188,
+      "source_outer_ids": [
+        "holdout_USGS-01632900",
+        "holdout_USGS-02035000",
+        "holdout_USGS-02054750",
+        "holdout_USGS-04027000",
+        "holdout_USGS-05543010"
+      ]
+    },
+    {
+      "window_family": "medium",
+      "parameter_code": "00400",
+      "weights": {
+        "anchor_tcn": 0.32,
+        "anchor_v": 0.14,
+        "anchor_bigru": 0.44000000000000006,
+        "anchor_patch_transformer": 0.1
+      },
+      "delta50_iqr": 0.1049956176131962,
+      "delta90_iqr": 0.4640983519693206,
+      "source_outer_ids": [
+        "holdout_USGS-01632900",
+        "holdout_USGS-02035000",
+        "holdout_USGS-02054750",
+        "holdout_USGS-04027000",
+        "holdout_USGS-05543010"
+      ]
+    },
+    {
+      "window_family": "medium",
+      "parameter_code": "63680",
+      "weights": {
+        "anchor_tcn": 0.4,
+        "anchor_v": 0.1,
+        "anchor_bigru": 0.27999999999999997,
+        "anchor_patch_transformer": 0.22000000000000003
+      },
+      "delta50_iqr": 0.11582053662668099,
+      "delta90_iqr": 1.617809092902507,
+      "source_outer_ids": [
+        "holdout_USGS-01632900",
+        "holdout_USGS-02035000",
+        "holdout_USGS-02054750",
+        "holdout_USGS-04027000",
+        "holdout_USGS-05543010"
+      ]
+    },
+    {
+      "window_family": "long",
+      "parameter_code": "00010",
+      "weights": {
+        "anchor_tcn": 0.6,
+        "anchor_v": 0.12000000000000002,
+        "anchor_bigru": 0.13999999999999999,
+        "anchor_patch_transformer": 0.14
+      },
+      "delta50_iqr": 0.041854588255581124,
+      "delta90_iqr": 0.1469285358916827,
+      "source_outer_ids": [
+        "holdout_USGS-01632900",
+        "holdout_USGS-02035000",
+        "holdout_USGS-02054750",
+        "holdout_USGS-04027000",
+        "holdout_USGS-05543010"
+      ]
+    },
+    {
+      "window_family": "long",
+      "parameter_code": "00095",
+      "weights": {
+        "anchor_tcn": 0.6,
+        "anchor_v": 0.13999999999999999,
+        "anchor_bigru": 0.16,
+        "anchor_patch_transformer": 0.1
+      },
+      "delta50_iqr": 0.03699788915279979,
+      "delta90_iqr": 0.1849300811664373,
+      "source_outer_ids": [
+        "holdout_USGS-01632900",
+        "holdout_USGS-02035000",
+        "holdout_USGS-02054750",
+        "holdout_USGS-04027000",
+        "holdout_USGS-05543010"
+      ]
+    },
+    {
+      "window_family": "long",
+      "parameter_code": "00300",
+      "weights": {
+        "anchor_tcn": 0.5199999999999999,
+        "anchor_v": 0.14,
+        "anchor_bigru": 0.22000000000000003,
+        "anchor_patch_transformer": 0.12000000000000002
+      },
+      "delta50_iqr": 0.10747072537202595,
+      "delta90_iqr": 0.2856632742025743,
+      "source_outer_ids": [
+        "holdout_USGS-01632900",
+        "holdout_USGS-02035000",
+        "holdout_USGS-02054750",
+        "holdout_USGS-04027000",
+        "holdout_USGS-05543010"
+      ]
+    },
+    {
+      "window_family": "long",
+      "parameter_code": "00400",
+      "weights": {
+        "anchor_tcn": 0.4,
+        "anchor_v": 0.18,
+        "anchor_bigru": 0.22000000000000003,
+        "anchor_patch_transformer": 0.2
+      },
+      "delta50_iqr": 0.1372980483869716,
+      "delta90_iqr": 0.3794496243238444,
+      "source_outer_ids": [
+        "holdout_USGS-01632900",
+        "holdout_USGS-02035000",
+        "holdout_USGS-02054750",
+        "holdout_USGS-04027000",
+        "holdout_USGS-05543010"
+      ]
+    },
+    {
+      "window_family": "long",
+      "parameter_code": "63680",
+      "weights": {
+        "anchor_tcn": 0.22000000000000003,
+        "anchor_v": 0.18,
+        "anchor_bigru": 0.4,
+        "anchor_patch_transformer": 0.2
+      },
+      "delta50_iqr": 0.16083346862826503,
+      "delta90_iqr": 2.789291114814101,
+      "source_outer_ids": [
+        "holdout_USGS-01632900",
+        "holdout_USGS-02035000",
+        "holdout_USGS-02054750",
+        "holdout_USGS-04027000",
+        "holdout_USGS-05543010"
+      ]
+    }
+  ],
+  "rule": "Unweighted arithmetic mean of five inner-fitted weighted_four rules per family/channel, including signed normalized deltas. No outer-score weighting or winner selection.",
+  "apply": "Convex pool of physical marginal quantile functions, then existing nested interval adjustment with all-five TRAIN IQR; preserve q50.",
+  "calibration_transfer": "Exploratory: 2000-step FIT3 calibration transferred to fresh 20000-step all-five models. Coverage must be measured; no independence/conformal/population guarantee.",
+  "joint_sample_or_probability_mixture": false,
+  "outer_target_dependent_refitting": false,
+  "validation_used": false,
+  "final_test_used": false,
+  "final_test_access_permitted": false
+}

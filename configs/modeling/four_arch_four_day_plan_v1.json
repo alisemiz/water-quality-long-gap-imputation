@@ -1,0 +1,26 @@
+{
+  "plan_id": "four_arch_four_day_delivery_v1",
+  "created_date": "2026-12-14",
+  "status": "implementation_started_not_final_model_freeze",
+  "user_deadline": "Four days; prioritize a complete reproducible research deliverable.",
+  "four_distinct_families": ["anchored_tcn", "conditional_v_diffusion", "bidirectional_gru", "patch_transformer"],
+  "existing_four_variants_are_not_four_distinct_algorithms": true,
+  "interpolation_is_not_counted_as_deep_learning": true,
+  "days": [
+    {"day": 1, "deliverable": "Train missing BiGRU/patch-Transformer in10 FIT3+5 FIT4 scopes,30 models at2000 matched steps; reuse existing anchored TCN/diffusion lineage."},
+    {"day": 2, "deliverable": "Target-free new-component inner/outer predictions; fit four-architecture fusion and empirical intervals using inner TRAIN only; report individual/ablation/four-member comparisons. Freeze full-training protocol."},
+    {"day": 3, "deliverable": "Train four final architectures under the frozen full TRAIN/calibration contract and larger predeclared budget; finish inference entry point and final-freeze manifest. Keep California targets sealed."},
+    {"day": 4, "deliverable": "Only after valid final freeze: bounded, metadata-selected final-test benchmark and honest quality/coverage/bias report; reproducibility package, figures and demonstration."}
+  ],
+  "four_member_hybrid_requirement": "All four separately trained families must genuinely contribute to a reported four-member hybrid; show individual and ablation results. Do not rename variants as separate algorithms or force a superiority claim.",
+  "fusion_selection_scope": "Inner OOF TRAIN only, outer station absent from every upstream model/scaler. The reused outer630 remains exploratory. A four-member constrained candidate and its costs must be reported explicitly.",
+  "calibration_limit": "Same-fit-label empirical calibration has no independent/conformal/population guarantee. Report subgroup failures and width costs; do not claim the prior Roanoke gap solved without evidence.",
+  "full_training_budget": "To be fixed before that training from TRAIN-only learning/compute evidence; first package is an extension screen, not falsely labeled full training.",
+  "final_test_frame_plan": "Predeclare metadata-only per-pattern/duration sampling cap2, seed and support checks before any California target read. Report selected support/sample size; do not call a subset the complete46608-mask benchmark.",
+  "frozen_processed_data_and_masks_changed": false,
+  "old_protocols_checkpoints_packages_mutable": false,
+  "florida_is_untouched_test": false,
+  "california_access_permitted_now": false,
+  "new_gpu_training_executed_locally": false,
+  "guaranteed_quality_or_delivery_date": false
+}

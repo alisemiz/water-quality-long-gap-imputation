@@ -1,0 +1,13 @@
+{
+  "version": "four_goal_discovery_v24c",
+  "seed": 20270124,
+  "window_days": 30,
+  "embargo_days": 7,
+  "minimum_channel_coverage": 0.9,
+  "minimum_stations_goal": 12,
+  "preferred_stations": 16,
+  "minimum_huc2_goal": 3,
+  "latest_supplement_year": 2024,
+  "earliest_supplement_year": 2019,
+  "maximum_new_periods": 12
+}

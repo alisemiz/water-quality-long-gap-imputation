@@ -1,0 +1,28 @@
+{
+  "version": "hybrid_development_v3",
+  "seed": 20261223,
+  "window_days": 30,
+  "embargo_days": 7,
+  "diffusion_draws": 4,
+  "tasks": [
+    {"name": "do_12d", "days": 12, "channels": [2]},
+    {"name": "temperature_do_15d", "days": 15, "channels": [0, 2]},
+    {"name": "all_18d", "days": 18, "channels": [0, 1, 2, 3, 4]}
+  ],
+  "windows": [
+    {"role": "fit", "station": "USGS-05553700", "year": 2023, "days": 20, "count": 1},
+    {"role": "fit", "station": "USGS-05553700", "year": 2024, "days": 30, "count": 1},
+    {"role": "validation", "station": "USGS-05553700", "year": 2025, "days": 30, "count": 1, "earliest": true},
+    {"role": "temporal_check", "station": "USGS-05553700", "year": 2025, "days": 30, "count": 1},
+    {"role": "station_check", "station": "USGS-03512000", "year": 2023, "days": 20, "count": 1}
+  ],
+  "optimizer_steps": 200,
+  "learning_rate": 0.03,
+  "minimum_expert_weight": 0.1,
+  "regularization": 0.01,
+  "validation_every": 10,
+  "purpose": "Exploratory frozen-expert fusion development; both stations previously exposed in V2.2",
+  "selection": "SHA256-ranked daily complete approved windows, except earliest validation; exclude V2.2 windows and embargo; variable window lengths reflect data support",
+  "objective": "Equal task/channel normalized MAE using frozen V1 scales; validation selects checkpoint",
+  "final_evaluation": false
+}

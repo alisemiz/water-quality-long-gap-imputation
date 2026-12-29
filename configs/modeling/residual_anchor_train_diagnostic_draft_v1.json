@@ -1,0 +1,576 @@
+{
+  "protocol_id": "residual_anchor_train_diagnostic_draft_v1",
+  "status": "fixed_metadata_selection_not_runnable",
+  "purpose": "Check whether a bad long-gap anchor is insufficiently corrected in FIT residual learning; diagnosis only, no new training or gating.",
+  "evidence_sha256": "8858bb54574ba6900543b5fea6df2dd37774fafdac3fdc0d3fc19ec0a7accf27",
+  "selection_rule": "Five original folds x three single channels (temperature/DO/turbidity) x 14/17 days x one previously scheduled FIT example. Balance FIT stations by current selection counts, then fixed SHA ties; no numeric target, prediction or score used for selection.",
+  "selected_case_count": 30,
+  "selected_target_cell_count": 44640,
+  "selected_cases": [
+    {
+      "fold_id": "holdout_USGS-01632900",
+      "fit_view_identity_sha256": "a94bf124d407022ed8bb78f6c0c67636b53b79baf5126b4e78aaeb46947017c7",
+      "fit_schedule_sha256": "5c6b01b217f8f8f8481a11b995067219bab1f1b092c51bac9a75624777941d9c",
+      "scaler_report_sha256": "f51d14358024ad7b9e624a466b5553df46f0f631da26865413930d182e6791d0",
+      "view_index": 16,
+      "source_dataset_index": 9946,
+      "station_id": "USGS-02035000",
+      "example_id": "train_USGS-02035000_long_single_00010_14d_00001",
+      "window_family": "long",
+      "pattern_id": "single_00010",
+      "masked_steps_per_channel": 1344,
+      "parameter_codes": [
+        "00010"
+      ],
+      "window_steps": 2880,
+      "mask_start_utc": "2012-07-30T07:30:00Z"
+    },
+    {
+      "fold_id": "holdout_USGS-01632900",
+      "fit_view_identity_sha256": "a94bf124d407022ed8bb78f6c0c67636b53b79baf5126b4e78aaeb46947017c7",
+      "fit_schedule_sha256": "5c6b01b217f8f8f8481a11b995067219bab1f1b092c51bac9a75624777941d9c",
+      "scaler_report_sha256": "f51d14358024ad7b9e624a466b5553df46f0f631da26865413930d182e6791d0",
+      "view_index": 19467,
+      "source_dataset_index": 29397,
+      "station_id": "USGS-05543010",
+      "example_id": "train_USGS-05543010_long_single_00010_17d_00024",
+      "window_family": "long",
+      "pattern_id": "single_00010",
+      "masked_steps_per_channel": 1632,
+      "parameter_codes": [
+        "00010"
+      ],
+      "window_steps": 2880,
+      "mask_start_utc": "2016-06-15T22:00:00Z"
+    },
+    {
+      "fold_id": "holdout_USGS-01632900",
+      "fit_view_identity_sha256": "a94bf124d407022ed8bb78f6c0c67636b53b79baf5126b4e78aaeb46947017c7",
+      "fit_schedule_sha256": "5c6b01b217f8f8f8481a11b995067219bab1f1b092c51bac9a75624777941d9c",
+      "scaler_report_sha256": "f51d14358024ad7b9e624a466b5553df46f0f631da26865413930d182e6791d0",
+      "view_index": 11032,
+      "source_dataset_index": 20962,
+      "station_id": "USGS-02054750",
+      "example_id": "train_USGS-02054750_long_single_00300_14d_00045",
+      "window_family": "long",
+      "pattern_id": "single_00300",
+      "masked_steps_per_channel": 1344,
+      "parameter_codes": [
+        "00300"
+      ],
+      "window_steps": 2880,
+      "mask_start_utc": "2025-09-15T09:15:00Z"
+    },
+    {
+      "fold_id": "holdout_USGS-01632900",
+      "fit_view_identity_sha256": "a94bf124d407022ed8bb78f6c0c67636b53b79baf5126b4e78aaeb46947017c7",
+      "fit_schedule_sha256": "5c6b01b217f8f8f8481a11b995067219bab1f1b092c51bac9a75624777941d9c",
+      "scaler_report_sha256": "f51d14358024ad7b9e624a466b5553df46f0f631da26865413930d182e6791d0",
+      "view_index": 29325,
+      "source_dataset_index": 39255,
+      "station_id": "USGS-04027000",
+      "example_id": "train_USGS-04027000_long_single_00300_17d_00023",
+      "window_family": "long",
+      "pattern_id": "single_00300",
+      "masked_steps_per_channel": 1632,
+      "parameter_codes": [
+        "00300"
+      ],
+      "window_steps": 2880,
+      "mask_start_utc": "2014-09-25T03:15:00Z"
+    },
+    {
+      "fold_id": "holdout_USGS-01632900",
+      "fit_view_identity_sha256": "a94bf124d407022ed8bb78f6c0c67636b53b79baf5126b4e78aaeb46947017c7",
+      "fit_schedule_sha256": "5c6b01b217f8f8f8481a11b995067219bab1f1b092c51bac9a75624777941d9c",
+      "scaler_report_sha256": "f51d14358024ad7b9e624a466b5553df46f0f631da26865413930d182e6791d0",
+      "view_index": 19822,
+      "source_dataset_index": 29752,
+      "station_id": "USGS-05543010",
+      "example_id": "train_USGS-05543010_long_single_63680_14d_00017",
+      "window_family": "long",
+      "pattern_id": "single_63680",
+      "masked_steps_per_channel": 1344,
+      "parameter_codes": [
+        "63680"
+      ],
+      "window_steps": 2880,
+      "mask_start_utc": "2023-12-23T01:15:00Z"
+    },
+    {
+      "fold_id": "holdout_USGS-01632900",
+      "fit_view_identity_sha256": "a94bf124d407022ed8bb78f6c0c67636b53b79baf5126b4e78aaeb46947017c7",
+      "fit_schedule_sha256": "5c6b01b217f8f8f8481a11b995067219bab1f1b092c51bac9a75624777941d9c",
+      "scaler_report_sha256": "f51d14358024ad7b9e624a466b5553df46f0f631da26865413930d182e6791d0",
+      "view_index": 29669,
+      "source_dataset_index": 39599,
+      "station_id": "USGS-04027000",
+      "example_id": "train_USGS-04027000_long_single_63680_17d_00021",
+      "window_family": "long",
+      "pattern_id": "single_63680",
+      "masked_steps_per_channel": 1632,
+      "parameter_codes": [
+        "63680"
+      ],
+      "window_steps": 2880,
+      "mask_start_utc": "2021-01-07T00:15:00Z"
+    },
+    {
+      "fold_id": "holdout_USGS-02035000",
+      "fit_view_identity_sha256": "d3cb450f17c30aac03d758875c672a8442838c00b18e5c27dea1958e0158dc1c",
+      "fit_schedule_sha256": "2ce38363c0610e452de7ff1724c9543b29dc2f5d63ee146cd1482cae3ea641fe",
+      "scaler_report_sha256": "0cabb1a06ab2876eb41850ad91577ebce46e1b73f325030152acf8f422dcd629",
+      "view_index": 421,
+      "source_dataset_index": 421,
+      "station_id": "USGS-01632900",
+      "example_id": "train_USGS-01632900_long_single_00010_14d_00037",
+      "window_family": "long",
+      "pattern_id": "single_00010",
+      "masked_steps_per_channel": 1344,
+      "parameter_codes": [
+        "00010"
+      ],
+      "window_steps": 2880,
+      "mask_start_utc": "2022-11-19T17:00:00Z"
+    },
+    {
+      "fold_id": "holdout_USGS-02035000",
+      "fit_view_identity_sha256": "d3cb450f17c30aac03d758875c672a8442838c00b18e5c27dea1958e0158dc1c",
+      "fit_schedule_sha256": "2ce38363c0610e452de7ff1724c9543b29dc2f5d63ee146cd1482cae3ea641fe",
+      "scaler_report_sha256": "0cabb1a06ab2876eb41850ad91577ebce46e1b73f325030152acf8f422dcd629",
+      "view_index": 19043,
+      "source_dataset_index": 29708,
+      "station_id": "USGS-05543010",
+      "example_id": "train_USGS-05543010_long_single_00010_17d_00065",
+      "window_family": "long",
+      "pattern_id": "single_00010",
+      "masked_steps_per_channel": 1632,
+      "parameter_codes": [
+        "00010"
+      ],
+      "window_steps": 2880,
+      "mask_start_utc": "2023-06-15T00:30:00Z"
+    },
+    {
+      "fold_id": "holdout_USGS-02035000",
+      "fit_view_identity_sha256": "d3cb450f17c30aac03d758875c672a8442838c00b18e5c27dea1958e0158dc1c",
+      "fit_schedule_sha256": "2ce38363c0610e452de7ff1724c9543b29dc2f5d63ee146cd1482cae3ea641fe",
+      "scaler_report_sha256": "0cabb1a06ab2876eb41850ad91577ebce46e1b73f325030152acf8f422dcd629",
+      "view_index": 10358,
+      "source_dataset_index": 21023,
+      "station_id": "USGS-02054750",
+      "example_id": "train_USGS-02054750_long_single_00300_14d_00051",
+      "window_family": "long",
+      "pattern_id": "single_00300",
+      "masked_steps_per_channel": 1344,
+      "parameter_codes": [
+        "00300"
+      ],
+      "window_steps": 2880,
+      "mask_start_utc": "2026-08-08T19:15:00Z"
+    },
+    {
+      "fold_id": "holdout_USGS-02035000",
+      "fit_view_identity_sha256": "d3cb450f17c30aac03d758875c672a8442838c00b18e5c27dea1958e0158dc1c",
+      "fit_schedule_sha256": "2ce38363c0610e452de7ff1724c9543b29dc2f5d63ee146cd1482cae3ea641fe",
+      "scaler_report_sha256": "0cabb1a06ab2876eb41850ad91577ebce46e1b73f325030152acf8f422dcd629",
+      "view_index": 28555,
+      "source_dataset_index": 39220,
+      "station_id": "USGS-04027000",
+      "example_id": "train_USGS-04027000_long_single_00300_17d_00019",
+      "window_family": "long",
+      "pattern_id": "single_00300",
+      "masked_steps_per_channel": 1632,
+      "parameter_codes": [
+        "00300"
+      ],
+      "window_steps": 2880,
+      "mask_start_utc": "2014-01-22T22:30:00Z"
+    },
+    {
+      "fold_id": "holdout_USGS-02035000",
+      "fit_view_identity_sha256": "d3cb450f17c30aac03d758875c672a8442838c00b18e5c27dea1958e0158dc1c",
+      "fit_schedule_sha256": "2ce38363c0610e452de7ff1724c9543b29dc2f5d63ee146cd1482cae3ea641fe",
+      "scaler_report_sha256": "0cabb1a06ab2876eb41850ad91577ebce46e1b73f325030152acf8f422dcd629",
+      "view_index": 338,
+      "source_dataset_index": 338,
+      "station_id": "USGS-01632900",
+      "example_id": "train_USGS-01632900_long_single_63680_14d_00022",
+      "window_family": "long",
+      "pattern_id": "single_63680",
+      "masked_steps_per_channel": 1344,
+      "parameter_codes": [
+        "63680"
+      ],
+      "window_steps": 2880,
+      "mask_start_utc": "2021-10-03T13:00:00Z"
+    },
+    {
+      "fold_id": "holdout_USGS-02035000",
+      "fit_view_identity_sha256": "d3cb450f17c30aac03d758875c672a8442838c00b18e5c27dea1958e0158dc1c",
+      "fit_schedule_sha256": "2ce38363c0610e452de7ff1724c9543b29dc2f5d63ee146cd1482cae3ea641fe",
+      "scaler_report_sha256": "0cabb1a06ab2876eb41850ad91577ebce46e1b73f325030152acf8f422dcd629",
+      "view_index": 28996,
+      "source_dataset_index": 39661,
+      "station_id": "USGS-04027000",
+      "example_id": "train_USGS-04027000_long_single_63680_17d_00026",
+      "window_family": "long",
+      "pattern_id": "single_63680",
+      "masked_steps_per_channel": 1632,
+      "parameter_codes": [
+        "63680"
+      ],
+      "window_steps": 2880,
+      "mask_start_utc": "2021-10-14T02:15:00Z"
+    },
+    {
+      "fold_id": "holdout_USGS-02054750",
+      "fit_view_identity_sha256": "aa5b1718cf0cfad7d5ec0b5e73859cd5f4c205d8b5c153c68087d3eff888da20",
+      "fit_schedule_sha256": "b0dcc7766950e0ce2241cee52534368322eb3fa72a52110abbbfaa1e1693c2b2",
+      "scaler_report_sha256": "7f3abc8562792aefcf74f1d3d9a6106db3714f59031a6fd0611bc52c0953caa5",
+      "view_index": 20748,
+      "source_dataset_index": 29501,
+      "station_id": "USGS-05543010",
+      "example_id": "train_USGS-05543010_long_single_00010_14d_00044",
+      "window_family": "long",
+      "pattern_id": "single_00010",
+      "masked_steps_per_channel": 1344,
+      "parameter_codes": [
+        "00010"
+      ],
+      "window_steps": 2880,
+      "mask_start_utc": "2018-10-06T21:30:00Z"
+    },
+    {
+      "fold_id": "holdout_USGS-02054750",
+      "fit_view_identity_sha256": "aa5b1718cf0cfad7d5ec0b5e73859cd5f4c205d8b5c153c68087d3eff888da20",
+      "fit_schedule_sha256": "b0dcc7766950e0ce2241cee52534368322eb3fa72a52110abbbfaa1e1693c2b2",
+      "scaler_report_sha256": "7f3abc8562792aefcf74f1d3d9a6106db3714f59031a6fd0611bc52c0953caa5",
+      "view_index": 1,
+      "source_dataset_index": 1,
+      "station_id": "USGS-01632900",
+      "example_id": "train_USGS-01632900_long_single_00010_17d_00000",
+      "window_family": "long",
+      "pattern_id": "single_00010",
+      "masked_steps_per_channel": 1632,
+      "parameter_codes": [
+        "00010"
+      ],
+      "window_steps": 2880,
+      "mask_start_utc": "2017-09-14T16:00:00Z"
+    },
+    {
+      "fold_id": "holdout_USGS-02054750",
+      "fit_view_identity_sha256": "aa5b1718cf0cfad7d5ec0b5e73859cd5f4c205d8b5c153c68087d3eff888da20",
+      "fit_schedule_sha256": "b0dcc7766950e0ce2241cee52534368322eb3fa72a52110abbbfaa1e1693c2b2",
+      "scaler_report_sha256": "7f3abc8562792aefcf74f1d3d9a6106db3714f59031a6fd0611bc52c0953caa5",
+      "view_index": 30283,
+      "source_dataset_index": 39036,
+      "station_id": "USGS-04027000",
+      "example_id": "train_USGS-04027000_long_single_00300_14d_00003",
+      "window_family": "long",
+      "pattern_id": "single_00300",
+      "masked_steps_per_channel": 1344,
+      "parameter_codes": [
+        "00300"
+      ],
+      "window_steps": 2880,
+      "mask_start_utc": "2011-08-24T20:45:00Z"
+    },
+    {
+      "fold_id": "holdout_USGS-02054750",
+      "fit_view_identity_sha256": "aa5b1718cf0cfad7d5ec0b5e73859cd5f4c205d8b5c153c68087d3eff888da20",
+      "fit_schedule_sha256": "b0dcc7766950e0ce2241cee52534368322eb3fa72a52110abbbfaa1e1693c2b2",
+      "scaler_report_sha256": "7f3abc8562792aefcf74f1d3d9a6106db3714f59031a6fd0611bc52c0953caa5",
+      "view_index": 10745,
+      "source_dataset_index": 10745,
+      "station_id": "USGS-02035000",
+      "example_id": "train_USGS-02035000_long_single_00300_17d_00076",
+      "window_family": "long",
+      "pattern_id": "single_00300",
+      "masked_steps_per_channel": 1632,
+      "parameter_codes": [
+        "00300"
+      ],
+      "window_steps": 2880,
+      "mask_start_utc": "2024-08-12T10:30:00Z"
+    },
+    {
+      "fold_id": "holdout_USGS-02054750",
+      "fit_view_identity_sha256": "aa5b1718cf0cfad7d5ec0b5e73859cd5f4c205d8b5c153c68087d3eff888da20",
+      "fit_schedule_sha256": "b0dcc7766950e0ce2241cee52534368322eb3fa72a52110abbbfaa1e1693c2b2",
+      "scaler_report_sha256": "7f3abc8562792aefcf74f1d3d9a6106db3714f59031a6fd0611bc52c0953caa5",
+      "view_index": 30394,
+      "source_dataset_index": 39147,
+      "station_id": "USGS-04027000",
+      "example_id": "train_USGS-04027000_long_single_63680_14d_00009",
+      "window_family": "long",
+      "pattern_id": "single_63680",
+      "masked_steps_per_channel": 1344,
+      "parameter_codes": [
+        "63680"
+      ],
+      "window_steps": 2880,
+      "mask_start_utc": "2013-01-16T18:30:00Z"
+    },
+    {
+      "fold_id": "holdout_USGS-02054750",
+      "fit_view_identity_sha256": "aa5b1718cf0cfad7d5ec0b5e73859cd5f4c205d8b5c153c68087d3eff888da20",
+      "fit_schedule_sha256": "b0dcc7766950e0ce2241cee52534368322eb3fa72a52110abbbfaa1e1693c2b2",
+      "scaler_report_sha256": "7f3abc8562792aefcf74f1d3d9a6106db3714f59031a6fd0611bc52c0953caa5",
+      "view_index": 10579,
+      "source_dataset_index": 10579,
+      "station_id": "USGS-02035000",
+      "example_id": "train_USGS-02035000_long_single_63680_17d_00017",
+      "window_family": "long",
+      "pattern_id": "single_63680",
+      "masked_steps_per_channel": 1632,
+      "parameter_codes": [
+        "63680"
+      ],
+      "window_steps": 2880,
+      "mask_start_utc": "2022-03-07T05:15:00Z"
+    },
+    {
+      "fold_id": "holdout_USGS-04027000",
+      "fit_view_identity_sha256": "7d30b8c296dce958552b9361df6866a378d0e2765094d9e18fbceb6893773d8e",
+      "fit_schedule_sha256": "a53983e306d1b16a27d03140ef9af51315cd1e146c296d04881de29d72a48553",
+      "scaler_report_sha256": "7773c84b0cc0cdce54c3a41adceaadf70fa86406edca1fbc0a7ae8b6fdb1028d",
+      "view_index": 396,
+      "source_dataset_index": 396,
+      "station_id": "USGS-01632900",
+      "example_id": "train_USGS-01632900_long_single_00010_14d_00034",
+      "window_family": "long",
+      "pattern_id": "single_00010",
+      "masked_steps_per_channel": 1344,
+      "parameter_codes": [
+        "00010"
+      ],
+      "window_steps": 2880,
+      "mask_start_utc": "2022-07-02T03:30:00Z"
+    },
+    {
+      "fold_id": "holdout_USGS-04027000",
+      "fit_view_identity_sha256": "7d30b8c296dce958552b9361df6866a378d0e2765094d9e18fbceb6893773d8e",
+      "fit_schedule_sha256": "a53983e306d1b16a27d03140ef9af51315cd1e146c296d04881de29d72a48553",
+      "scaler_report_sha256": "7773c84b0cc0cdce54c3a41adceaadf70fa86406edca1fbc0a7ae8b6fdb1028d",
+      "view_index": 20919,
+      "source_dataset_index": 20919,
+      "station_id": "USGS-02054750",
+      "example_id": "train_USGS-02054750_long_single_00010_17d_00025",
+      "window_family": "long",
+      "pattern_id": "single_00010",
+      "masked_steps_per_channel": 1632,
+      "parameter_codes": [
+        "00010"
+      ],
+      "window_steps": 2880,
+      "mask_start_utc": "2025-01-10T13:00:00Z"
+    },
+    {
+      "fold_id": "holdout_USGS-04027000",
+      "fit_view_identity_sha256": "7d30b8c296dce958552b9361df6866a378d0e2765094d9e18fbceb6893773d8e",
+      "fit_schedule_sha256": "a53983e306d1b16a27d03140ef9af51315cd1e146c296d04881de29d72a48553",
+      "scaler_report_sha256": "7773c84b0cc0cdce54c3a41adceaadf70fa86406edca1fbc0a7ae8b6fdb1028d",
+      "view_index": 29590,
+      "source_dataset_index": 29590,
+      "station_id": "USGS-05543010",
+      "example_id": "train_USGS-05543010_long_single_00300_14d_00009",
+      "window_family": "long",
+      "pattern_id": "single_00300",
+      "masked_steps_per_channel": 1344,
+      "parameter_codes": [
+        "00300"
+      ],
+      "window_steps": 2880,
+      "mask_start_utc": "2021-07-29T18:15:00Z"
+    },
+    {
+      "fold_id": "holdout_USGS-04027000",
+      "fit_view_identity_sha256": "7d30b8c296dce958552b9361df6866a378d0e2765094d9e18fbceb6893773d8e",
+      "fit_schedule_sha256": "a53983e306d1b16a27d03140ef9af51315cd1e146c296d04881de29d72a48553",
+      "scaler_report_sha256": "7773c84b0cc0cdce54c3a41adceaadf70fa86406edca1fbc0a7ae8b6fdb1028d",
+      "view_index": 10134,
+      "source_dataset_index": 10134,
+      "station_id": "USGS-02035000",
+      "example_id": "train_USGS-02035000_long_single_00300_17d_00019",
+      "window_family": "long",
+      "pattern_id": "single_00300",
+      "masked_steps_per_channel": 1632,
+      "parameter_codes": [
+        "00300"
+      ],
+      "window_steps": 2880,
+      "mask_start_utc": "2015-11-09T06:15:00Z"
+    },
+    {
+      "fold_id": "holdout_USGS-04027000",
+      "fit_view_identity_sha256": "7d30b8c296dce958552b9361df6866a378d0e2765094d9e18fbceb6893773d8e",
+      "fit_schedule_sha256": "a53983e306d1b16a27d03140ef9af51315cd1e146c296d04881de29d72a48553",
+      "scaler_report_sha256": "7773c84b0cc0cdce54c3a41adceaadf70fa86406edca1fbc0a7ae8b6fdb1028d",
+      "view_index": 234,
+      "source_dataset_index": 234,
+      "station_id": "USGS-01632900",
+      "example_id": "train_USGS-01632900_long_single_63680_14d_00015",
+      "window_family": "long",
+      "pattern_id": "single_63680",
+      "masked_steps_per_channel": 1344,
+      "parameter_codes": [
+        "63680"
+      ],
+      "window_steps": 2880,
+      "mask_start_utc": "2020-07-24T08:45:00Z"
+    },
+    {
+      "fold_id": "holdout_USGS-04027000",
+      "fit_view_identity_sha256": "7d30b8c296dce958552b9361df6866a378d0e2765094d9e18fbceb6893773d8e",
+      "fit_schedule_sha256": "a53983e306d1b16a27d03140ef9af51315cd1e146c296d04881de29d72a48553",
+      "scaler_report_sha256": "7773c84b0cc0cdce54c3a41adceaadf70fa86406edca1fbc0a7ae8b6fdb1028d",
+      "view_index": 10474,
+      "source_dataset_index": 10474,
+      "station_id": "USGS-02035000",
+      "example_id": "train_USGS-02035000_long_single_63680_17d_00014",
+      "window_family": "long",
+      "pattern_id": "single_63680",
+      "masked_steps_per_channel": 1632,
+      "parameter_codes": [
+        "63680"
+      ],
+      "window_steps": 2880,
+      "mask_start_utc": "2020-10-19T23:30:00Z"
+    },
+    {
+      "fold_id": "holdout_USGS-05543010",
+      "fit_view_identity_sha256": "cf5e5eb891a2b0897f6f5234b59b7e0d2160d1db2e8a1ccbce0fa4599ada7496",
+      "fit_schedule_sha256": "a08600153122b2355d1220d3ae151c430b1f0f7f543832956b49b75c80f05b1d",
+      "scaler_report_sha256": "20c3ab5c7b21f7837503af5230b99bc44b887ea806d3c3e69016f8ef8ba38319",
+      "view_index": 20654,
+      "source_dataset_index": 20654,
+      "station_id": "USGS-02054750",
+      "example_id": "train_USGS-02054750_long_single_00010_14d_00005",
+      "window_family": "long",
+      "pattern_id": "single_00010",
+      "masked_steps_per_channel": 1344,
+      "parameter_codes": [
+        "00010"
+      ],
+      "window_steps": 2880,
+      "mask_start_utc": "2020-06-22T16:30:00Z"
+    },
+    {
+      "fold_id": "holdout_USGS-05543010",
+      "fit_view_identity_sha256": "cf5e5eb891a2b0897f6f5234b59b7e0d2160d1db2e8a1ccbce0fa4599ada7496",
+      "fit_schedule_sha256": "a08600153122b2355d1220d3ae151c430b1f0f7f543832956b49b75c80f05b1d",
+      "scaler_report_sha256": "20c3ab5c7b21f7837503af5230b99bc44b887ea806d3c3e69016f8ef8ba38319",
+      "view_index": 669,
+      "source_dataset_index": 669,
+      "station_id": "USGS-01632900",
+      "example_id": "train_USGS-01632900_long_single_00010_17d_00061",
+      "window_family": "long",
+      "pattern_id": "single_00010",
+      "masked_steps_per_channel": 1632,
+      "parameter_codes": [
+        "00010"
+      ],
+      "window_steps": 2880,
+      "mask_start_utc": "2026-06-04T22:45:00Z"
+    },
+    {
+      "fold_id": "holdout_USGS-05543010",
+      "fit_view_identity_sha256": "cf5e5eb891a2b0897f6f5234b59b7e0d2160d1db2e8a1ccbce0fa4599ada7496",
+      "fit_schedule_sha256": "a08600153122b2355d1220d3ae151c430b1f0f7f543832956b49b75c80f05b1d",
+      "scaler_report_sha256": "20c3ab5c7b21f7837503af5230b99bc44b887ea806d3c3e69016f8ef8ba38319",
+      "view_index": 29352,
+      "source_dataset_index": 39007,
+      "station_id": "USGS-04027000",
+      "example_id": "train_USGS-04027000_long_single_00300_14d_00000",
+      "window_family": "long",
+      "pattern_id": "single_00300",
+      "masked_steps_per_channel": 1344,
+      "parameter_codes": [
+        "00300"
+      ],
+      "window_steps": 2880,
+      "mask_start_utc": "2011-05-14T14:15:00Z"
+    },
+    {
+      "fold_id": "holdout_USGS-05543010",
+      "fit_view_identity_sha256": "cf5e5eb891a2b0897f6f5234b59b7e0d2160d1db2e8a1ccbce0fa4599ada7496",
+      "fit_schedule_sha256": "a08600153122b2355d1220d3ae151c430b1f0f7f543832956b49b75c80f05b1d",
+      "scaler_report_sha256": "20c3ab5c7b21f7837503af5230b99bc44b887ea806d3c3e69016f8ef8ba38319",
+      "view_index": 10134,
+      "source_dataset_index": 10134,
+      "station_id": "USGS-02035000",
+      "example_id": "train_USGS-02035000_long_single_00300_17d_00019",
+      "window_family": "long",
+      "pattern_id": "single_00300",
+      "masked_steps_per_channel": 1632,
+      "parameter_codes": [
+        "00300"
+      ],
+      "window_steps": 2880,
+      "mask_start_utc": "2015-11-09T06:15:00Z"
+    },
+    {
+      "fold_id": "holdout_USGS-05543010",
+      "fit_view_identity_sha256": "cf5e5eb891a2b0897f6f5234b59b7e0d2160d1db2e8a1ccbce0fa4599ada7496",
+      "fit_schedule_sha256": "a08600153122b2355d1220d3ae151c430b1f0f7f543832956b49b75c80f05b1d",
+      "scaler_report_sha256": "20c3ab5c7b21f7837503af5230b99bc44b887ea806d3c3e69016f8ef8ba38319",
+      "view_index": 10070,
+      "source_dataset_index": 10070,
+      "station_id": "USGS-02035000",
+      "example_id": "train_USGS-02035000_long_single_63680_14d_00002",
+      "window_family": "long",
+      "pattern_id": "single_63680",
+      "masked_steps_per_channel": 1344,
+      "parameter_codes": [
+        "63680"
+      ],
+      "window_steps": 2880,
+      "mask_start_utc": "2014-12-09T23:15:00Z"
+    },
+    {
+      "fold_id": "holdout_USGS-05543010",
+      "fit_view_identity_sha256": "cf5e5eb891a2b0897f6f5234b59b7e0d2160d1db2e8a1ccbce0fa4599ada7496",
+      "fit_schedule_sha256": "a08600153122b2355d1220d3ae151c430b1f0f7f543832956b49b75c80f05b1d",
+      "scaler_report_sha256": "20c3ab5c7b21f7837503af5230b99bc44b887ea806d3c3e69016f8ef8ba38319",
+      "view_index": 10,
+      "source_dataset_index": 10,
+      "station_id": "USGS-01632900",
+      "example_id": "train_USGS-01632900_long_single_63680_17d_00000",
+      "window_family": "long",
+      "pattern_id": "single_63680",
+      "masked_steps_per_channel": 1632,
+      "parameter_codes": [
+        "63680"
+      ],
+      "window_steps": 2880,
+      "mask_start_utc": "2017-09-21T11:30:00Z"
+    }
+  ],
+  "selection_uses_numeric_targets": false,
+  "candidate_checkpoint_references": [
+    "anchor_v",
+    "anchor_tcn",
+    "same-fold absolute v",
+    "same-fold absolute deterministic TCN"
+  ],
+  "planned_observations": [
+    "visible boundaries and float32 anchor versus float64 raw interpolation",
+    "residual target r0 only after all predictions persisted",
+    "residual q05/q50/q95, native and absolute coordinate checks",
+    "anchor-alone error versus corrected point/quantile error",
+    "signed correction versus required correction",
+    "condition/checkpoint/policy/scaler/source hashes and recorded training-mask exposure"
+  ],
+  "planned_target_gate": "Generate and hash every method/case before opening only these FIT target views. Never global heldout targets.",
+  "planned_optimizer_steps": 0,
+  "new_training_started": false,
+  "diagnostic_implemented": false,
+  "colab_command_ready": false,
+  "hybrid_or_calibration_weights_fitted": false,
+  "fit_in_sample_diagnostic_not_quality_or_population_ci": true,
+  "bad_river_partial_channels": "Only eligible mask metadata present in FIT schedules can enter; no forced unsupported channel.",
+  "validation_used": false,
+  "final_test_access_permitted": false
+}

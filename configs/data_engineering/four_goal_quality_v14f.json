@@ -1,0 +1,10 @@
+{
+  "version": "four_goal_quality_v14f",
+  "seed": 20261225,
+  "window_days": 30,
+  "embargo_days": 7,
+  "minimum_channel_coverage": 0.9,
+  "maximum_periods_per_station": 12,
+  "preferred_stations": 3,
+  "scope": "Extend V14d toward the combined preferred station count using remaining V14e candidates."
+}

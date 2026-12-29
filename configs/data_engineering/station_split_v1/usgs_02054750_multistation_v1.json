@@ -1,0 +1,160 @@
+{
+  "dataset_id": "usgs_02054750_multistation_v1",
+  "status": "frozen_v1",
+  "station_id": "USGS-02054750",
+  "station_name": "Roanoke River at Route 117 at Roanoke",
+  "station_role": "train",
+  "reference_interval_minutes": 15,
+  "grid_start_utc": "2019-09-13T17:15:00Z",
+  "grid_end_exclusive_utc": "2026-10-06T14:00:00Z",
+  "channels": {
+    "00010": {
+      "name": "water_temperature",
+      "unit": "degC",
+      "time_series_ids": [
+        "fd0d4cc0ee8f465fbaba95dbad0991ce"
+      ]
+    },
+    "00095": {
+      "name": "specific_conductance",
+      "unit": "uS/cm",
+      "time_series_ids": [
+        "09bb9b5479244027b3d3f8436005ecf8"
+      ]
+    },
+    "00300": {
+      "name": "dissolved_oxygen",
+      "unit": "mg/l",
+      "time_series_ids": [
+        "7ba687f2d72145fe9e215c78e3be10d1"
+      ]
+    },
+    "00400": {
+      "name": "pH",
+      "unit": "pH Units",
+      "time_series_ids": [
+        "552403500f024bdd815a7fd1685af4e3"
+      ]
+    },
+    "63680": {
+      "name": "turbidity",
+      "unit": "_FNU",
+      "time_series_ids": [
+        "96bc402bed5a4330afd970c0c4cc8a89"
+      ]
+    }
+  },
+  "series_selection": {
+    "selection_basis": "Choose the latest-ending series per target channel as the newer, pilot-aligned five-channel cohort. Older concurrent series are not mixed into this candidate and remain preserved in raw archives.",
+    "selected_time_series_ids": {
+      "00010": "fd0d4cc0ee8f465fbaba95dbad0991ce",
+      "00095": "09bb9b5479244027b3d3f8436005ecf8",
+      "00300": "7ba687f2d72145fe9e215c78e3be10d1",
+      "00400": "552403500f024bdd815a7fd1685af4e3",
+      "63680": "96bc402bed5a4330afd970c0c4cc8a89"
+    },
+    "excluded_older_time_series_ids": {
+      "00010": [
+        "61b23b24db4344f2a8b9e1f93c75c15a"
+      ],
+      "00095": [
+        "68c397e2bc514fedab336c456d31f55f"
+      ],
+      "00300": [
+        "60762620164e4daf8dab3c874680e7b8"
+      ],
+      "00400": [
+        "2dd673963ae24e718e4f65e1a0e2ff19"
+      ],
+      "63680": [
+        "12b073f6dc564e419e84690e3674e165"
+      ]
+    },
+    "candidate_period_utc": {
+      "start": "2019-09-13T17:15:00Z",
+      "end_exclusive": "2026-10-06T14:00:00Z"
+    },
+    "selected_series_concurrent_timestamps": 0
+  },
+  "quality_policy": {
+    "target_eligible_approval_status": "Approved",
+    "target_eligible_qualifier": "none",
+    "retain_raw_value_and_flags": true,
+    "provisional_values_are_not_targets": true,
+    "estimated_or_other_qualified_values_are_not_targets": true
+  },
+  "chronological_splits_utc": [
+    {
+      "name": "train",
+      "start": "2019-09-13T17:15:00Z",
+      "end_exclusive": "2026-10-06T14:00:00Z"
+    }
+  ],
+  "source_audit": "data/interim/stations/USGS-02054750/analysis/archive_boundary_audit.json",
+  "raw_quality_eda": "data/interim/stations/USGS-02054750/analysis/combined_quality_eda_raw_archive.json",
+  "raw_value_eda": "data/interim/stations/USGS-02054750/analysis/value_eda_raw_archive.json",
+  "series_selection_metrics": {
+    "exact_five_channel_timestamps": 229160,
+    "five_channel_timestamp_union": 244736,
+    "common_fraction_of_union": 0.936355910041841,
+    "expected_grid_rows": 247667,
+    "per_channel": {
+      "00010": {
+        "record_count": 243189,
+        "approved": 243188,
+        "provisional": 1,
+        "qualified": 3,
+        "off_grid": 0,
+        "first": "2019-09-13T15:15:00+00:00",
+        "last": "2026-10-06T13:45:00+00:00",
+        "max_gap_hours": 129.0
+      },
+      "00095": {
+        "record_count": 238500,
+        "approved": 238499,
+        "provisional": 1,
+        "qualified": 3,
+        "off_grid": 0,
+        "first": "2019-09-13T16:15:00+00:00",
+        "last": "2026-10-06T13:45:00+00:00",
+        "max_gap_hours": 1314.5
+      },
+      "00300": {
+        "record_count": 244652,
+        "approved": 244651,
+        "provisional": 1,
+        "qualified": 3,
+        "off_grid": 0,
+        "first": "2019-09-13T15:15:00+00:00",
+        "last": "2026-10-06T13:45:00+00:00",
+        "max_gap_hours": 129.0
+      },
+      "00400": {
+        "record_count": 244123,
+        "approved": 244122,
+        "provisional": 1,
+        "qualified": 5,
+        "off_grid": 0,
+        "first": "2019-09-13T17:15:00+00:00",
+        "last": "2026-10-06T13:45:00+00:00",
+        "max_gap_hours": 129.0
+      },
+      "63680": {
+        "record_count": 236729,
+        "approved": 236728,
+        "provisional": 1,
+        "qualified": 187,
+        "off_grid": 0,
+        "first": "2019-09-13T15:15:00+00:00",
+        "last": "2026-10-06T13:45:00+00:00",
+        "max_gap_hours": 288.0
+      }
+    }
+  },
+  "model_training_performed": false,
+  "synthetic_masks_generated": false,
+  "candidate_window_rationale": "The full archive contains overlapping older and newer series; the older series can report the same timestamp as the later cohort and cannot be silently combined. The candidate selects one recent series per channel based on the latest archive extent and full-archive exact overlap. The selected five-channel cohort starts at its first common exact 15-minute timestamp. No rounding/resampling is performed; the older source series remain available in raw/interim for separate review.",
+  "station_class": "core",
+  "source_candidate_config": "configs\\data_engineering\\stations\\usgs_02054750_15min_candidate_v1.json",
+  "freeze_note": "Station-ID group split only. The entire selected candidate window is assigned to this station role; original candidate tables remain unchanged."
+}

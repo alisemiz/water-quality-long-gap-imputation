@@ -1,0 +1,21 @@
+{
+  "design_id": "four_arch_fusion_design_v1",
+  "status": "declared_before_new_predictions_implementation_pending",
+  "component_order": ["anchor_tcn", "anchor_v", "anchor_bigru", "anchor_patch_transformer"],
+  "distinct_families": ["temporal_convolution", "conditional_diffusion", "bidirectional_recurrence", "patch_self_attention"],
+  "four_member_baseline": [0.25, 0.25, 0.25, 0.25],
+  "train_weighted_candidate_grid": "Four positive integer parts summing10 divided by10:84 candidates, each architecture weight>=0.1. Add the fixed equal-quarter candidate for85 total.",
+  "all_four_must_contribute_to_reported_four_member_hybrid": true,
+  "interpolation_role": "Visible-only anchor already inside every expert; additional standalone retrospective reference, not a fifth deep algorithm.",
+  "point_rule": "q50 of the same positive marginal quantile pool; deterministic experts contribute constant quantile functions, diffusion contributes its actual generated marginal quantiles.",
+  "distribution_limit": "Weighted marginal quantile pool, not a probability mixture or calibrated joint trajectory.",
+  "selection_objective": "Hierarchical station/stratum/example mean physical MAE divided by outer FIT-only IQR; only inner OOF weight-selection labels.",
+  "planned_selection_calibration_split": "Before any new target read: group selected inner mask windows into connected overlap components within each station, then deterministically assign entire components to selection or calibration. Require/describe support per channel/family/station, no overlapping-window assignment across roles.",
+  "upstream_lineage_limit": "Inner OOF experts exclude their own inner-heldout station and outer-heldout station. Other inner experts may have trained on another inner station's values. Direct selection/calibration labels/window sets being disjoint is not a full independent/conformal calibration guarantee for the entire meta pipeline.",
+  "interval_rule": "Freeze weights first; on the declared calibration portion only, fit signed empirical50/90 interval-score quantiles; preserve q50 and nested bounds. No outer-target-dependent delta choice.",
+  "ablation_requirement": "Report four individual architectures, equal-four hybrid, train-weighted-four hybrid, visible interpolation and previous hybrid reference; disclose performance costs if four-member constraint loses accuracy.",
+  "final_test_access_permitted": false,
+  "outer630_is_reused_exploratory_development": true,
+  "florida_is_untouched_test": false,
+  "new_hybrid_weights_fitted": false
+}

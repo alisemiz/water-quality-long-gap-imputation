@@ -1,0 +1,252 @@
+{
+  "version": "V2.2c",
+  "status": "frozen_before_observations",
+  "rule": "next24 archived metadata candidates excluded from V1/V2.1/V2.2/V2.2b, >=5yr common interval, unique HUC8, no known prior HUC4; no independence claim",
+  "inventory_sha256": "fc60e01b063951536a2847da0e3bb27cb96ccf1812462a8b910601b9002ac14d",
+  "probe": "temperature Jan15-22 and Jul15-22 in latest complete common year, both median/modal15min",
+  "full": "only passing probe, five original channels, three latest complete common years, no resampling",
+  "candidate_values_policy": "sealed raw only, public time/quality/finite support, no target magnitude statistics or scores",
+  "stations": [
+    {
+      "station_id": "USGS-14210000",
+      "state": "Oregon",
+      "huc12": "170900110603",
+      "coordinates": "[-122.353974629983, 45.2998434588304]",
+      "metadata_common_start": "2007-10-01T08:00:00+00:00",
+      "metadata_common_end": "2026-11-03T05:30:00+00:00",
+      "metadata_common_days_upper_bound": "6972",
+      "source_files": "data/raw/usgs/station_search/oregon/parameter_00010_page_0001.json;data/raw/usgs/station_search/oregon/parameter_00095_page_0001.json;data/raw/usgs/station_search/oregon/parameter_00300_page_0001.json;data/raw/usgs/station_search/oregon/parameter_00400_page_0001.json;data/raw/usgs/station_search/oregon/parameter_63680_page_0001.json"
+    },
+    {
+      "station_id": "USGS-453030122560101",
+      "state": "Oregon",
+      "huc12": "170900100403",
+      "coordinates": "[-122.9335, 45.5081944444444]",
+      "metadata_common_start": "2007-10-02T07:00:00+00:00",
+      "metadata_common_end": "2026-11-03T07:00:00+00:00",
+      "metadata_common_days_upper_bound": "6972",
+      "source_files": "data/raw/usgs/station_search/oregon/parameter_00010_page_0001.json;data/raw/usgs/station_search/oregon/parameter_00095_page_0001.json;data/raw/usgs/station_search/oregon/parameter_00300_page_0001.json;data/raw/usgs/station_search/oregon/parameter_00400_page_0001.json;data/raw/usgs/station_search/oregon/parameter_63680_page_0001.json"
+    },
+    {
+      "station_id": "USGS-05576100",
+      "state": "Illinois",
+      "huc12": "071300070706",
+      "coordinates": "[-89.7024444444445, 39.7155388888889]",
+      "metadata_common_start": "2015-07-30T06:00:00+00:00",
+      "metadata_common_end": "2026-11-03T09:00:00+00:00",
+      "metadata_common_days_upper_bound": "4114",
+      "source_files": "data/raw/usgs/station_search/illinois/parameter_00010_page_0001.json;data/raw/usgs/station_search/illinois/parameter_00095_page_0001.json;data/raw/usgs/station_search/illinois/parameter_00300_page_0001.json;data/raw/usgs/station_search/illinois/parameter_00400_page_0001.json;data/raw/usgs/station_search/illinois/parameter_63680_page_0001.json"
+    },
+    {
+      "station_id": "USGS-12101100",
+      "state": "Washington",
+      "huc12": "171100140404",
+      "coordinates": "[-122.228174612936, 47.2381564461036]",
+      "metadata_common_start": "2010-05-29T07:00:00+00:00",
+      "metadata_common_end": "2021-01-06T19:45:00+00:00",
+      "metadata_common_days_upper_bound": "3875",
+      "source_files": "data/raw/usgs/station_search/washington/parameter_00010_page_0001.json;data/raw/usgs/station_search/washington/parameter_00095_page_0001.json;data/raw/usgs/station_search/washington/parameter_00300_page_0001.json;data/raw/usgs/station_search/washington/parameter_00400_page_0001.json;data/raw/usgs/station_search/washington/parameter_63680_page_0001.json"
+    },
+    {
+      "station_id": "USGS-11463980",
+      "state": "California",
+      "huc12": "180101100605",
+      "coordinates": "[-122.85551228445085, 38.6329248872914]",
+      "metadata_common_start": "2008-08-28T07:00:00+00:00",
+      "metadata_common_end": "2017-10-13T19:00:00+00:00",
+      "metadata_common_days_upper_bound": "3333",
+      "source_files": "data/raw/usgs/station_search/california/parameter_00010_page_0001.json;data/raw/usgs/station_search/california/parameter_00095_page_0001.json;data/raw/usgs/station_search/california/parameter_00300_page_0001.json;data/raw/usgs/station_search/california/parameter_00400_page_0001.json;data/raw/usgs/station_search/california/parameter_63680_page_0001.json"
+    },
+    {
+      "station_id": "USGS-07380249",
+      "state": "Louisiana",
+      "huc12": "080903010507",
+      "coordinates": "[-90.0485277777778, 29.2313611111111]",
+      "metadata_common_start": "2017-11-15T18:30:00+00:00",
+      "metadata_common_end": "2026-01-11T04:45:00+00:00",
+      "metadata_common_days_upper_bound": "2978",
+      "source_files": "data/raw/usgs/station_search/louisiana/parameter_00010_page_0001.json;data/raw/usgs/station_search/louisiana/parameter_00095_page_0001.json;data/raw/usgs/station_search/louisiana/parameter_00300_page_0001.json;data/raw/usgs/station_search/louisiana/parameter_00400_page_0001.json;data/raw/usgs/station_search/louisiana/parameter_63680_page_0001.json"
+    },
+    {
+      "station_id": "USGS-380631122032201",
+      "state": "California",
+      "huc12": "180500010403",
+      "coordinates": "[-122.055980555556, 38.1085305555556]",
+      "metadata_common_start": "2017-09-22T00:30:00+00:00",
+      "metadata_common_end": "2025-09-18T23:15:00+00:00",
+      "metadata_common_days_upper_bound": "2918",
+      "source_files": "data/raw/usgs/station_search/california/parameter_00010_page_0001.json;data/raw/usgs/station_search/california/parameter_00095_page_0001.json;data/raw/usgs/station_search/california/parameter_00300_page_0001.json;data/raw/usgs/station_search/california/parameter_00400_page_0001.json;data/raw/usgs/station_search/california/parameter_63680_page_0001.json"
+    },
+    {
+      "station_id": "USGS-11510700",
+      "state": "Oregon",
+      "huc12": "180102060202",
+      "coordinates": "[-122.073345266467, 42.0845877081179]",
+      "metadata_common_start": "2018-11-09T00:00:00+00:00",
+      "metadata_common_end": "2026-11-03T06:15:00+00:00",
+      "metadata_common_days_upper_bound": "2916",
+      "source_files": "data/raw/usgs/station_search/oregon/parameter_00010_page_0001.json;data/raw/usgs/station_search/oregon/parameter_00095_page_0001.json;data/raw/usgs/station_search/oregon/parameter_00300_page_0001.json;data/raw/usgs/station_search/oregon/parameter_00400_page_0001.json;data/raw/usgs/station_search/oregon/parameter_63680_page_0001.json"
+    },
+    {
+      "station_id": "USGS-0317154954",
+      "state": "Virginia",
+      "huc12": "050500020303",
+      "coordinates": "[-80.50888888888889, 37.31322222222222]",
+      "metadata_common_start": "2017-11-07T20:50:00+00:00",
+      "metadata_common_end": "2025-05-06T18:15:00+00:00",
+      "metadata_common_days_upper_bound": "2736",
+      "source_files": "data/raw/usgs/station_search/virginia/parameter_00010_page_0001.json;data/raw/usgs/station_search/virginia/parameter_00095_page_0001.json;data/raw/usgs/station_search/virginia/parameter_00300_page_0001.json;data/raw/usgs/station_search/virginia/parameter_00400_page_0001.json;data/raw/usgs/station_search/virginia/parameter_63680_page_0001.json"
+    },
+    {
+      "station_id": "USGS-14159500",
+      "state": "Oregon",
+      "huc12": "170900040308",
+      "coordinates": "[-122.248390979198, 44.1359581695523]",
+      "metadata_common_start": "2019-05-15T16:00:00+00:00",
+      "metadata_common_end": "2026-11-03T04:00:00+00:00",
+      "metadata_common_days_upper_bound": "2728",
+      "source_files": "data/raw/usgs/station_search/oregon/parameter_00010_page_0001.json;data/raw/usgs/station_search/oregon/parameter_00095_page_0001.json;data/raw/usgs/station_search/oregon/parameter_00300_page_0001.json;data/raw/usgs/station_search/oregon/parameter_00400_page_0001.json;data/raw/usgs/station_search/oregon/parameter_63680_page_0001.json"
+    },
+    {
+      "station_id": "USGS-03451200",
+      "state": "North Carolina",
+      "huc12": "060101050901",
+      "coordinates": "[-82.5686111111111, 35.585]",
+      "metadata_common_start": "2019-05-23T14:45:00+00:00",
+      "metadata_common_end": "2026-11-03T04:30:00+00:00",
+      "metadata_common_days_upper_bound": "2720",
+      "source_files": "data/raw/usgs/station_search/north_carolina/parameter_00010_page_0001.json;data/raw/usgs/station_search/north_carolina/parameter_00095_page_0001.json;data/raw/usgs/station_search/north_carolina/parameter_00300_page_0001.json;data/raw/usgs/station_search/north_carolina/parameter_00400_page_0001.json;data/raw/usgs/station_search/north_carolina/parameter_63680_page_0001.json"
+    },
+    {
+      "station_id": "USGS-12509489",
+      "state": "Washington",
+      "huc12": "170300031007",
+      "coordinates": "[-119.765683333333, 46.2124361111111]",
+      "metadata_common_start": "2018-06-27T01:30:00+00:00",
+      "metadata_common_end": "2024-10-01T07:45:00+00:00",
+      "metadata_common_days_upper_bound": "2288",
+      "source_files": "data/raw/usgs/station_search/washington/parameter_00010_page_0001.json;data/raw/usgs/station_search/washington/parameter_00095_page_0001.json;data/raw/usgs/station_search/washington/parameter_00300_page_0001.json;data/raw/usgs/station_search/washington/parameter_00400_page_0001.json;data/raw/usgs/station_search/washington/parameter_63680_page_0001.json"
+    },
+    {
+      "station_id": "USGS-14181500",
+      "state": "Oregon",
+      "huc12": "170900050401",
+      "coordinates": "[-122.297444444444, 44.7537777777778]",
+      "metadata_common_start": "2010-03-06T08:00:00+00:00",
+      "metadata_common_end": "2016-04-28T06:45:00+00:00",
+      "metadata_common_days_upper_bound": "2244",
+      "source_files": "data/raw/usgs/station_search/oregon/parameter_00010_page_0001.json;data/raw/usgs/station_search/oregon/parameter_00095_page_0001.json;data/raw/usgs/station_search/oregon/parameter_00300_page_0001.json;data/raw/usgs/station_search/oregon/parameter_00400_page_0001.json;data/raw/usgs/station_search/oregon/parameter_63680_page_0001.json"
+    },
+    {
+      "station_id": "USGS-09070500",
+      "state": "Colorado",
+      "huc12": "140100011508",
+      "coordinates": "[-107.078013888889, 39.6446111111111]",
+      "metadata_common_start": "2021-04-09T19:15:00+00:00",
+      "metadata_common_end": "2026-11-03T04:00:00+00:00",
+      "metadata_common_days_upper_bound": "2033",
+      "source_files": "data/raw/usgs/station_search/colorado/parameter_00010_page_0001.json;data/raw/usgs/station_search/colorado/parameter_00095_page_0001.json;data/raw/usgs/station_search/colorado/parameter_00300_page_0001.json;data/raw/usgs/station_search/colorado/parameter_00400_page_0001.json;data/raw/usgs/station_search/colorado/parameter_63680_page_0001.json"
+    },
+    {
+      "station_id": "USGS-09085000",
+      "state": "Colorado",
+      "huc12": "140100041003",
+      "coordinates": "[-107.33083333333333, 39.54666666666667]",
+      "metadata_common_start": "2021-04-24T02:45:00+00:00",
+      "metadata_common_end": "2026-11-03T04:45:00+00:00",
+      "metadata_common_days_upper_bound": "2019",
+      "source_files": "data/raw/usgs/station_search/colorado/parameter_00010_page_0001.json;data/raw/usgs/station_search/colorado/parameter_00095_page_0001.json;data/raw/usgs/station_search/colorado/parameter_00300_page_0001.json;data/raw/usgs/station_search/colorado/parameter_00400_page_0001.json;data/raw/usgs/station_search/colorado/parameter_63680_page_0001.json"
+    },
+    {
+      "station_id": "USGS-05446500",
+      "state": "Illinois",
+      "huc12": "070900051104",
+      "coordinates": "[-90.1852777777778, 41.5561111111111]",
+      "metadata_common_start": "2015-06-26T06:00:00+00:00",
+      "metadata_common_end": "2020-12-18T17:30:00+00:00",
+      "metadata_common_days_upper_bound": "2002",
+      "source_files": "data/raw/usgs/station_search/illinois/parameter_00010_page_0001.json;data/raw/usgs/station_search/illinois/parameter_00095_page_0001.json;data/raw/usgs/station_search/illinois/parameter_00300_page_0001.json;data/raw/usgs/station_search/illinois/parameter_00400_page_0001.json;data/raw/usgs/station_search/illinois/parameter_63680_page_0001.json"
+    },
+    {
+      "station_id": "USGS-02301635",
+      "state": "Florida",
+      "huc12": "031002040306",
+      "coordinates": "[-82.26858888888889, 27.857155555555558]",
+      "metadata_common_start": "2020-05-27T18:00:00+00:00",
+      "metadata_common_end": "2025-11-17T15:45:00+00:00",
+      "metadata_common_days_upper_bound": "1999",
+      "source_files": "data/raw/usgs/station_search/florida/parameter_00010_page_0001.json;data/raw/usgs/station_search/florida/parameter_00095_page_0001.json;data/raw/usgs/station_search/florida/parameter_00300_page_0001.json;data/raw/usgs/station_search/florida/parameter_00400_page_0001.json;data/raw/usgs/station_search/florida/parameter_63680_page_0001.json"
+    },
+    {
+      "station_id": "USGS-391953108130201",
+      "state": "Colorado",
+      "huc12": "140100051006",
+      "coordinates": "[-108.21780555555556, 39.33119444444445]",
+      "metadata_common_start": "2021-04-16T20:45:00+00:00",
+      "metadata_common_end": "2026-10-07T16:00:00+00:00",
+      "metadata_common_days_upper_bound": "1999",
+      "source_files": "data/raw/usgs/station_search/colorado/parameter_00010_page_0001.json;data/raw/usgs/station_search/colorado/parameter_00095_page_0001.json;data/raw/usgs/station_search/colorado/parameter_00300_page_0001.json;data/raw/usgs/station_search/colorado/parameter_00400_page_0001.json;data/raw/usgs/station_search/colorado/parameter_63680_page_0001.json"
+    },
+    {
+      "station_id": "USGS-05474500",
+      "state": "Iowa",
+      "huc12": "070801041806",
+      "coordinates": "[-91.3743179848803, 40.3936553481252]",
+      "metadata_common_start": "2021-05-20T18:00:00+00:00",
+      "metadata_common_end": "2026-11-02T20:45:00+00:00",
+      "metadata_common_days_upper_bound": "1992",
+      "source_files": "data/raw/usgs/station_search/iowa/parameter_00010_page_0001.json;data/raw/usgs/station_search/iowa/parameter_00095_page_0001.json;data/raw/usgs/station_search/iowa/parameter_00300_page_0001.json;data/raw/usgs/station_search/iowa/parameter_00400_page_0001.json;data/raw/usgs/station_search/iowa/parameter_63680_page_0001.json"
+    },
+    {
+      "station_id": "USGS-09144250",
+      "state": "Colorado",
+      "huc12": "140200050114",
+      "coordinates": "[-108.078403073262, 38.7530394388892]",
+      "metadata_common_start": "2021-06-23T22:30:00+00:00",
+      "metadata_common_end": "2026-11-03T08:15:00+00:00",
+      "metadata_common_days_upper_bound": "1958",
+      "source_files": "data/raw/usgs/station_search/colorado/parameter_00010_page_0001.json;data/raw/usgs/station_search/colorado/parameter_00095_page_0001.json;data/raw/usgs/station_search/colorado/parameter_00300_page_0001.json;data/raw/usgs/station_search/colorado/parameter_00400_page_0001.json;data/raw/usgs/station_search/colorado/parameter_63680_page_0001.json"
+    },
+    {
+      "station_id": "USGS-09149500",
+      "state": "Colorado",
+      "huc12": "140200060606",
+      "coordinates": "[-108.08041666666666, 38.74194444444444]",
+      "metadata_common_start": "2021-06-24T19:00:00+00:00",
+      "metadata_common_end": "2026-11-03T09:15:00+00:00",
+      "metadata_common_days_upper_bound": "1957",
+      "source_files": "data/raw/usgs/station_search/colorado/parameter_00010_page_0001.json;data/raw/usgs/station_search/colorado/parameter_00095_page_0001.json;data/raw/usgs/station_search/colorado/parameter_00300_page_0001.json;data/raw/usgs/station_search/colorado/parameter_00400_page_0001.json;data/raw/usgs/station_search/colorado/parameter_63680_page_0001.json"
+    },
+    {
+      "station_id": "USGS-09114500",
+      "state": "Colorado",
+      "huc12": "140200020204",
+      "coordinates": "[-106.9497661258, 38.5419356710082]",
+      "metadata_common_start": "2021-07-28T15:15:00+00:00",
+      "metadata_common_end": "2026-11-01T07:15:00+00:00",
+      "metadata_common_days_upper_bound": "1921",
+      "source_files": "data/raw/usgs/station_search/colorado/parameter_00010_page_0001.json;data/raw/usgs/station_search/colorado/parameter_00095_page_0001.json;data/raw/usgs/station_search/colorado/parameter_00300_page_0001.json;data/raw/usgs/station_search/colorado/parameter_00400_page_0001.json;data/raw/usgs/station_search/colorado/parameter_63680_page_0001.json"
+    },
+    {
+      "station_id": "USGS-05553700",
+      "state": "Illinois",
+      "huc12": "071300010203",
+      "coordinates": "[-88.9839692830686, 41.3247564020196]",
+      "metadata_common_start": "2021-09-23T20:15:00+00:00",
+      "metadata_common_end": "2026-11-03T09:00:00+00:00",
+      "metadata_common_days_upper_bound": "1866",
+      "source_files": "data/raw/usgs/station_search/illinois/parameter_00010_page_0001.json;data/raw/usgs/station_search/illinois/parameter_00095_page_0001.json;data/raw/usgs/station_search/illinois/parameter_00300_page_0001.json;data/raw/usgs/station_search/illinois/parameter_00400_page_0001.json;data/raw/usgs/station_search/illinois/parameter_63680_page_0001.json"
+    },
+    {
+      "station_id": "USGS-360246114443010",
+      "state": "Arizona",
+      "huc12": "150100051310",
+      "coordinates": "[-114.741666666667, 36.0461111111111]",
+      "metadata_common_start": "2011-05-25T20:35:00+00:00",
+      "metadata_common_end": "2016-06-05T20:35:00+00:00",
+      "metadata_common_days_upper_bound": "1838",
+      "source_files": "data/raw/usgs/station_search/arizona/parameter_00010_page_0001.json;data/raw/usgs/station_search/arizona/parameter_00095_page_0001.json;data/raw/usgs/station_search/arizona/parameter_00300_page_0001.json;data/raw/usgs/station_search/arizona/parameter_00400_page_0001.json;data/raw/usgs/station_search/arizona/parameter_63680_page_0001.json"
+    }
+  ],
+  "new_final_roles_assigned": false
+}

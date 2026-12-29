@@ -1,0 +1,12 @@
+{
+  "version": "four_goal_fusion_v15",
+  "seed": 20261223,
+  "huber_delta": 0.03,
+  "ridge_penalty": 0.01,
+  "minimum_expert_weight": 0.01,
+  "maximum_irls_iterations": 200,
+  "weight_tolerance": 0.0000001,
+  "scenarios": ["single", "all_hidden"],
+  "fractions": [0.4, 0.5, 0.6],
+  "scope": "Fit only on exposed V13 development stations. Compare full fusion, leave-one-expert-out and single-expert fusions using station holdouts. Freeze full and ablation rules before V18."
+}

@@ -1,0 +1,11 @@
+{
+  "version": "event_validation_v25",
+  "seed": 20270125,
+  "shards": 3,
+  "minimum_stations": 12,
+  "minimum_huc2": 3,
+  "bootstrap_replicates": 10000,
+  "success_gain": 0.05,
+  "success_station_fraction": 0.8,
+  "scope": "Fresh validation of the frozen V25b correction. Single oxygen is primary. Event F1 is compared on common-defined blocks."
+}

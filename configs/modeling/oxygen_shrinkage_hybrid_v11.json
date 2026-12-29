@@ -1,0 +1,13 @@
+{
+  "version": "oxygen_shrinkage_hybrid_v11",
+  "target_channel": 2,
+  "fractions": [0.4, 0.5, 0.6],
+  "patterns": ["target_only", "paired", "all_hidden"],
+  "expert_order": ["anchor_tcn", "anchor_v", "anchor_bigru", "anchor_patch_transformer"],
+  "alphas": [0.1, 0.25, 0.5, 0.75, 1.0],
+  "peak_dip_tolerance": 0.005,
+  "variance_tolerance": 0.001,
+  "selection": "Leave one station out. Minimize station-balanced target-only nMAE among candidates whose mean peak and dip errors each exceed interpolation by at most 0.005 and variance absolute error by at most 0.001. Include interpolation as fallback.",
+  "weights": "Uniform, single-expert emphasis 0.4/0.2/0.2/0.2, and all two-expert emphasis 0.35/0.35/0.15/0.15 permutations. Positive weights sum to one.",
+  "scope": "V7/V8 development only. V10d was already scored and is reserved for separately labeled retrospective diagnostics. No new independent final."
+}

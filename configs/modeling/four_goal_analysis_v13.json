@@ -1,0 +1,15 @@
+{
+  "version": "four_goal_analysis_v13",
+  "seed": 20270101,
+  "bootstrap_replicates": 10000,
+  "minimum_pair_points": 48,
+  "lags_steps": [-4, -1, 0, 1, 4],
+  "relative_gain_descriptive_threshold": 0.05,
+  "station_win_fraction_threshold": 0.8,
+  "context_minimum_coverage": 0.8,
+  "context_ridge_penalty": 0.05,
+  "context_feature_clip": 3.0,
+  "scope": "Retrospective exploratory analysis. Compare fixed methods on identical masks. All error scales use V1 TRAIN IQR. Long-family V1 weights are transferred to 12/15/18-day gaps for a point-only reference. No method selection on V10d.",
+  "events": "Peak, dip, time, longest threshold exceedance and variance. Thresholds are p10/p90 of visible same-channel values outside each gap.",
+  "context": "Leave-one-station-out ridge residuals on the common discharge/stage supported points. Compare equal-four, ridge without context, with discharge, and with discharge plus stage. Project nonnegative oxygen separately. Historical availability and sublocation equivalence remain unverified."
+}

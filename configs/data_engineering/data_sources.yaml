@@ -1,0 +1,74 @@
+# Initial USGS source register
+# Candidate station; metadata confirmed, observations not yet downloaded.
+api:
+  provider: USGS
+  product: Water Data for the Nation
+  version: v1
+  base_url: https://api.waterdata.usgs.gov/ogcapi/v1
+  collections:
+    time_series_metadata: time-series-metadata
+    continuous_observations: continuous
+    monitoring_locations: monitoring-locations
+  observations_format: GeoJSON
+  timestamp_standard: UTC
+  api_key: not_committed; add only through a local environment variable if rate limits require it
+stations:
+  - id: USGS-01632900
+    name: Smith Creek Near New Market
+    state: Virginia
+    role: primary_candidate_reference_station
+    observed_channels:
+      - canonical_name: water_temperature
+        parameter_code: "00010"
+        unit: degC
+        time_series_id: 3d970f59edbb4be7826ba936e4a7cd90
+        begin_utc: "2007-10-01T05:00:00+00:00"
+        metadata_data_gap_interval: PT1H12M
+      - canonical_name: specific_conductance
+        parameter_code: "00095"
+        unit: uS/cm
+        time_series_id: 7ab849fc0ece41ec842f6f06ce89580e
+        begin_utc: "2007-10-01T05:00:00+00:00"
+        metadata_data_gap_interval: PT1H12M
+      - canonical_name: dissolved_oxygen
+        parameter_code: "00300"
+        unit: mg/l
+        time_series_id: aaa0889dbb6f4c238dfb549a8e730f4b
+        begin_utc: "2010-04-16T04:00:00+00:00"
+        metadata_data_gap_interval: PT1H12M
+      - canonical_name: ph
+        parameter_code: "00400"
+        unit: pH Units
+        time_series_id: 6c9933c79bf74130a38332f035974420
+        begin_utc: "2010-04-16T04:00:00+00:00"
+        metadata_data_gap_interval: PT1H12M
+      - canonical_name: turbidity
+        parameter_code: "63680"
+        unit: FNU
+        time_series_id: 6a474681218448269017fb273f25af80
+        sensor: YSI 6136
+        begin_utc: "2010-04-16T04:00:00+00:00"
+        end_utc: "2017-09-07T14:00:00+00:00"
+        metadata_data_gap_interval: PT1H12M
+      - canonical_name: turbidity
+        parameter_code: "63680"
+        unit: FNU
+        time_series_id: 2a74c9e2d75d4045be6ecf013c744e9a
+        sensor: YSI EXO
+        begin_utc: "2017-09-07T17:45:00+00:00"
+        metadata_data_gap_interval: PT2H
+auxiliary_context:
+  - canonical_name: streamflow
+    parameter_code: "00060"
+    unit: ft^3/s
+    role: event_context_only
+    pilot_window_utc: "2024-01-08/2024-01-11"
+    note: "Used to contextualize the 2024-01-09 turbidity peak; not a target model variable."
+observation_status_policy:
+  retain_all_source_statuses: true
+  primary_analysis: pending_review_after_inventory
+  statuses_to_preserve: [Approved, Provisional]
+  retain_qualifier: true
+  retain_original_value_and_unit: true
+
+

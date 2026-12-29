@@ -1,0 +1,102 @@
+{
+  "status": "completed_four_arch_bounded_final_evaluation_v1",
+  "identity_sha256": "b06fcd923397d8b6c79499082e93ac5fe66093777a782d438156301849798ac9",
+  "protocol_sha256": "d54a82912bc4ece2f8b0aff7c381a7f20aba28fe04815c66caad462b089593b0",
+  "training_report_sha256": "41b8a6967d8eaf8a05e843b3ee6ef7f6a8342724a2346f60062f48f983545ebe",
+  "final_freeze_sha256": "9defbcbd25059f773826c3611f700284071ae71e11e41dc68ee71c3e49f8759d",
+  "selected_final_masks": 126,
+  "universe_final_masks": 46608,
+  "target_cells": 102072,
+  "channel_strata": 108,
+  "methods": [
+    "interpolation",
+    "anchor_tcn",
+    "anchor_v",
+    "anchor_bigru",
+    "anchor_patch_transformer",
+    "four_weighted_adjusted"
+  ],
+  "primary": "four_weighted_adjusted",
+  "case_score_rows": 1296,
+  "stratum_score_rows": 648,
+  "target_free_forecast_cases": 126,
+  "resumed_forecast_cases_this_process": 0,
+  "retained_diffusion_draws_per_case": 100,
+  "optimizer_steps": 0,
+  "validation_used": false,
+  "final_test_used": true,
+  "final_full_training_completed": true,
+  "all_decisions_frozen_before_final_access": true,
+  "all_forecasts_committed_before_target_views": true,
+  "post_test_refitting": false,
+  "full_46608_benchmark_completed": false,
+  "confidence_intervals_computed": false,
+  "output_artifacts": [
+    {
+      "path": "identity.json",
+      "sha256": "b06fcd923397d8b6c79499082e93ac5fe66093777a782d438156301849798ac9"
+    },
+    {
+      "path": "protocol.json",
+      "sha256": "d54a82912bc4ece2f8b0aff7c381a7f20aba28fe04815c66caad462b089593b0"
+    },
+    {
+      "path": "metadata_frame.json",
+      "sha256": "2f676fc963e6a14a80840865c4d288a82fc4279e60aa1b64d34f8323353a4b68"
+    },
+    {
+      "path": "fusion_transfer.json",
+      "sha256": "94d40a98e93ec72f7414dd4805d02b87395d46c1a6f0bc54be82126d413d48c4"
+    },
+    {
+      "path": "source_gate.json",
+      "sha256": "9cacb90d3fbced117574d102c547d711fd17de302b437c36f57c05865747948a"
+    },
+    {
+      "path": "runtime_contracts.json",
+      "sha256": "96a3e1cfcabe6be54dc8182fcb0d4fd39e26f9aaa1153efe2269911fc1efc04b"
+    },
+    {
+      "path": "final_freeze.json",
+      "sha256": "9defbcbd25059f773826c3611f700284071ae71e11e41dc68ee71c3e49f8759d"
+    },
+    {
+      "path": "frozen_artifact_index.json",
+      "sha256": "cde71ad7a629115060f0de1a0996204a2564019b98b22c3fcc996e36d4ea1223"
+    },
+    {
+      "path": "input_stage_receipt.json",
+      "sha256": "b64439cf83d827b042f59beb9afeeeb3b79408d3356196a77f28083f3902d698"
+    },
+    {
+      "path": "forecasts_completion.json",
+      "sha256": "5983d6e08f5a7978b036d13229452d1135175c3090860d53f0572a77c248d930"
+    },
+    {
+      "path": "target_access_log.json",
+      "sha256": "4ac8bcee8cf7aef8db42bbd0ccd35b896bc25d1d6bc8e72ec0423c7af8160bbb"
+    },
+    {
+      "path": "scored_cells.npz",
+      "sha256": "c3ba2e03fc6a30fcd69658e5056550785accad550308eaa05bd87216671f3f3b"
+    },
+    {
+      "path": "example_channel_scores.csv",
+      "sha256": "41bb94dd0cb46c986ddcb96f43692c4bf6d351b2bd6e90883aa1a0cac85d34d9"
+    },
+    {
+      "path": "stratum_scores.csv",
+      "sha256": "bc35dbd36146a89d4757e43f44b4a606f8676c9976c457bb411ba4b42d39d134"
+    },
+    {
+      "path": "summary.json",
+      "sha256": "0cc752cd825985132e4d82c2a85af547f009056edd33477235ac4397d1134f31"
+    },
+    {
+      "path": "final_summary.md",
+      "sha256": "55ac0173b27a0bfcb2648a8b5e0095afb492fb76befd91d471f6931de4974727"
+    }
+  ],
+  "report": "/content/drive/MyDrive/CEVRE_PRO_COLAB_RUNS/four_arch_final_evaluation_v1_d54a82912bc4/report.json",
+  "results_archive": "/content/drive/MyDrive/CEVRE_PRO_COLAB_RUNS/four_arch_final_evaluation_v1_d54a82912bc4/results.zip"
+}

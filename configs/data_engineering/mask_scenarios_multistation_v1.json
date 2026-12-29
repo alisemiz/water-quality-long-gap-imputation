@@ -1,0 +1,132 @@
+{
+  "mask_plan_id": "multistation_short_medium_long_masks_v1",
+  "dataset_split_id": "multistation_station_holdout_v1",
+  "status": "frozen_v1",
+  "reference_interval_minutes": 15,
+  "eligibility": {
+    "policy": "masked_channels_target_eligible_inside_blackout",
+    "target_mask_column": "{parameter_code}_target_mask",
+    "masked_channels_must_be_eligible_at_every_step_inside_blackout": true,
+    "all_channels_must_be_eligible_outside_blackout": false,
+    "natural_missing_and_quality_excluded_context_remains_missing": true,
+    "never_use_source_ground_truth_inside_natural_gaps": true
+  },
+  "mask_patterns": [
+    {
+      "id": "single_00010",
+      "parameter_codes": [
+        "00010"
+      ]
+    },
+    {
+      "id": "single_00095",
+      "parameter_codes": [
+        "00095"
+      ]
+    },
+    {
+      "id": "single_00300",
+      "parameter_codes": [
+        "00300"
+      ]
+    },
+    {
+      "id": "single_00400",
+      "parameter_codes": [
+        "00400"
+      ]
+    },
+    {
+      "id": "single_63680",
+      "parameter_codes": [
+        "63680"
+      ]
+    },
+    {
+      "id": "paired_conductance_turbidity",
+      "parameter_codes": [
+        "00095",
+        "63680"
+      ]
+    },
+    {
+      "id": "full_five_channel_blackout",
+      "parameter_codes": [
+        "00010",
+        "00095",
+        "00300",
+        "00400",
+        "63680"
+      ]
+    }
+  ],
+  "window_families": [
+    {
+      "id": "short",
+      "window_minutes": 4320,
+      "min_context_minutes_each_side": 360,
+      "training_candidate_stride_minutes": 1440,
+      "evaluation_position": "centered",
+      "block_minutes": [
+        15,
+        60,
+        360,
+        1440
+      ]
+    },
+    {
+      "id": "medium",
+      "window_minutes": 20160,
+      "min_context_minutes_each_side": 1440,
+      "training_candidate_stride_minutes": 2880,
+      "evaluation_position": "centered",
+      "block_minutes": [
+        2880,
+        4320,
+        10080
+      ]
+    },
+    {
+      "id": "long",
+      "window_minutes": 43200,
+      "min_context_minutes_each_side": 8640,
+      "training_candidate_stride_minutes": 10080,
+      "evaluation_position": "centered",
+      "block_minutes": [
+        20160,
+        24480
+      ]
+    }
+  ],
+  "train_sampling": {
+    "seed": 20261110,
+    "max_examples_per_station_pattern_duration": 200,
+    "station_balanced": true,
+    "pattern_and_duration_stratified": true,
+    "avoid_duplicate_or_overlapping_blackouts_within_station_pattern_duration": true,
+    "context_can_contain_natural_or_quality_missingness": true
+  },
+  "evaluation": {
+    "validation_and_final_test_windows_non_overlapping": true,
+    "mask_position": "centered",
+    "minimum_independent_temporal_clusters_for_confidence_interval": 10,
+    "withhold_confidence_interval_below_minimum": true,
+    "final_test_results_open_only_after_all_artifacts_frozen": true
+  },
+  "notes": [
+    "Duration buckets are a candidate matrix and can be narrowed only from train-station natural-gap EDA and train target support.",
+    "Validation is used only to verify support after durations are selected from train data.",
+    "Final-test data do not set duration ranges or sampling weights.",
+    "Stress-only 30-day blackout is included only when independent heldout support meets the declared minimum."
+  ],
+  "frozen_at_utc": "2026-11-10",
+  "support_report": "data/interim/station_inventory/multistation_mask_support_v1.json",
+  "excluded_stress_family": {
+    "family_id": "stress_only",
+    "candidate_blackout": "30 days",
+    "decision": "excluded_from_v1",
+    "reason": "The validation station has zero independent 60-day-window candidates for the all-five-channel 30-day blackout, and the final-test station has only three. Some single-channel/paired patterns also fall below the declared 10-cluster threshold. Retain 14- and 17-day long tasks; revisit 30-day stress only with more held-out support."
+  },
+  "duration_selection_decision": "Freeze 15m, 1h, 6h, 24h short tasks; 2d, 3d, 7d medium tasks; 14d and 17d long tasks. All train stations provide candidate labels for every pattern/duration. Validation and final-test centered non-overlapping support is at least 17 windows for the least-supported included task (17d, all-five pattern), above the 10-cluster confidence-interval minimum.",
+  "candidate_stress_support_report": "data/interim/station_inventory/multistation_mask_support_candidate_v1.json"
+}

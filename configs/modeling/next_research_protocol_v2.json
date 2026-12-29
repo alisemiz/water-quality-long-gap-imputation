@@ -1,0 +1,61 @@
+{
+  "protocol_id": "next_research_v2_20261217",
+  "status": "draft_scientific_protocol_frozen_engineering_pilot",
+  "v1_policy": "read_only; no retraining, final rerun, export rerun or weight changes",
+  "mode": "retrospective_two_sided_imputation",
+  "channel_order": ["00010", "00095", "00300", "00400", "63680"],
+  "grid_minutes": 15,
+  "window_days": 30,
+  "support_audit_block_days": [12, 13, 14, 15, 16, 17, 18],
+  "primary_future_block_days": [12, 15, 18],
+  "v1_bridge_block_days": [14, 17],
+  "synthetic_missing_fraction_definition": "block_steps/window_steps per masked channel; panel fraction also reported separately",
+  "roles": {
+    "fit_development": "five original TRAIN stations; outer LOSO, inner station-disjoint fit/selection/calibration; all past outer cohorts exploratory",
+    "florida": "previously used validation, not new final",
+    "california": "historical scored final, not new final",
+    "colorado_and_old_candidates": "prior value EDA/pilot exposure; metadata only now; not certified clean final",
+    "new_candidates": "metadata shortlist only; full exposure, sensor duplication, upstream/downstream and HUC/routing audit pending",
+    "final": "none certified; frozen model and sealed cohort required before target access"
+  },
+  "independence": {
+    "window_support": "daily candidate starts aligned to each frozen grid origin; full query eligibility and at least one eligible value on each side in each queried channel",
+    "counts": "overlap-connected components, maximum disjoint 30d windows and 7d embargo packing all reported separately; no count is a proof of stochastic independence",
+    "event_clusters": "merge windows sharing source cells or the same independently identified episode; multi-station storms grouped across stations",
+    "pilot_gate": "at least one full five-channel 30d window in each TRAIN station; 9 available, desired 10 not reached; engineering only",
+    "future_minimum_design_floor_not_power_guarantee": {"new_independent_stations": 5, "distinct_hydrologic_regions": 3, "nonoverlap_windows_per_station_primary_stratum": 20, "independently_supported_event_episodes_total": 30, "event_support_stations": 3},
+    "power_gate": "use development paired station/episode effects to simulate power for prespecified practical margin; minimum floors alone cannot authorize population claims"
+  },
+  "aggregation": "equal windows within station/pattern/duration/channel, then equal channels/patterns/durations, then equal core stations; Bad River supplemental separate; shared-window masks never resampled independently",
+  "inference": {"primary_alpha": 0.05, "bootstrap_replicates_future": 2000, "resampling": "station and within-station temporal/episode clusters; shared episodes respected", "pilot_confidence_intervals": false, "multiple_testing": "one goal-1 primary contrast; goals 2-4 gated secondary family with Holm correction when inferential support exists; remaining subgroup analyses exploratory"},
+  "goals": [
+    {"id": 1, "primary_metric": "paired delta NMAE = candidate - strongest development-selected reference", "cohort": "all seven patterns at 12/15/18 days on certified new stations; 14/17d bridge separate", "references": ["two-boundary linear interpolation", "FIT seasonal/diurnal baseline", "matched univariate TCN", "frozen V1 hybrid and four members on supported bridge tasks", "one published multivariate imputer after reproduction audit"], "secondary": ["physical MAE", "bias", "edge/centre error", "WIS", "coverage50/90", "width50/90", "support/abstention"], "draft_practical_relative_gain": 0.05, "practical_gain_binding": false, "acceptance": "negative paired upper 95% bound and prespecified practical gain, with station and full-blackout reporting; calibration and support safeguards also required"},
+    {"id": 2, "primary_metric": "paired NMAE multichannel minus matched univariate", "controls": ["same backbone/budget/seeds/query", "retrained channel removal", "inference removal flagged as shift diagnostic", "permutation diagnostic", "full blackout"], "secondary": ["correlation matrix error", "first-difference correlation error", "lag peak error", "joint tail occurrence", "Energy Score", "variogram score"], "lag_minutes": [-1440, -720, -360, -60, 0, 60, 360, 720, 1440], "lag_definition": "corr(c[t], d[t+lag]); positive d follows c", "minimum_valid_pairs_per_lag": 96, "scenario_contract": "joint draw,time,channel; never pair marginal quantiles as paths", "acceptance_thresholds": "paired gain >0 in benefit direction; practical gain and relationship noninferiority margins pending development and domain review"},
+    {"id": 3, "primary_metric": "event-matched peak/dip absolute magnitude error in physical units", "secondary": ["peak time error", "event duration error", "threshold exceedance area error", "event recall and precision", "false alarms per quiet day", "event and quiet variance ratios", "tail quantile error", "Brier score from coherent paths"], "event_definition_draft": {"fit_quantiles": [0.01, 0.99], "minimum_steps": 4, "merge_gap_steps": 4, "match_tolerance_hours": 24, "tails": "temperature/DO/pH both; turbidity upper; conductance both exploratory", "final_labels": "eval-only; independent context-confirmed events and signal-only candidates separate", "censoring": "boundary-cut episodes flagged and omitted from complete duration/peak-time acceptance; counts retained"}, "acceptance_thresholds": "physical magnitude/time tolerances and false-alarm cost not yet selected; cannot claim acceptance from this pilot", "variance_guard": "variance alone is not success; timing, false alarms and joint structure required"},
+    {"id": 4, "primary_metric": "applicable-rule violation-rate delta with unchanged scope and point/event noninferiority", "controls": ["no external context", "aligned context", "context plus conditional physics", "missing and delayed context"], "context_contract": ["series_id", "source", "station_id", "unit", "sublocation", "distance_direction", "timezone", "original_cadence", "observed_at_utc", "available_at_utc", "quality", "alignment", "aggregation", "missing_mask", "source_sha256"], "physics": "diagnostic flags first; no clipping; DO saturation only with time-aligned verified temperature/pressure/salinity or conductance and validated reference implementation; 100% is not a hard ceiling", "acceptance_thresholds": "applicability minimum and physical/noninferiority tolerances pending actual covariates and domain use; missing inputs means unevaluable, never zero violations"}
+  ],
+  "pilot": {
+    "scope": "CPU engineering diagnosis, original TRAIN LOSO; not trained V1 inference or a new final",
+    "selection": "metadata-only SHA256 ranking; up to 2 complete 30d windows per station separated by 37d",
+    "windows_available": 9,
+    "patterns": ["single_00300", "single_63680", "full_five_channel_blackout"],
+    "block_days": [12, 15, 18],
+    "mask_controls": ["centered_contiguous", "scattered_same_count_same_channels_keep_endpoints"],
+    "seed": 20261217,
+    "methods": ["linear", "calendar_ridge", "multichannel_ridge", "without_temperature_ridge"],
+    "ridge_alpha": 10.0,
+    "fit_rows": "all selected-window rows from other TRAIN stations; helper dropout probability 0.5 in FIT only, same mask/seed for related arms",
+    "ridge_claim_limit": "simple baseline plumbing; not a matched deep neural channel-contribution experiment",
+    "normalizer": "existing outer-fold FIT4 IQR, exact source hash; never heldout fit",
+    "event_thresholds": "FIT selected-window quantiles only; exploratory signal candidates, not independent environmental events",
+    "target_order": "redacted model inputs -> saved forecast hashes -> completion -> separate query target API -> score",
+    "neural_optimizer_steps": 0,
+    "external_covariate_fit": false,
+    "physics_penalty_fit": false,
+    "probabilistic_forecasts": false,
+    "colab_required": false,
+    "resume": "immutable artifacts; byte identity verification on rerun; changed artifacts require new run version"
+  },
+  "future_gpu_gate": "freeze shortlist of supported methods only after this feasibility report, acquisition, matched data/normalizer support, and bounded T4 profile; provide one versioned package/upload path/command/results archive then",
+  "acceptance_labels": ["demonstrated", "partially_demonstrated", "not_demonstrated", "insufficient_support"]
+}

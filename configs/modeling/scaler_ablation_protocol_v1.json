@@ -1,0 +1,285 @@
+{
+  "protocol_id": "multistation_scaler_ablation_v1",
+  "status": "screening_protocol_frozen_v1",
+  "purpose": "Compare train-only scaler candidates using one fixed deterministic imputation control before any generative-model experiment.",
+  "scope_note": "This freezes only the deterministic scaler-screen experiment. It does not freeze the final generative model or authorize California final-test access.",
+  "data_roles": {
+    "fit_and_optimizer_updates": "train",
+    "checkpoint_and_candidate_selection": "validation",
+    "final_test": "locked_until_all_decisions_are_frozen"
+  },
+  "train_mask_strata_evidence": {
+    "train_example_count": 49652,
+    "train_station_count": 5,
+    "joint_group_key": [
+      "station_id",
+      "window_family",
+      "pattern_id",
+      "masked_steps_per_channel"
+    ],
+    "nonempty_joint_groups": 315,
+    "nonempty_joint_groups_per_station": 63,
+    "families": {
+      "short": {
+        "window_steps": 288,
+        "masked_steps_per_channel": [1, 4, 24, 96]
+      },
+      "medium": {
+        "window_steps": 1344,
+        "masked_steps_per_channel": [192, 288, 672]
+      },
+      "long": {
+        "window_steps": 2880,
+        "masked_steps_per_channel": [1344, 1632]
+      }
+    },
+    "patterns_per_station_family": 7
+  },
+  "scaler_candidates": [
+    "zscore_global_pooled",
+    "robust_iqr_global_pooled",
+    "signed_log1p_turbidity_robust_iqr"
+  ],
+  "scaler_rules": {
+    "fit_source": "unique eligible train CSV cells only, from multistation_train_scaler_candidates_v1.json",
+    "validation_fit_allowed": false,
+    "clipping": false,
+    "plain_log1p_turbidity": "excluded because approved train turbidity contains negative values",
+    "missing_value_fill": "zero only after transformation, with all availability masks retained",
+    "inverse_transform_before_validation_metrics": true
+  },
+  "model_input_contract": {
+    "shape_convention": "[batch, channel, time]",
+    "value_channels": 5,
+    "mask_planes": [
+      "input_mask",
+      "artificial_mask",
+      "natural_missing_mask",
+      "quality_excluded_mask"
+    ],
+    "input_plane_count": 25,
+    "station_id_as_feature": false,
+    "forward_receives_loss_targets": false
+  },
+  "sampler_proposal": {
+    "status": "frozen_for_screening_v1",
+    "batch_family_policy": "choose one window_family uniformly per batch and keep that batch within the family to avoid padding across 288, 1344, and 2880 step windows",
+    "hierarchical_draw_order": [
+      "window_family uniformly among short, medium, long once per batch",
+      "station_id uniformly among train stations with that family for each example",
+      "pattern_id uniformly among available patterns for that station and family",
+      "masked_steps_per_channel uniformly among available durations for that station, family, and pattern",
+      "example uniformly within the selected joint group"
+    ],
+    "paired_scaler_comparison": "Generate and persist one seeded sample-index schedule, then reuse the exact schedule for all scaler candidates.",
+    "seed": 20261116,
+    "batch_size": 2,
+    "batch_size_status": "frozen_after_train_only_T4_control_TCN_profile; hold constant across families and candidates",
+    "batch_size_memory_evidence": {
+      "profiled_batch_size": 2,
+      "long_peak_cuda_memory_allocated_bytes": 48529920,
+      "long_peak_cuda_memory_reserved_bytes": 69206016,
+      "optimizer_state_included": false
+    }
+  },
+  "loss_proposal": {
+    "status": "frozen_for_screening_v1",
+    "elementwise_loss": "Huber",
+    "huber_delta_in_scaled_units": 1.0,
+    "target_cells": "loss_mask_true_only",
+    "reduction_order": [
+      "average elementwise loss over target cells within each example and channel",
+      "average available channel losses within each example",
+      "average example losses within the batch"
+    ],
+    "purpose": "Prevent longer blackouts and multi-channel patterns from receiving extra weight solely because they contain more target cells."
+  },
+  "control_model_proposal": {
+    "model_id": "mask_conditioned_residual_dilated_tcn_v1",
+    "family": "mask-conditioned fully convolutional temporal model",
+    "purpose": "Deterministic scaler-ablation control only; no station identifier feature",
+    "input_planes": 25,
+    "output_channels": 5,
+    "base_channels": 32,
+    "residual_blocks": 10,
+    "dilations": [1, 2, 4, 8, 16, 32, 64, 128, 256, 512],
+    "kernel_size": 3,
+    "convolutions_per_residual_block": 2,
+    "normalization": "GroupNorm with 8 groups",
+    "normalization_groups": 8,
+    "theoretical_receptive_field_steps": 4093,
+    "architecture_hyperparameters": "frozen for this deterministic scaler screen after the train-only Tesla T4 profile; this does not select the final generative architecture"
+  },
+  "validation_selection_proposal": {
+    "prediction_units": "original physical units after candidate-specific inverse transform",
+    "primary_metric": "macro train-IQR-normalized cluster-macro MAE; duration -> pattern -> family -> channel",
+    "normalizer": "fixed train-only pooled IQR for the corresponding channel",
+    "metric_stratum_rule": "Use only validation strata with eligible loss targets for the corresponding channel; report all underlying physical-unit metrics alongside the composite.",
+    "checkpoint_rule": "use each candidate's terminal checkpoint at exactly 2000 optimizer steps; run no validation-driven early stopping and select no intermediate checkpoint",
+    "secondary_reports": [
+      "per-channel MAE, RMSE, bias, median absolute error, and p95 absolute error",
+      "window-family, pattern, and duration breakdowns in physical units",
+      "unique blackout intervals and overlap-cluster counts",
+      "overlap-cluster bootstrap 95% intervals where the frozen minimum-cluster rule permits",
+      "per-cluster metrics needed to audit the cluster macro aggregation"
+    ],
+    "validation_targets": "used only for evaluation after the forward pass; never passed to the model"
+  },
+  "candidate_run_controls": {
+    "same_initial_weights_across_candidates": true,
+    "same_sample_index_schedule_across_candidates": true,
+    "same_optimizer_and_step_budget_across_candidates": true,
+    "training_seed": 20261116,
+    "sampler_seed": 20261116,
+    "evaluation_batch_size": 2,
+    "loss_trace_interval_steps": 100,
+    "candidate_count": 3,
+    "hyperparameter_search_during_screen": false
+  },
+  "training_run_proposal": {
+    "status": "frozen_for_screening_v1",
+    "optimizer": "AdamW",
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "gradient_clip_global_norm": 1.0,
+    "precision": "float32",
+    "tf32": false,
+    "cuda_required": true,
+    "optimizer_steps_per_candidate": 2000,
+    "validation_evaluation": "one and only one full Florida evaluation after all candidates complete the fixed training budget; no validation-driven early stopping",
+    "candidate_checkpoint": "terminal fixed-step state for each scaler candidate",
+    "train_loss_trace": "record the mean scaled Huber loss every 100 optimizer steps; any nonfinite loss/gradient stops the run before validation is loaded",
+    "composite_selection_rule": "lower is better; cluster-macro MAE divided by fixed train-only channel IQR, averaged duration -> pattern -> family -> channel",
+    "validation_uncertainty": "per-stratum overlap-cluster percentile bootstrap with 2000 replicates, seed 20261030, 95% interval, omitted below 10 clusters",
+    "confidence_intervals": {
+      "method": "overlap_cluster_resampling",
+      "replicates": 2000,
+      "seed": 20261030,
+      "confidence_level": 0.95,
+      "minimum_clusters_from_frozen_mask_config": true
+    },
+    "repeated_validation_screen_allowed": false,
+    "prediction_artifacts": "screening report only; official prediction CSV/sidecars are produced for later frozen model evaluations",
+    "budget_interpretation": "fixed screening budget for a paired comparison; not a convergence guarantee or final model training budget",
+    "screen_is_final_model_training": false
+  },
+  "completed_gate_evidence": {
+    "train_only_scaler_batch_smoke": {
+      "status": "passed_train_only_batch_gradient_plumbing",
+      "reported_at_utc": "2026-11-16T16:34:21Z",
+      "role_loaded": "train",
+      "device": "cuda",
+      "device_name": "Tesla T4",
+      "optimizer_steps": 0,
+      "family_batch_counts": {
+        "short": 1,
+        "medium": 1,
+        "long": 1
+      },
+      "report_path_in_drive": "CEVRE_PRO_COLAB_RUNS/train_only_scaler_batch_smoke_20261116T163421Z.json"
+    },
+    "train_only_control_tcn_profile": {
+      "status": "passed_train_only_control_tcn_profile",
+      "reported_at_utc": "2026-11-16T16:44:19Z",
+      "role_loaded": "train",
+      "device": "cuda",
+      "device_name": "Tesla T4",
+      "model_id": "mask_conditioned_residual_dilated_tcn_v1",
+      "batch_size": 2,
+      "receptive_field_steps": 4093,
+      "optimizer_steps": 0,
+      "family_profile": {
+        "short": {"steps": 288, "peak_cuda_memory_allocated_bytes": 5130752, "peak_cuda_memory_reserved_bytes": 6291456},
+        "medium": {"steps": 1344, "peak_cuda_memory_allocated_bytes": 22811136, "peak_cuda_memory_reserved_bytes": 25165824},
+        "long": {"steps": 2880, "peak_cuda_memory_allocated_bytes": 48529920, "peak_cuda_memory_reserved_bytes": 69206016}
+      },
+      "report_path_in_drive": "CEVRE_PRO_COLAB_RUNS/control_tcn_train_only_profile_20261116T164419Z.json"
+    },
+    "screen_runner_static_review": {
+      "status": "passed_static_contract_review",
+      "validation_targets_transformed_before_forward": false,
+      "validation_target_view_built_before_forward": false,
+      "validation_is_loaded_after_all_fixed_step_training": true,
+      "final_test_role_constructed": false,
+      "aggregation_matches_overlap_cluster_scorer": true,
+      "cluster_bootstrap_minimum": 10,
+      "reviewed_at_utc": "2026-11-16"
+    },
+    "three_candidate_scaler_screen": {
+      "status": "completed_fixed_step_scaler_screen",
+      "run_id": "20261116T174009.020384Z",
+      "device_name": "Tesla T4",
+      "optimizer_steps_per_candidate": 2000,
+      "total_optimizer_steps": 6000,
+      "candidate_ranking_lower_is_better": [
+        "robust_iqr_global_pooled",
+        "zscore_global_pooled",
+        "signed_log1p_turbidity_robust_iqr"
+      ],
+      "overall_macro_nmae": {
+        "zscore_global_pooled": 0.32368098368365306,
+        "robust_iqr_global_pooled": 0.30464667290227,
+        "signed_log1p_turbidity_robust_iqr": 0.3245914018324239
+      },
+      "macro_nmae_by_channel": {
+        "robust_iqr_global_pooled": {"00010": 0.2051116566724269, "00095": 0.2027229647740044, "00300": 0.4413492085354192, "00400": 0.3041194129051917, "63680": 0.3699301216243076},
+        "zscore_global_pooled": {"00010": 0.21652704977657802, "00095": 0.11595554695281539, "00300": 0.39837181824315127, "00400": 0.5390825186621355, "63680": 0.34846798478358526},
+        "signed_log1p_turbidity_robust_iqr": {"00010": 0.2903848045422852, "00095": 0.24127417662084472, "00300": 0.4782168715455328, "00400": 0.44699794697847145, "63680": 0.16608320947498523}
+      },
+      "macro_nmae_by_family": {
+        "robust_iqr_global_pooled": {"short": 0.29833158310392305, "medium": 0.3062257401393349, "long": 0.3093826954635519},
+        "zscore_global_pooled": {"short": 0.32434733026314533, "medium": 0.31268142462590687, "long": 0.33401419616190714},
+        "signed_log1p_turbidity_robust_iqr": {"short": 0.29772064245666297, "medium": 0.3326112944175351, "long": 0.3434422686230735}
+      },
+      "paired_stratum_cluster_bootstrap": {
+        "status": "completed_descriptive_review",
+        "common_strata": 108,
+        "replicates": 2000,
+        "seed": 20261030,
+        "delta_definition": "first candidate normalized cluster-macro MAE minus comparator; negative favors robust_iqr_global_pooled",
+        "robust_vs_zscore_point_strata": {"robust_lower": 53, "zscore_lower": 55},
+        "robust_vs_zscore_interval_strata": {"robust_lower_ci": 34, "zscore_lower_ci": 51, "includes_zero": 23},
+        "robust_vs_signed_log1p_point_strata": {"robust_lower": 70, "signed_log1p_lower": 38},
+        "robust_vs_signed_log1p_interval_strata": {"robust_lower_ci": 60, "signed_log1p_lower_ci": 33, "includes_zero": 15},
+        "interpretation_limit": "Per-stratum interval counts are descriptive across many strata; they do not provide a confidence interval for the overall macro-NMAE difference and are not multiplicity-adjusted."
+      },
+      "terminal_100_step_scaled_huber_mean": {
+        "zscore_global_pooled": 0.071362,
+        "robust_iqr_global_pooled": 0.138048,
+        "signed_log1p_turbidity_robust_iqr": 0.052375
+      },
+      "train_loss_note": "All three traces declined overall with minibatch variation; scaled Huber values are candidate-transform dependent and must not be compared across candidates or treated as a convergence test.",
+      "validation_loaded_after_all_training": true,
+      "final_test_used": false,
+      "selection_status": "robust_iqr_global_pooled selected for the next generative-model screen under the frozen primary metric; this is not a final model freeze",
+      "selection_for_next_model_screen": {
+        "status": "selected_for_next_generative_screen",
+        "candidate_id": "robust_iqr_global_pooled",
+        "selection_basis": "lowest overall macro train-IQR-normalized cluster-macro MAE under the predeclared equal-weight aggregation",
+        "scope": "use as the primary scaler for the first generative-model screen; do not interpret as universal per-channel superiority or final California result",
+        "key_tradeoffs": [
+          "Robust IQR's largest z-score regressions are conductance (00095) short paired-conductance/turbidity 1h, 6h, and 24h strata, with well-separated per-candidate cluster intervals and hundreds of clusters.",
+          "Robust IQR's largest z-score gains are pH (00400) full-five-channel blackout strata across short, medium, and long families.",
+          "Signed-log1p robust IQR strongly improves turbidity (63680), but is behind robust IQR on the other four channel macro scores and on the overall primary metric."
+        ],
+        "uncertainty_limit": "Florida is one held-out station; temporal cluster resampling does not estimate between-station uncertainty. Per-stratum paired interval counts are descriptive across 108 comparisons and are not multiplicity-adjusted.",
+        "overall_macro_difference_confidence_interval": "not computed by the frozen screen; report only the predeclared point-score ranking"
+      },
+      "summary_path_in_drive": "CEVRE_PRO_COLAB_RUNS/scaler_ablation_screen_20261116T174009.020384Z/scaler_ablation_screen_summary.json"
+    }
+  },
+  "post_screen_gates": [
+    "Use robust_iqr_global_pooled as the primary train-only scaler for the first generative-model screen and retain the reported channel/task tradeoffs.",
+    "Before generative training, freeze the candidate architecture, training objective, sampling schedule, checkpoint rule, evaluation outputs, and validation-use policy.",
+    "Use Florida for the predeclared generative-model comparison; only after all model decisions are frozen, prepare the final-freeze manifest before California access."
+  ],
+  "prohibited_actions": [
+    "load or inspect California final-test observations before final freeze",
+    "fit scaler statistics on validation",
+    "feed loss_targets_raw or validation hidden targets into model forward",
+    "clip physical or transformed values"
+  ],
+  "training_started": true,
+  "final_model_decisions_frozen": false,
+  "california_final_test_used": false
+}

@@ -1,0 +1,11 @@
+{
+  "version": "weather_physics_evidence_v13",
+  "model": "era5",
+  "hourly": ["precipitation", "surface_pressure", "temperature_2m"],
+  "source": "https://archive-api.open-meteo.com/v1/archive",
+  "minimum_coverage": 0.8,
+  "ridge_penalty": 0.05,
+  "feature_clip": 3.0,
+  "physics_reference": "USGS OWQ Technical Memorandum 2011.03, equations 4 and 7–11 (Benson–Krause). Specific conductance at 25 C is used as an approximate salinity proxy.",
+  "scope": "Retrospective ERA5 grid context and approximate saturation features, not site measurements. No hard 100% saturation cap. Station-held-out exploratory comparison only."
+}

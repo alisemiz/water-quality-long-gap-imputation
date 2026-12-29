@@ -1,0 +1,78 @@
+{
+  "status": "passed_four_arch_final_model_gate_v1",
+  "training_report_sha256": "41b8a6967d8eaf8a05e843b3ee6ef7f6a8342724a2346f60062f48f983545ebe",
+  "checkpoints": [
+    {
+      "model": "anchor_tcn",
+      "checkpoint": "/content/drive/MyDrive/CEVRE_PRO_COLAB_RUNS/four_arch_full_training_v1_6a4745f66894/anchor_tcn/checkpoint_0020000.pt",
+      "checkpoint_sha256": "e4bc76d9a1eb57fe60bfe5a838e4b3a3388e296f0bdcfb51a15e7d5ee1619bc3",
+      "model_state_sha256": "aed713745ca6800c0b6a24efe9e16a496a3d87e0e8ab8f2b791958b965e46be5",
+      "initial_state_sha256": "125ae2ad620fe23fd31b6ca4d691e575770ebda0f128821d49c22055830bb7ea",
+      "step": 20000,
+      "fit_station_ids": [
+        "USGS-01632900",
+        "USGS-02035000",
+        "USGS-02054750",
+        "USGS-04027000",
+        "USGS-05543010"
+      ],
+      "validation_used": false,
+      "final_test_used_for_training": false
+    },
+    {
+      "model": "anchor_v",
+      "checkpoint": "/content/drive/MyDrive/CEVRE_PRO_COLAB_RUNS/four_arch_full_training_v1_6a4745f66894/anchor_v/checkpoint_0020000.pt",
+      "checkpoint_sha256": "ec72de7c7b46bee42b12e55e3d69106f057e23fdeec0873ec826065aaa30dfeb",
+      "model_state_sha256": "fa5a9806aa39569b52831df82cc840206f788d6ab7706b5591b59cf0fcc41135",
+      "initial_state_sha256": "e94e9f766dceee21c4d489c41789bb5972245e20a25419dd70c88e1ad67935a6",
+      "step": 20000,
+      "fit_station_ids": [
+        "USGS-01632900",
+        "USGS-02035000",
+        "USGS-02054750",
+        "USGS-04027000",
+        "USGS-05543010"
+      ],
+      "validation_used": false,
+      "final_test_used_for_training": false
+    },
+    {
+      "model": "anchor_bigru",
+      "checkpoint": "/content/drive/MyDrive/CEVRE_PRO_COLAB_RUNS/four_arch_full_training_v1_6a4745f66894/anchor_bigru/checkpoint_0020000.pt",
+      "checkpoint_sha256": "2401bc7bf3c36373fa20106d701a2bc441d0280bb789941885d68bad871ceacf",
+      "model_state_sha256": "813039e8b96f8019b0b770115387885ca2e1117f70e08d6208e04cf8b4b338df",
+      "initial_state_sha256": "ebdfbc64c9623d333b1e823edc2ed9f5940bd95ebd8e6b85d1665b9c530241db",
+      "step": 20000,
+      "fit_station_ids": [
+        "USGS-01632900",
+        "USGS-02035000",
+        "USGS-02054750",
+        "USGS-04027000",
+        "USGS-05543010"
+      ],
+      "validation_used": false,
+      "final_test_used_for_training": false
+    },
+    {
+      "model": "anchor_patch_transformer",
+      "checkpoint": "/content/drive/MyDrive/CEVRE_PRO_COLAB_RUNS/four_arch_full_training_v1_6a4745f66894/anchor_patch_transformer/checkpoint_0020000.pt",
+      "checkpoint_sha256": "91488ac8e94f5c4738640999a77b8c00b377d6ca6eb99eab339ea8ede5f54db5",
+      "model_state_sha256": "97deed8426a704fab61c04a071fda5626fea4d3cbed698bc462703d9e0c56b64",
+      "initial_state_sha256": "a94e70dc21117d305979911161422d3e49097f77ddb2ba0ac655793392564bc4",
+      "step": 20000,
+      "fit_station_ids": [
+        "USGS-01632900",
+        "USGS-02035000",
+        "USGS-02054750",
+        "USGS-04027000",
+        "USGS-05543010"
+      ],
+      "validation_used": false,
+      "final_test_used_for_training": false
+    }
+  ],
+  "checkpoint_bytes_and_states_verified": 4,
+  "optimizer_steps": 0,
+  "final_test_loader_constructed": false,
+  "runtime_contracts_sha256": "96a3e1cfcabe6be54dc8182fcb0d4fd39e26f9aaa1153efe2269911fc1efc04b"
+}

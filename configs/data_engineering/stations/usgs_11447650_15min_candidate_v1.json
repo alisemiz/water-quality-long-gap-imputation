@@ -1,0 +1,130 @@
+{
+  "dataset_id": "california_15min_candidate_v1",
+  "status": "candidate_for_full_period_eda",
+  "station_id": "USGS-11447650",
+  "station_name": "USGS-11447650 (California)",
+  "station_role": "pending_station_group_split",
+  "reference_interval_minutes": 15,
+  "grid_start_utc": "2013-08-30T19:30:00Z",
+  "grid_end_exclusive_utc": "2026-11-04T00:00:00Z",
+  "channels": {
+    "00010": {
+      "name": "water_temperature",
+      "unit": "degC",
+      "time_series_ids": [
+        "113047af1cfa4cc5ac8ba454fabe87de"
+      ]
+    },
+    "00095": {
+      "name": "specific_conductance",
+      "unit": "uS/cm",
+      "time_series_ids": [
+        "39dbb396e21341a4b238a694f2de3dbd"
+      ]
+    },
+    "00300": {
+      "name": "dissolved_oxygen",
+      "unit": "mg/l",
+      "time_series_ids": [
+        "0bc8d5a93f104f3cbe14a68260bb0c1a"
+      ]
+    },
+    "00400": {
+      "name": "pH",
+      "unit": "pH Units",
+      "time_series_ids": [
+        "bcd84f9048114025b2b8750d817a3189"
+      ]
+    },
+    "63680": {
+      "name": "turbidity",
+      "unit": "_FNU",
+      "time_series_ids": [
+        "b6cc344d4ced45ccae12841c18399dad"
+      ]
+    }
+  },
+  "quality_policy": {
+    "target_eligible_approval_status": "Approved",
+    "target_eligible_qualifier": "none",
+    "retain_raw_value_and_flags": true,
+    "provisional_values_are_not_targets": true,
+    "estimated_or_other_qualified_values_are_not_targets": true
+  },
+  "chronological_splits_utc": [
+    {
+      "name": "candidate_full_period_eda",
+      "start": "2013-08-30T19:30:00Z",
+      "end_exclusive": "2026-11-04T00:00:00Z"
+    }
+  ],
+  "source_audit": "data/interim/stations/USGS-11447650/analysis/archive_boundary_audit.json",
+  "raw_quality_eda": "data/interim/stations/USGS-11447650/analysis/combined_quality_eda_raw_archive.json",
+  "raw_value_eda": "data/interim/stations/USGS-11447650/analysis/value_eda_raw_archive.json",
+  "series_selection_metrics": {
+    "exact_15min_five_channel_timestamps": 452766,
+    "five_channel_timestamp_union": 459105,
+    "common_fraction_of_union": 0.9861927010161075,
+    "expected_grid_rows": 462066,
+    "per_channel": {
+      "00010": {
+        "approved": 436107,
+        "provisional": 22783,
+        "qualified": 0,
+        "off_grid": 4,
+        "record_count": 458890,
+        "distinct_timestamps": 458890,
+        "first": "2013-08-30T19:30:00+00:00",
+        "last": "2026-11-03T23:45:00+00:00",
+        "max_gap_hours": 290.5
+      },
+      "00095": {
+        "approved": 435805,
+        "provisional": 22771,
+        "qualified": 0,
+        "off_grid": 3,
+        "record_count": 458576,
+        "distinct_timestamps": 458576,
+        "first": "2013-08-30T19:30:00+00:00",
+        "last": "2026-11-03T23:45:00+00:00",
+        "max_gap_hours": 291.25
+      },
+      "00300": {
+        "approved": 427473,
+        "provisional": 31277,
+        "qualified": 0,
+        "off_grid": 3,
+        "record_count": 458750,
+        "distinct_timestamps": 458750,
+        "first": "2013-08-30T19:30:00+00:00",
+        "last": "2026-11-03T23:45:00+00:00",
+        "max_gap_hours": 290.5
+      },
+      "00400": {
+        "approved": 435771,
+        "provisional": 19758,
+        "qualified": 2525,
+        "off_grid": 3,
+        "record_count": 455529,
+        "distinct_timestamps": 455529,
+        "first": "2013-08-30T19:30:00+00:00",
+        "last": "2026-11-03T23:45:00+00:00",
+        "max_gap_hours": 342.25
+      },
+      "63680": {
+        "approved": 434814,
+        "provisional": 21836,
+        "qualified": 0,
+        "off_grid": 3,
+        "record_count": 456650,
+        "distinct_timestamps": 456650,
+        "first": "2013-08-30T19:30:00+00:00",
+        "last": "2026-11-03T23:45:00+00:00",
+        "max_gap_hours": 288.75
+      }
+    }
+  },
+  "model_training_performed": false,
+  "synthetic_masks_generated": false,
+  "candidate_window_rationale": "The candidate selects a single coherent five-channel source-series set and exact 15-minute timestamps only; no rounding, aggregation, imputation, or quality-flag removal is applied. Earlier/alternate raw series remain archived and are listed as excluded by the processed-data manifest. The station role remains pending. Temperature uses the BGC PROJECT series identified in seasonal pilots; the concurrent West Fender temperature series remains in raw data but is excluded from this five-channel target. The later turbidity series is selected for exact overlap with the four-channel BGC-era cohort."
+}

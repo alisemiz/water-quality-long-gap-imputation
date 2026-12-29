@@ -1,0 +1,292 @@
+{
+  "plan_id": "hybrid_station_disjoint_development_plan_v1",
+  "status": "design_not_training_execution_protocol",
+  "user_preference": "User explicitly allows multiple models and interpolation together; no single-model requirement.",
+  "final_pipeline_can_have_multiple_models": true,
+  "available_components": [
+    "visible retrospective interpolation",
+    "absolute deterministic TCN",
+    "absolute v diffusion",
+    "residual anchored TCN",
+    "residual anchored v diffusion"
+  ],
+  "next_immediate_step": "Run fixed 30 FIT-case residual correction diagnostic before choosing hybrid candidate set or gates.",
+  "outer_splits": [
+    {
+      "outer_id": "holdout_USGS-01632900",
+      "outer_fit_station_ids": [
+        "USGS-02035000",
+        "USGS-02054750",
+        "USGS-04027000",
+        "USGS-05543010"
+      ],
+      "outer_heldout_station_id": "USGS-01632900",
+      "inner_splits": [
+        {
+          "inner_id": "holdout_USGS-01632900__inner_USGS-02035000",
+          "fit_station_ids": [
+            "USGS-02054750",
+            "USGS-04027000",
+            "USGS-05543010"
+          ],
+          "inner_heldout_station_id": "USGS-02035000",
+          "outer_heldout_station_id_excluded": "USGS-01632900"
+        },
+        {
+          "inner_id": "holdout_USGS-01632900__inner_USGS-02054750",
+          "fit_station_ids": [
+            "USGS-02035000",
+            "USGS-04027000",
+            "USGS-05543010"
+          ],
+          "inner_heldout_station_id": "USGS-02054750",
+          "outer_heldout_station_id_excluded": "USGS-01632900"
+        },
+        {
+          "inner_id": "holdout_USGS-01632900__inner_USGS-04027000",
+          "fit_station_ids": [
+            "USGS-02035000",
+            "USGS-02054750",
+            "USGS-05543010"
+          ],
+          "inner_heldout_station_id": "USGS-04027000",
+          "outer_heldout_station_id_excluded": "USGS-01632900"
+        },
+        {
+          "inner_id": "holdout_USGS-01632900__inner_USGS-05543010",
+          "fit_station_ids": [
+            "USGS-02035000",
+            "USGS-02054750",
+            "USGS-04027000"
+          ],
+          "inner_heldout_station_id": "USGS-05543010",
+          "outer_heldout_station_id_excluded": "USGS-01632900"
+        }
+      ]
+    },
+    {
+      "outer_id": "holdout_USGS-02035000",
+      "outer_fit_station_ids": [
+        "USGS-01632900",
+        "USGS-02054750",
+        "USGS-04027000",
+        "USGS-05543010"
+      ],
+      "outer_heldout_station_id": "USGS-02035000",
+      "inner_splits": [
+        {
+          "inner_id": "holdout_USGS-02035000__inner_USGS-01632900",
+          "fit_station_ids": [
+            "USGS-02054750",
+            "USGS-04027000",
+            "USGS-05543010"
+          ],
+          "inner_heldout_station_id": "USGS-01632900",
+          "outer_heldout_station_id_excluded": "USGS-02035000"
+        },
+        {
+          "inner_id": "holdout_USGS-02035000__inner_USGS-02054750",
+          "fit_station_ids": [
+            "USGS-01632900",
+            "USGS-04027000",
+            "USGS-05543010"
+          ],
+          "inner_heldout_station_id": "USGS-02054750",
+          "outer_heldout_station_id_excluded": "USGS-02035000"
+        },
+        {
+          "inner_id": "holdout_USGS-02035000__inner_USGS-04027000",
+          "fit_station_ids": [
+            "USGS-01632900",
+            "USGS-02054750",
+            "USGS-05543010"
+          ],
+          "inner_heldout_station_id": "USGS-04027000",
+          "outer_heldout_station_id_excluded": "USGS-02035000"
+        },
+        {
+          "inner_id": "holdout_USGS-02035000__inner_USGS-05543010",
+          "fit_station_ids": [
+            "USGS-01632900",
+            "USGS-02054750",
+            "USGS-04027000"
+          ],
+          "inner_heldout_station_id": "USGS-05543010",
+          "outer_heldout_station_id_excluded": "USGS-02035000"
+        }
+      ]
+    },
+    {
+      "outer_id": "holdout_USGS-02054750",
+      "outer_fit_station_ids": [
+        "USGS-01632900",
+        "USGS-02035000",
+        "USGS-04027000",
+        "USGS-05543010"
+      ],
+      "outer_heldout_station_id": "USGS-02054750",
+      "inner_splits": [
+        {
+          "inner_id": "holdout_USGS-02054750__inner_USGS-01632900",
+          "fit_station_ids": [
+            "USGS-02035000",
+            "USGS-04027000",
+            "USGS-05543010"
+          ],
+          "inner_heldout_station_id": "USGS-01632900",
+          "outer_heldout_station_id_excluded": "USGS-02054750"
+        },
+        {
+          "inner_id": "holdout_USGS-02054750__inner_USGS-02035000",
+          "fit_station_ids": [
+            "USGS-01632900",
+            "USGS-04027000",
+            "USGS-05543010"
+          ],
+          "inner_heldout_station_id": "USGS-02035000",
+          "outer_heldout_station_id_excluded": "USGS-02054750"
+        },
+        {
+          "inner_id": "holdout_USGS-02054750__inner_USGS-04027000",
+          "fit_station_ids": [
+            "USGS-01632900",
+            "USGS-02035000",
+            "USGS-05543010"
+          ],
+          "inner_heldout_station_id": "USGS-04027000",
+          "outer_heldout_station_id_excluded": "USGS-02054750"
+        },
+        {
+          "inner_id": "holdout_USGS-02054750__inner_USGS-05543010",
+          "fit_station_ids": [
+            "USGS-01632900",
+            "USGS-02035000",
+            "USGS-04027000"
+          ],
+          "inner_heldout_station_id": "USGS-05543010",
+          "outer_heldout_station_id_excluded": "USGS-02054750"
+        }
+      ]
+    },
+    {
+      "outer_id": "holdout_USGS-04027000",
+      "outer_fit_station_ids": [
+        "USGS-01632900",
+        "USGS-02035000",
+        "USGS-02054750",
+        "USGS-05543010"
+      ],
+      "outer_heldout_station_id": "USGS-04027000",
+      "inner_splits": [
+        {
+          "inner_id": "holdout_USGS-04027000__inner_USGS-01632900",
+          "fit_station_ids": [
+            "USGS-02035000",
+            "USGS-02054750",
+            "USGS-05543010"
+          ],
+          "inner_heldout_station_id": "USGS-01632900",
+          "outer_heldout_station_id_excluded": "USGS-04027000"
+        },
+        {
+          "inner_id": "holdout_USGS-04027000__inner_USGS-02035000",
+          "fit_station_ids": [
+            "USGS-01632900",
+            "USGS-02054750",
+            "USGS-05543010"
+          ],
+          "inner_heldout_station_id": "USGS-02035000",
+          "outer_heldout_station_id_excluded": "USGS-04027000"
+        },
+        {
+          "inner_id": "holdout_USGS-04027000__inner_USGS-02054750",
+          "fit_station_ids": [
+            "USGS-01632900",
+            "USGS-02035000",
+            "USGS-05543010"
+          ],
+          "inner_heldout_station_id": "USGS-02054750",
+          "outer_heldout_station_id_excluded": "USGS-04027000"
+        },
+        {
+          "inner_id": "holdout_USGS-04027000__inner_USGS-05543010",
+          "fit_station_ids": [
+            "USGS-01632900",
+            "USGS-02035000",
+            "USGS-02054750"
+          ],
+          "inner_heldout_station_id": "USGS-05543010",
+          "outer_heldout_station_id_excluded": "USGS-04027000"
+        }
+      ]
+    },
+    {
+      "outer_id": "holdout_USGS-05543010",
+      "outer_fit_station_ids": [
+        "USGS-01632900",
+        "USGS-02035000",
+        "USGS-02054750",
+        "USGS-04027000"
+      ],
+      "outer_heldout_station_id": "USGS-05543010",
+      "inner_splits": [
+        {
+          "inner_id": "holdout_USGS-05543010__inner_USGS-01632900",
+          "fit_station_ids": [
+            "USGS-02035000",
+            "USGS-02054750",
+            "USGS-04027000"
+          ],
+          "inner_heldout_station_id": "USGS-01632900",
+          "outer_heldout_station_id_excluded": "USGS-05543010"
+        },
+        {
+          "inner_id": "holdout_USGS-05543010__inner_USGS-02035000",
+          "fit_station_ids": [
+            "USGS-01632900",
+            "USGS-02054750",
+            "USGS-04027000"
+          ],
+          "inner_heldout_station_id": "USGS-02035000",
+          "outer_heldout_station_id_excluded": "USGS-05543010"
+        },
+        {
+          "inner_id": "holdout_USGS-05543010__inner_USGS-02054750",
+          "fit_station_ids": [
+            "USGS-01632900",
+            "USGS-02035000",
+            "USGS-04027000"
+          ],
+          "inner_heldout_station_id": "USGS-02054750",
+          "outer_heldout_station_id_excluded": "USGS-05543010"
+        },
+        {
+          "inner_id": "holdout_USGS-05543010__inner_USGS-04027000",
+          "fit_station_ids": [
+            "USGS-01632900",
+            "USGS-02035000",
+            "USGS-02054750"
+          ],
+          "inner_heldout_station_id": "USGS-04027000",
+          "outer_heldout_station_id_excluded": "USGS-05543010"
+        }
+      ]
+    }
+  ],
+  "outer_split_count": 5,
+  "inner_split_count": 20,
+  "inner_rule": "Within each outer four-station FIT set, hold one station out and fit component models/scalers/normalizers only on the other three. Produce out-of-fold component outputs before inner labels score them.",
+  "weight_lineage_rule": "Existing outer four-station checkpoints saw each inner-heldout station: they cannot stand in for fresh three-station inner models. The original all-five checkpoints are also prohibited.",
+  "gating_or_weights": "Learn/freeze candidate selection, weights, gate complexity and calibration using only each outer FIT set; no outer-heldout targets or this already-inspected 630-mask score table for fitting these rules.",
+  "permitted_gate_information": "Predeclared channel/duration/mask metadata, visible context and out-of-fold component predictions/disagreement; no hidden true value or oracle best method.",
+  "uncertainty_rule": "Define full hybrid predictive distribution/draw generation and fit calibration on station-disjoint development outputs. Averaging quantile endpoints is not automatically a mixture distribution; point-model intervals are not automatically calibrated.",
+  "bad_river_partial_channels": "Check eligible channel support in every three-station FIT pool and heldout station; never force unavailable channel tasks. Report Bad River separately.",
+  "reused_630_masks": "Exploratory adaptive development, not untouched confirmation. Any future mask changes need new versioned metadata; do not modify frozen V1 data/masks.",
+  "florida": "Previously used validation, not clean new test; not used in this diagnostic or rule fitting.",
+  "california": "Keep sealed until ALL component checkpoints, scalers, mixture/gate/calibration/metrics/postprocessing decisions and freeze manifest are fixed.",
+  "optimizer_budget_frozen": false,
+  "new_training_started": false,
+  "hybrid_or_calibration_weights_fitted": false,
+  "final_model_selected": false,
+  "final_test_access_permitted": false
+}

@@ -1,0 +1,58 @@
+{
+  "model_checkpoint": {
+    "path": "data/interim/modeling/four_arch_final_evaluation_v1/freeze_d54a82912bc4/anchor_v.pt",
+    "sha256": "ec72de7c7b46bee42b12e55e3d69106f057e23fdeec0873ec826065aaa30dfeb"
+  },
+  "model_config": {
+    "path": "data/interim/modeling/four_arch_final_evaluation_v1/freeze_d54a82912bc4/model_config.json",
+    "sha256": "c09f6a56a55101d750438c2151f81aa1ce7cd700ff10a7bd054e605654978240"
+  },
+  "scaler_decision": {
+    "path": "data/interim/modeling/four_arch_final_evaluation_v1/freeze_d54a82912bc4/scaler_decision.json",
+    "sha256": "1457c5599cfc124a4a694c17c808336e5716502a8a590e9527581b257cebff47"
+  },
+  "scaler_report": {
+    "path": "data/interim/modeling/four_arch_final_evaluation_v1/freeze_d54a82912bc4/scaler_report.json",
+    "sha256": "ac91d3dcaee78f7d0d26c5a11660ec68732f1b94a7d12089904598a81d3bffad"
+  },
+  "scoring_protocol": {
+    "path": "data/interim/modeling/four_arch_final_evaluation_v1/freeze_d54a82912bc4/scoring_protocol.json",
+    "sha256": "d54a82912bc4ece2f8b0aff7c381a7f20aba28fe04815c66caad462b089593b0"
+  },
+  "validation_reports": {
+    "path": "data/interim/modeling/four_arch_final_evaluation_v1/freeze_d54a82912bc4/development_report.json",
+    "sha256": "a8e093bc3cdfb3807ce9ba2317318f94cc7dc44b6bb2ad66a83942befda14576"
+  },
+  "training_report": {
+    "path": "data/interim/modeling/four_arch_final_evaluation_v1/freeze_d54a82912bc4/training_report.json",
+    "sha256": "41b8a6967d8eaf8a05e843b3ee6ef7f6a8342724a2346f60062f48f983545ebe"
+  },
+  "fusion_rule": {
+    "path": "data/interim/modeling/four_arch_final_evaluation_v1/freeze_d54a82912bc4/fusion_transfer.json",
+    "sha256": "94d40a98e93ec72f7414dd4805d02b87395d46c1a6f0bc54be82126d413d48c4"
+  },
+  "metadata_frame": {
+    "path": "data/interim/modeling/four_arch_final_evaluation_v1/freeze_d54a82912bc4/metadata_frame.json",
+    "sha256": "2f676fc963e6a14a80840865c4d288a82fc4279e60aa1b64d34f8323353a4b68"
+  },
+  "source_gate": {
+    "path": "data/interim/modeling/four_arch_final_evaluation_v1/freeze_d54a82912bc4/source_gate.json",
+    "sha256": "9cacb90d3fbced117574d102c547d711fd17de302b437c36f57c05865747948a"
+  },
+  "checkpoint_anchor_tcn": {
+    "path": "data/interim/modeling/four_arch_final_evaluation_v1/freeze_d54a82912bc4/anchor_tcn.pt",
+    "sha256": "e4bc76d9a1eb57fe60bfe5a838e4b3a3388e296f0bdcfb51a15e7d5ee1619bc3"
+  },
+  "checkpoint_anchor_v": {
+    "path": "data/interim/modeling/four_arch_final_evaluation_v1/freeze_d54a82912bc4/anchor_v.pt",
+    "sha256": "ec72de7c7b46bee42b12e55e3d69106f057e23fdeec0873ec826065aaa30dfeb"
+  },
+  "checkpoint_anchor_bigru": {
+    "path": "data/interim/modeling/four_arch_final_evaluation_v1/freeze_d54a82912bc4/anchor_bigru.pt",
+    "sha256": "2401bc7bf3c36373fa20106d701a2bc441d0280bb789941885d68bad871ceacf"
+  },
+  "checkpoint_anchor_patch_transformer": {
+    "path": "data/interim/modeling/four_arch_final_evaluation_v1/freeze_d54a82912bc4/anchor_patch_transformer.pt",
+    "sha256": "91488ac8e94f5c4738640999a77b8c00b377d6ca6eb99eab339ea8ede5f54db5"
+  }
+}

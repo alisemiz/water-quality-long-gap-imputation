@@ -1,0 +1,18 @@
+{
+  "version": "independent_oxygen_validation_v10d",
+  "seed": 20261230,
+  "target_channel": 2,
+  "fractions": [0.4, 0.5, 0.6],
+  "patterns": {"target_only": [2], "paired": [0, 2], "all_hidden": [0, 1, 2, 3, 4]},
+  "diffusion_draws": 4,
+  "minimum_stations": 5,
+  "minimum_huc2": 3,
+  "minimum_windows_per_station": 2,
+  "minimum_relative_nmae_gain": 0.05,
+  "minimum_station_win_fraction": 0.8,
+  "bootstrap_replicates": 20000,
+  "primary": "Station-balanced target-only oxygen nMAE on model-unscored stations, including previously quality-screened sealed archives; average blocks and 40/50/60 percent gaps equally. Equal-four versus interpolation.",
+  "success": "Minimum support, >=5% relative gain, >=80% station wins and positive lower paired station-bootstrap 95% bound. Bootstrap is descriptive under residual spatial dependence.",
+  "secondary": "Fresh versus previously quality-screened strata separately, matched paired/all-hidden context, individual experts and peak, dip, timing, duration, variance errors. No selection or tuning on these stations.",
+  "event_threshold_source": "data/interim/modeling/reports/oxygen_transfer_distribution_v8/calibration.json"
+}

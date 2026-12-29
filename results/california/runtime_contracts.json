@@ -1,0 +1,7 @@
+{
+  "status": "passed_four_arch_prediction_inverse_v1",
+  "all_five_channel_order_mask_offset_and_center_once": true,
+  "anchor_added_by_generator": false,
+  "real_target_views": 0,
+  "optimizer_steps": 0
+}

@@ -1,0 +1,16 @@
+{
+  "version": "independent_basins_v10b",
+  "seed": 20261230,
+  "candidate_limit": 18,
+  "minimum_stations": 5,
+  "minimum_huc2_regions": 3,
+  "windows_per_station": 2,
+  "window_days": 30,
+  "embargo_days": 7,
+  "last_calendar_year": 2024,
+  "season_starts": ["01-15", "07-15", "04-15", "10-15"],
+  "retrieval_days": 35,
+  "nldi_distance_km": 2000,
+  "source": "data/interim/modeling/reports/next_research_feasibility_v2/station_metadata_inventory.csv",
+  "scope": "Prospective exploratory oxygen transfer. Accept native 300 or 900 second cadence only when every quarter-hour point is directly observed and approved. One station per HUC8, exclude previously scored HUC4s, California and bounded NLDI links. Network absence does not prove independence."
+}

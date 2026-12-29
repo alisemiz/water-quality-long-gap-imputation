@@ -1,0 +1,17 @@
+{
+  "version": "event_context_v25b",
+  "seed": 20270125,
+  "point_guard": 1.02,
+  "tail_temperature": 0.15,
+  "scale_limits": [0.75, 1.5],
+  "correction_limit": 0.75,
+  "tilts": [-1.0, 0.5, 1.0, 2.0],
+  "scales": [0.8, 0.9, 1.1, 1.25],
+  "adaptive_strength": [0.5, 1.0],
+  "outer_folds": 3,
+  "inner_folds": 2,
+  "bootstrap_replicates": 10000,
+  "success_gain": 0.05,
+  "success_station_fraction": 0.8,
+  "scope": "A bounded, nonparametric event correction selected on exposed V24 stations after the V25a head failed its development guard."
+}

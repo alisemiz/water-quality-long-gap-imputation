@@ -1,0 +1,13 @@
+{
+  "version": "four_goal_evidence_v13",
+  "seed": 20270101,
+  "cohort": "data/interim/modeling/reports/independent_basins_v10d",
+  "fractions": [0.4, 0.5, 0.6],
+  "context_codes": ["00060", "00065", "00025", "00480"],
+  "context_minimum_coverage": 0.8,
+  "ablation_target": 2,
+  "scope": "Retrospective exploratory evidence on previously exposed V10d stations. Frozen V1 experts; no new independent final. Select one block per station by hash for leave-one-context-channel-out oxygen inference.",
+  "point_methods": ["interpolation", "daily_median", "anchor_tcn", "anchor_v", "anchor_bigru", "anchor_patch_transformer", "equal_four"],
+  "context_policy": "Same USGS location, directly observed approved quarter-hour points only. Historical availability and sublocation equivalence remain unverified. No target-dependent selection.",
+  "physical_policy": "Check nonnegative conductance, dissolved oxygen and turbidity, and pH 0–14 screening. Oxygen saturation requires compatible temperature, pressure and salinity and is a diagnostic, not a hard cap."
+}

@@ -1,0 +1,56 @@
+{
+  "contract_id": "hybrid_outer_train_development_freeze_v1",
+  "status": "frozen_for_outer_train_development_only",
+  "inner_results_zip_sha256": "eac07d9bb5ed9c6616285b88b4fcdbd3a44d8693fe5e37987b7fbeab30054bad",
+  "inner_report_sha256": "95600e71d2c60d41f58ea33574b204fa310a1789e036d471191e1d24a6fd7566",
+  "pipeline_parameters_sha256": "4d52f3d91266c38c500dd9dcc71009d021f1b9129fde502ea7862fa749373794",
+  "inner_development_protocol_sha256": "47f69f6cca0ddcc640bb86aeb09e7aaa49c00f6e4214773849510d390b538249",
+  "pipeline_names": [
+    "point_pool",
+    "generative_pool"
+  ],
+  "fitted_channel_family_rules": 150,
+  "outer_metric_iqr_by_fold": {
+    "holdout_USGS-01632900": {
+      "00010": 16.6,
+      "00095": 269.0,
+      "00300": 3.9000000000000004,
+      "00400": 0.5,
+      "63680": 10.899999999999999
+    },
+    "holdout_USGS-02035000": {
+      "00010": 16.0,
+      "00095": 442.0,
+      "00300": 4.100000000000001,
+      "00400": 0.4999999999999991,
+      "63680": 10.2
+    },
+    "holdout_USGS-02054750": {
+      "00010": 16.5,
+      "00095": 428.0,
+      "00300": 4.1,
+      "00400": 0.5,
+      "63680": 11.4
+    },
+    "holdout_USGS-04027000": {
+      "00010": 15.6,
+      "00095": 407.0,
+      "00300": 3.6999999999999993,
+      "00400": 0.39999999999999947,
+      "63680": 9.2
+    },
+    "holdout_USGS-05543010": {
+      "00010": 15.299999999999999,
+      "00095": 244.0,
+      "00300": 3.9000000000000004,
+      "00400": 0.5999999999999996,
+      "63680": 10.4
+    }
+  },
+  "refitting_permitted": false,
+  "candidate_grid_changes_permitted": false,
+  "calibration_changes_permitted": false,
+  "outer630_is_reused_exploratory_development": true,
+  "final_model_selected": false,
+  "final_test_access_permitted": false
+}

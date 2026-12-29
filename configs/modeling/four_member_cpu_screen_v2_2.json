@@ -1,0 +1,17 @@
+{
+  "version": "four_member_cpu_screen_v2_2",
+  "purpose": "Exploratory frozen four-model comparison and fusion weight selection",
+  "selection_station": "USGS-03512000",
+  "check_station": "USGS-05553700",
+  "station_role_note": "Both stations become exposed development data and cannot serve as untouched final stations",
+  "windows_per_station": 1,
+  "window_days": 30,
+  "tasks": [ {"days": 12, "channels": [2]}, {"days": 18, "channels": [0,1,2,3,4]} ],
+  "window_selection": "first SHA256-ranked daily start with complete eligible five-channel 30-day window, same start for all tasks",
+  "diffusion_draws": 4,
+  "seed": 20261222,
+  "fusion": "select four positive weights in 0.1 increments summing to 1 by equally weighted task/channel NMAE on selection station only; equal weights also reported",
+  "metrics": "physical MAE, bias and NMAE using frozen V1 TRAIN IQR; same hidden cells for all methods",
+  "limitations": "Two selected windows, deterministic point fusion of diffusion sample median, no independent final or confidence interval; no neural training",
+  "v1_mutation": false
+}

@@ -1,0 +1,8 @@
+# Preserve the exact bytes recorded by the training and evaluation manifests.
+* -text
+*.pdf binary
+*.png binary
+*.pt binary
+*.npz binary
+prototype/demo.html linguist-generated=true
+results/** linguist-generated=true

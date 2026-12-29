@@ -1,0 +1,10 @@
+{
+  "station_id": "SYNTHETIC_DEMO",
+  "window_family": "short",
+  "window_start_utc": "2027-01-01T00:00:00Z",
+  "mask_start_utc": "2027-01-02T11:30:00Z",
+  "masked_steps_per_channel": 4,
+  "parameter_codes": [
+    "00300"
+  ]
+}

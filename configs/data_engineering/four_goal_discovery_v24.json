@@ -1,0 +1,14 @@
+{
+  "version": "four_goal_discovery_v24",
+  "seed": 20270124,
+  "minimum_metadata_days": 90,
+  "minimum_stations_goal": 12,
+  "preferred_stations": 16,
+  "minimum_huc2_goal": 3,
+  "window_days": 30,
+  "embargo_days": 7,
+  "minimum_channel_coverage": 0.9,
+  "maximum_periods_per_station": 12,
+  "network_distance_km": 2000,
+  "maximum_candidates": 60
+}

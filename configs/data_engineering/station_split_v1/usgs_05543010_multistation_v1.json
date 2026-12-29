@@ -1,0 +1,140 @@
+{
+  "dataset_id": "usgs_05543010_multistation_v1",
+  "status": "frozen_v1",
+  "station_id": "USGS-05543010",
+  "station_name": "USGS-05543010 (Illinois)",
+  "station_role": "train",
+  "reference_interval_minutes": 15,
+  "grid_start_utc": "2013-06-27T06:00:00Z",
+  "grid_end_exclusive_utc": "2026-11-03T19:00:00Z",
+  "channels": {
+    "00010": {
+      "name": "water_temperature",
+      "unit": "degC",
+      "time_series_ids": [
+        "253808b6f7b04d5da5180900e8722061",
+        "38622610012044ce88e062468f410767"
+      ]
+    },
+    "00095": {
+      "name": "specific_conductance",
+      "unit": "uS/cm",
+      "time_series_ids": [
+        "565dac3832b84771a27e9b9183c4558b",
+        "ab490a4507f2446387a59648b35eb36e"
+      ]
+    },
+    "00300": {
+      "name": "dissolved_oxygen",
+      "unit": "mg/l",
+      "time_series_ids": [
+        "e38e4fe59be34a6ebf5d94e06a745047",
+        "45f2a1bfdf90451ab222ccae85f5aca9"
+      ]
+    },
+    "00400": {
+      "name": "pH",
+      "unit": "pH Units",
+      "time_series_ids": [
+        "d8d16e9f6fd04c599009bf90d5151379",
+        "1af25e7666cb49a19cb1b1e1de416f45"
+      ]
+    },
+    "63680": {
+      "name": "turbidity",
+      "unit": "_FNU",
+      "time_series_ids": [
+        "511fd4a7cb284986bb4ad9ca7b7551f7",
+        "c47afcbe47e8493d91d8606eeda83dd6"
+      ]
+    }
+  },
+  "series_transitions": {
+    "source_series_ids_are_sequential_without_concurrent_timestamps": true,
+    "overlap_timestamp_count_by_channel": {
+      "00010": 0,
+      "00095": 0,
+      "00300": 0,
+      "00400": 0,
+      "63680": 0
+    },
+    "units_consistent_by_channel": true,
+    "treatment": "Keep both sequential series IDs in one channel; preserve transition gaps. Do not deduplicate or resample."
+  },
+  "quality_policy": {
+    "target_eligible_approval_status": "Approved",
+    "target_eligible_qualifier": "none",
+    "retain_raw_value_and_flags": true,
+    "provisional_values_are_not_targets": true,
+    "estimated_or_other_qualified_values_are_not_targets": true
+  },
+  "chronological_splits_utc": [
+    {
+      "name": "train",
+      "start": "2013-06-27T06:00:00Z",
+      "end_exclusive": "2026-11-03T19:00:00Z"
+    }
+  ],
+  "source_audit": "data/interim/stations/USGS-05543010/analysis/archive_boundary_audit.json",
+  "raw_quality_eda": "data/interim/stations/USGS-05543010/analysis/combined_quality_eda_raw_archive.json",
+  "raw_value_eda": "data/interim/stations/USGS-05543010/analysis/value_eda_raw_archive.json",
+  "series_selection_metrics": {
+    "exact_15min_five_channel_timestamps": 310881,
+    "five_channel_timestamp_union": 476952,
+    "common_fraction_of_union": 0.6518077290796558,
+    "expected_grid_rows": 468244,
+    "per_channel": {
+      "00010": {
+        "record_count": 477412,
+        "distinct_timestamps": 477412,
+        "approved": 472925,
+        "provisional": 4487,
+        "qualified": 10,
+        "off_grid": 5170,
+        "max_gap_hours": 1938.75
+      },
+      "00095": {
+        "record_count": 365252,
+        "distinct_timestamps": 365252,
+        "approved": 360765,
+        "provisional": 4487,
+        "qualified": 8205,
+        "off_grid": 11289,
+        "max_gap_hours": 3456.25
+      },
+      "00300": {
+        "record_count": 365951,
+        "distinct_timestamps": 365951,
+        "approved": 350841,
+        "provisional": 15110,
+        "qualified": 26,
+        "off_grid": 11256,
+        "max_gap_hours": 3456.25
+      },
+      "00400": {
+        "record_count": 338707,
+        "distinct_timestamps": 338707,
+        "approved": 323580,
+        "provisional": 15127,
+        "qualified": 1900,
+        "off_grid": 11225,
+        "max_gap_hours": 6840.5
+      },
+      "63680": {
+        "record_count": 368706,
+        "distinct_timestamps": 368706,
+        "approved": 353579,
+        "provisional": 15127,
+        "qualified": 14763,
+        "off_grid": 11264,
+        "max_gap_hours": 3552.25
+      }
+    }
+  },
+  "model_training_performed": false,
+  "synthetic_masks_generated": false,
+  "candidate_window_rationale": "All five channels each have two sequential, unit-consistent time-series IDs across an April 2025 sensor transition. The full selected histories have no concurrent timestamps between series, so both IDs are included without ambiguity. The 15-minute table uses exact source timestamps only; off-grid source records are retained in raw data and not rounded. Earlier 2011–2012 partial-channel records remain archived outside the common five-channel grid. The station role is pending.",
+  "station_class": "core",
+  "source_candidate_config": "configs\\data_engineering\\stations\\usgs_05543010_15min_candidate_v1.json",
+  "freeze_note": "Station-ID group split only. The entire selected candidate window is assigned to this station role; original candidate tables remain unchanged."
+}

@@ -1,0 +1,109 @@
+{
+  "queue_id": "multistation_archive_queue_v1",
+  "source": "USGS Water Data API v1 continuous observations",
+  "status": "approved_for_candidate_archive_review",
+  "as_of_utc": "2026-11-03T23:59:59Z",
+  "max_chunk_days": 1096,
+  "chunk_policy": "Default: inclusive, non-overlapping UTC windows of at most 1096 days; optional --calendar-year-chunks for independent yearly windows on new station archives. Saved raw pages are reused.",
+  "raw_data_policy": {
+    "preserve_source_pages_unchanged": true,
+    "preserve_all_returned_time_series_ids": true,
+    "do_not_align_or_resample_during_download": true,
+    "target_quality_filter_applied_during_download": false,
+    "compact_response_projection_for_new_chunks": {
+      "enabled_when_requested": true,
+      "omitted_request_constant_properties": [
+        "monitoring_location_id",
+        "parameter_code"
+      ],
+      "retained_observation_and_provenance_properties": [
+        "time",
+        "value",
+        "unit_of_measure",
+        "approval_status",
+        "qualifier",
+        "last_modified",
+        "method_category",
+        "time_series_id",
+        "statistic_id"
+      ],
+      "normalized_table_restores_omitted_properties_from_request_context": true
+    }
+  },
+  "station_archive_candidates": [
+    {
+      "station_id": "USGS-02035000",
+      "state": "Virginia",
+      "candidate_group": "core_candidate",
+      "start_utc": "2006-01-01T00:00:00Z",
+      "end_utc": "2026-11-03T23:59:59Z",
+      "reason": "Strong four-season 15-minute pilot; metadata support begins in 2007; inspect all historic series and turbidity transition."
+    },
+    {
+      "station_id": "USGS-02054750",
+      "state": "Virginia",
+      "candidate_group": "core_candidate",
+      "start_utc": "2006-01-01T00:00:00Z",
+      "end_utc": "2026-11-03T23:59:59Z",
+      "reason": "Strong winter/spring/summer pilot with a long observed autumn outage; inspect sensor-series transitions and retain natural gaps."
+    },
+    {
+      "station_id": "USGS-04027000",
+      "state": "Wisconsin",
+      "candidate_group": "partial_channel_candidate",
+      "start_utc": "2010-01-01T00:00:00Z",
+      "end_utc": "2026-11-03T23:59:59Z",
+      "reason": "15-minute station with seasonally incomplete turbidity; quantify channel-specific and joint target support over the full period."
+    },
+    {
+      "station_id": "USGS-09380000",
+      "state": "Arizona",
+      "candidate_group": "alignment_challenge_candidate",
+      "start_utc": "2006-01-01T00:00:00Z",
+      "end_utc": "2026-11-03T23:59:59Z",
+      "reason": "Distinct western hydrology and useful spring/summer coverage; preserve raw timestamps and determine whether any explicit grid tolerance is safe."
+    },
+    {
+      "station_id": "USGS-04067500",
+      "state": "Wisconsin",
+      "candidate_group": "seasonal_coverage_candidate",
+      "start_utc": "2010-01-01T00:00:00Z",
+      "end_utc": "2026-11-03T23:59:59Z",
+      "reason": "All five channels aligned in three 2024 seasonal windows; no observations in the autumn window; inspect full seasonal history."
+    },
+    {
+      "station_id": "USGS-05543010",
+      "state": "Illinois",
+      "candidate_group": "core_candidate",
+      "start_utc": "2011-01-01T00:00:00Z",
+      "end_utc": "2026-11-03T23:59:59Z",
+      "reason": "Strong four-season 15-minute pilot with Approved, unqualified observations; all five channel IDs change near April 2025."
+    },
+    {
+      "station_id": "USGS-02292900",
+      "state": "Florida",
+      "candidate_group": "partial_seasonal_candidate",
+      "start_utc": "2013-01-01T00:00:00Z",
+      "end_utc": "2026-11-03T23:59:59Z",
+      "reason": "Strong winter/spring/summer five-channel pilot; pH absent in the 2024 autumn window; inspect full channel history."
+    },
+    {
+      "station_id": "USGS-11447650",
+      "state": "California",
+      "candidate_group": "core_candidate_with_series_selection",
+      "start_utc": "2006-01-01T00:00:00Z",
+      "end_utc": "2026-11-03T23:59:59Z",
+      "reason": "Strong four-season BGC PROJECT pilot after selecting its temperature series; retain and audit other series in raw data.",
+      "processed_target_series_ids": {
+        "00010": "113047af1cfa4cc5ac8ba454fabe87de",
+        "00095": "39dbb396e21341a4b238a694f2de3dbd",
+        "00300": "0bc8d5a93f104f3cbe14a68260bb0c1a",
+        "00400": "bcd84f9048114025b2b8750d817a3189",
+        "63680": "b6cc344d4ced45ccae12841c18399dad"
+      }
+    }
+  ],
+  "model_training_performed": false,
+  "default_page_limit": 50000,
+  "performance_policy": "Use API-key requests with gzip transfer, 50000-record pages, calendar-year windows, compact properties that omit only request-constant station/parameter IDs, and up to four independent non-overlapping station-year workers while X-RateLimit-Remaining is above 200. Partition concurrent jobs by disjoint year ranges; never let two workers touch the same station-year manifest. Do not add workers below that threshold, honor Retry-After, and stop on HTTP 429. Existing legacy chunks retain their recorded query and pagination chain."
+}

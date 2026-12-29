@@ -1,0 +1,67 @@
+{
+  "version": "V2.2d",
+  "status": "frozen_before_2025_observations",
+  "rule": "from V2.2c candidates, Colorado, 2022-24 source15 in all5, >=15 embargo-packed 18d full-five windows, complete2025 inside common metadata interval; add exactly calendar2025",
+  "base_gate_sha256": "696750a48bd7e04865255206f5f2967f59f4aa9ff5dba75b919a5fe24192eee7",
+  "selected": [
+    {
+      "station_id": "USGS-09070500",
+      "status": "metadata_five_series",
+      "sublocation": "MAIN",
+      "years": [
+        2022,
+        2023,
+        2024
+      ],
+      "common_start": "2021-04-09T19:15:00+00:00",
+      "common_end": "2026-12-21T05:00:00+00:00",
+      "series": {
+        "00010": {
+          "id": "ea2a06a3d50d492c8fa56141daf824a2",
+          "unit_of_measure": "degC",
+          "parameter_code": "00010",
+          "begin_utc": "1996-10-09T21:00:00+00:00",
+          "end_utc": "2026-12-21T05:00:00+00:00",
+          "sublocation_identifier": null
+        },
+        "00095": {
+          "id": "612a0a44a98641538e4d2a78fd6ffd75",
+          "unit_of_measure": "uS/cm",
+          "parameter_code": "00095",
+          "begin_utc": "2021-04-09T19:15:00+00:00",
+          "end_utc": "2026-12-21T05:00:00+00:00",
+          "sublocation_identifier": null
+        },
+        "00300": {
+          "id": "2f49698c3ed64ffd917d8163573c9cd5",
+          "unit_of_measure": "mg/l",
+          "parameter_code": "00300",
+          "begin_utc": "2021-04-09T19:15:00+00:00",
+          "end_utc": "2026-12-21T05:00:00+00:00",
+          "sublocation_identifier": null
+        },
+        "00400": {
+          "id": "e910a872b4874264a6160d6beb251de6",
+          "unit_of_measure": "pH Units",
+          "parameter_code": "00400",
+          "begin_utc": "2021-04-09T19:15:00+00:00",
+          "end_utc": "2026-12-21T05:00:00+00:00",
+          "sublocation_identifier": null
+        },
+        "63680": {
+          "id": "82a32c2aec874e368d7a2a991ddbc466",
+          "unit_of_measure": "_FNU",
+          "parameter_code": "63680",
+          "begin_utc": "2021-04-09T19:15:00+00:00",
+          "end_utc": "2026-12-21T05:00:00+00:00",
+          "sublocation_identifier": null
+        }
+      },
+      "metadata_path": "data/raw/research_v2_2c/metadata/USGS-09070500.json",
+      "metadata_sha256": "58d38d1d5f6125d8ebab5d80984627b9aaa41dff2a43009ac58cd995abb61283"
+    }
+  ],
+  "quality": "finite Approved unqualified matching unit, duplicate exclusion, no resampling",
+  "target_values_policy": "sealed raw only, public availability/count flags; no magnitude statistics or scores",
+  "new_final_role_assigned": false
+}

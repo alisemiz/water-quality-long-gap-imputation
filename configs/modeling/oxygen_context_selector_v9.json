@@ -1,0 +1,14 @@
+{
+  "version": "oxygen_context_selector_v9",
+  "seed": 20261229,
+  "target_channel": 2,
+  "fractions": [0.4, 0.5, 0.6],
+  "patterns": ["target_only", "paired", "all_hidden"],
+  "context_steps": 192,
+  "ridge_penalties": [0.1, 1.0, 10.0],
+  "gain_margins": [0.0, 0.01, 0.03],
+  "ood_limits": [null, 3.0],
+  "constant_blends": [0.0, 0.25, 0.5, 0.75, 1.0],
+  "selection": "Nested leave-one-station-out; minimize equal-station nMAE. Ties prefer lower constant blend, then larger ridge penalty and margin.",
+  "purpose": "Exploratory oxygen selector on exposed V7/V8 stations; no independent final"
+}

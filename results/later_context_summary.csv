@@ -1,0 +1,9 @@
+scope,method,stations,nmae
+hydrology,interpolation,10,0.25556306942256585
+hydrology,no_context,10,0.1724902462967548
+hydrology,point_fusion,10,0.1772344562264275
+hydrology,with_context,10,0.1731041260607161
+weather,interpolation,20,0.23223983140704427
+weather,no_context,20,0.21026661673674812
+weather,point_fusion,20,0.21272096246603786
+weather,with_context,20,0.21302404146069306

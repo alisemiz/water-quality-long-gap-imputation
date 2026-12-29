@@ -1,0 +1,26 @@
+{
+  "status": "prepared_no_new_final_values_acquired",
+  "checked_date": "2026-12-17",
+  "current_sources": [
+    {"name": "USGS metadata", "url": "https://api.waterdata.usgs.gov/docs/ogcapi/migration/", "local_receipt": "data/interim/modeling/reports/next_research_feasibility_v2/source_checks/metadata_receipt.json", "value_access": "none for new candidates"},
+    {"name": "NOAA GHCNh", "url": "https://www.ncei.noaa.gov/products/global-historical-climatology-network-hourly", "source_status": "available", "station_mapping_status": "needs_verification", "local_rainfall_pressure_values": "missing", "note": "GHCNh replaces ISD; distinguish station pressure from sea-level pressure; verify current service and archival delay at acquisition"},
+    {"name": "NOAA Storm Events", "url": "https://www.ncei.noaa.gov/access/storm-events-database/", "source_status": "available", "local_episode_join": "missing", "absence_is_quiet_label": false},
+    {"name": "USGS DOTABLES", "url": "https://water.usgs.gov/water-resources/software/DOTABLES/", "source_status": "available", "validated_local_implementation": "missing", "published_domain": {"temperature_C": [0, 40], "pressure_kPa": [51, 112], "salinity_ppt": [0, 40], "specific_conductance_uS_cm": [0, 59118]}, "clip_to_100_percent": false}
+  ],
+  "reference_reproduction_candidates_not_implemented": [
+    {"method": "SAITS", "paper": "https://arxiv.org/abs/2202.08516", "role": "deterministic multivariate reference"},
+    {"method": "CSDI", "paper": "https://arxiv.org/abs/2107.03502", "role": "probabilistic multivariate reference; V1 is not claimed to be CSDI"}
+  ],
+  "reference_reproduction_gates": ["pin code/license/version", "same FIT station scope and IQR", "same 30d query and natural/quality masks", "same tuning and optimizer budget", "profile full sequence memory before any long run", "target-free inference contract", "do not copy paper scores into our benchmark"],
+  "next_acquisition_order": [
+    "Review full exposure ledger and routed hydrologic relationships for seven remaining metadata candidates; Illinois-Florence stays dependent challenge pending routing",
+    "Create new dataset_v2 sealed availability audit: timestamps, units, Approved/qualifier indicators and source hashes only exposed; no numerical target distribution used for cohort selection",
+    "Audit 15min exact cadence and 12-18d disjoint window support before assigning final roles; no silent resampling",
+    "Archive TRAIN discharge/gage-height with series/sublocation provenance; no edits to V1 data",
+    "Map GHCNh stations to catchments and pressure elevation; audit variable coverage, accumulation periods and historical availability",
+    "Build independently supported event/episode registry and quiet cohort; keep signal-only candidates separate",
+    "Freeze role split and event/point/calibration margins before GPU candidate selection and new final access"
+  ],
+  "colab_required_now": false,
+  "completed_v1_training_final_export_restart": false
+}

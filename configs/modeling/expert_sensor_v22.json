@@ -1,0 +1,17 @@
+{
+  "version": "expert_sensor_v22",
+  "seed": 20270122,
+  "fractions": [0.4, 0.5, 0.6],
+  "simplex_steps": 4,
+  "full_expert_floor": 0.025,
+  "peak_dip_weight": 0.025,
+  "timing_weight": 0.01,
+  "spread_weight": 0.01,
+  "bootstrap_replicates": 10000,
+  "success_gain": 0.05,
+  "success_station_fraction": 0.8,
+  "minimum_stations": 12,
+  "minimum_huc2": 3,
+  "shards": 3,
+  "scope": "V21 exposed stations are development only. Select one fixed blend for all sensor conditions, then evaluate on new USGS stations."
+}
